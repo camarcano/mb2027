@@ -32,9 +32,10 @@ def lecciones_joven_alta(d):
                        "Dos herramientas: tu plan (qué va a hacer el dinero) y tu registro (qué hizo de verdad).",
                        "Las dos están en la hoja Mesadas del libro."),
                   texto("Cómo lo hacen los adultos de la casa",
-                        "En el libro está la parte de cada quien: cuánto le toca cubrir y cuánto apartar. "
-                        "Con tu mesada es igual: un plan para el mes.",
-                        "Lo de las metas se aparta el día de pago y el mes de cada quien cierra en ₡0.",
+                        "El día de pago, papá y mamá sirven cada lugar: lo de la casa, el fondo, las metas y "
+                        "lo propio de cada quien, sin mezclar.",
+                        "Con tu mesada es igual: un plan para el mes. Lo de las metas se aparta primero y el "
+                        "mes cierra en ₡0.",
                         "Después, cada gasto va al registro con su categoría."),
                   texto("El registro manda",
                         "Para saber en qué se fue tu mesada miras tu registro. Lo anotado es lo que cuenta.",
@@ -304,7 +305,8 @@ def lecciones_joven_baja(d):
                        "Está ligada a tus responsabilidades: haces tu parte y la mesada llega.",
                        "Tienes dos herramientas: tu plan y tu registro."),
                   texto("Cómo lo hacen en tu casa",
-                        "En el libro está la parte de cada quien: cuánto le toca cubrir y cuánto apartar.",
+                        "El día de pago, papá y mamá sirven cada lugar de la casa: cada parte queda en su "
+                        "lugar, sin mezclar.",
                         "Con tu mesada es igual: un plan para la semana.",
                         "La hoja Mesadas del libro tiene un bloque que es tuyo."),
                   casa("En casa el dinero de cada quien lleva plan y registro, y el mes cierra en ₡0. Tu mesada "

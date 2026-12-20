@@ -153,13 +153,13 @@ def lecciones_casa(d):
                            "Por eso se llama 'a cero'."),
                       texto("El dinero sin nombre es el que se pierde",
                             "Lo que sobra 'por si acaso' se va en pequeñas cosas y nadie sabe en qué. La salida es "
-                            "repartirlo el mismo día con una regla fija.",
+                            "repartirlo el mismo día con una regla fija, cada parte a su lugar.",
                             "La regla se decide una vez, en la hoja Plan. El libro la aplica todos los meses."),
                       pasos("Cómo se hace, en cuatro pasos",
                             "Sumar todo lo que entra en el mes.",
                             "Restar las obligaciones.",
                             "Apartar la reserva para gastos anuales.",
-                            "Repartir el resto entre las metas, hasta que quede ₡0."),
+                            "Repartir el resto entre las metas, cada parte a su lugar, hasta que quede ₡0."),
                       cifra("Para repartir en un mes normal", c(d["disponible"]), "con la regla de la familia",
                             ("Fondo de emergencia", c(m["Fondo de emergencia"]), "60 %"),
                             ("Necesidades de los hijos", c(m["Necesidades de los hijos"]), "15 %"),
@@ -171,8 +171,9 @@ def lecciones_casa(d):
                             f"Con la misma regla, el fondo de emergencia recibe {c(d['fondo_febrero'])}: en un solo mes "
                             "avanza lo de varios.",
                             "La regla no cambia. Cambia el monto, y las metas crecen solas."),
-                      casa("Lo de las metas se aparta el día de pago y después se marca la casilla en Hábitos. Así el mes "
-                           "de cada quien cierra en ₡0.",
+                      casa("El día de pago, los dos padres sirven cada lugar, sin mezclar; lo de las metas se "
+                           "aparta y después se marca la casilla en Hábitos. Así el mes de cada quien cierra "
+                           "en ₡0.",
                            "Esta lección se aplica así: el saldo de cada quien se ve en la hoja Mi mes "
                            "y en Balance por persona."),
                       ],
@@ -375,9 +376,9 @@ def lecciones_casa(d):
                             "diario.",
                             "No está en la cuenta del gasto diario: ahí se gasta.",
                             "Cada retiro se anota en Metas."),
-                      casa("El fondo se llena con la parte de cada quien, que se aparta el día de pago.",
-                           "Esta lección se aplica así: el día de pago, cada quien aparta su parte del fondo y marca su "
-                           "casilla en Hábitos."),
+                      casa("El fondo se llena el día de pago, cuando los dos padres sirven cada lugar por separado.",
+                           "Esta lección se aplica así: el día de pago, los dos padres llenan cada lugar y cada quien "
+                           "marca su casilla en Hábitos."),
                       cifra("Ya tienen una semilla", c(d["semilla"]), "apartada para el fondo",
                             ("Cubre", f"{d['semilla_meses']:.1f}".replace(".", ",") + " meses", "de gasto esencial"),
                             ("Meta de 2027", c(d["etapa3"]), "70 % de tres meses")),
@@ -565,7 +566,7 @@ def lecciones_casa(d):
                            "Una reunión al mes son cuatro horas al año: es todo el tiempo que pide este plan."),
                       pasos("El guion, en cuatro pasos de 5 minutos",
                             "Lo que sí salió: cada quien dice una cosa que le salió bien en el mes.",
-                            "Las cifras del libro: Resumen y Balance por persona.",
+                            "Las cifras del libro: cuánto fue a cada lugar, con el Resumen y el Balance por persona.",
                             "Lo que se pasó: se busca la causa (no se anotó, no estaba previsto o no se apartó).",
                             "Una sola decisión para el mes que viene."),
                       texto("La racha",

@@ -513,8 +513,9 @@ EN_CASA = [
     "Para saber en qué se fue el dinero se mira la hoja del mes, que trae cada gasto con su categoría. Lo "
     "anotado es lo que cuenta.",
     "Ahorro primero",
-    "El día de pago, cada uno aparta lo de sus metas y marca su casilla en Hábitos. En la "
-    "reunión se miran el Resumen y el Balance por persona.",
+    "El día de pago, los dos padres sirven cada lugar: lo de la casa, el fondo, las metas y lo "
+    "propio de cada quien. Cada parte queda en su lugar, sin mezclar. En la reunión se mira "
+    "cuánto fue a cada lugar.",
 ]
 
 # Cómo se aplica cada lección en casa (una por lección, en el mismo orden)
@@ -524,7 +525,7 @@ EN_CASA_CLASE = [
     "el domingo se pasan al registro los recibos de la semana. Ahí queda cada gasto con su categoría.",
     "el día que llega un ingreso extraordinario, quien lo recibe lo anota en Ingresos y se reparte ese mismo día.",
     "quien se sorprende con un gasto lo anota ese mismo día en Gastos anuales: la próxima vez ya está reservado.",
-    "el fondo se llena con la parte de cada quien, que se aparta el día de pago.",
+    "el fondo se llena el día de pago, cuando los dos padres sirven cada lugar por separado.",
     "ninguna deuda nueva sin pasar por la reunión del mes.",
     "las metas de bienestar se deciden en la reunión; el monto y el mes se escriben en Plan.",
     "cada quien averigua sus cuotas en la CCSS y las anota en Metas.",
@@ -680,7 +681,7 @@ def clases():
          TEXTO_CLASE_PENSION[2] or ejemplo_pension, TEXTO_CLASE_PENSION[3]),
         ("La reunión familiar y la racha",
          ["El presupuesto se decide una vez y se cuida cada mes. La reunión es ese momento: 20 minutos, el "
-          "último domingo del mes.",
+          "último domingo del mes. En los cinco minutos de cifras se mira cuánto fue a cada lugar.",
           "Primero se mira lo que sí salió. Después lo que se pasó. Al final se toma una sola decisión para "
           "el mes que viene.",
           "La racha cuenta los meses seguidos en que se cumplieron los cuatro hábitos. Si se rompe, lo "
@@ -832,10 +833,11 @@ def hoja_inicio(wb):
             f"1. {EN_CASA[0]}. Cada uno sabe cuánto le toca cubrir y cuánto apartar en el mes.",
             f"2. {EN_CASA[2]}. Para saber en qué se fue el dinero se mira la hoja del mes, que trae cada gasto "
             "con su categoría.",
-            "3. Ahorro primero: el día de pago, cada quien aparta lo de sus metas y marca su casilla en "
-            "Hábitos.",
+            "3. Ahorro primero: el día de pago, los dos padres sirven cada lugar, sin mezclar, y cada "
+            "quien aparta lo de sus metas y marca su casilla en Hábitos.",
             "4. Todo ingreso que no es de todos los meses (freelance, alquiler de la propiedad, bonos) se "
-            "reparte el mismo día que llega, con la regla de la hoja Plan.",
+            "reparte el mismo día que llega, con la regla de la hoja Plan: cada parte directa a su "
+            "lugar.",
             "5. El fondo de emergencia solo se usa para lo que está en la lista 'Qué es una emergencia'. "
             "Cada retiro se anota en Metas.",
             "6. Los gastos en dólares se pagan con ingresos en dólares.",
@@ -843,7 +845,7 @@ def hoja_inicio(wb):
             "reunión del mes.",
             "8. Toda compra mayor a ₡50.000 espera 48 horas y necesita el acuerdo de ambos.",
             "9. Reunión de 20 minutos el último domingo de cada mes, con el guion de la hoja Hábitos. Se miran "
-            "las cifras del libro: Resumen y Balance por persona.",
+            "las cifras del libro: cuánto fue a cada lugar, el Resumen y el Balance por persona.",
             f"10. {SARA} recibe su mesada cada mes y {CARLOS_ALFONSO} cada semana, ligada a sus "
             "responsabilidades. El plan y el registro de los dos van en la hoja Mesadas.",
             "11. Si un mes sale en déficit, el ajuste sale de salidas y ropa, nunca del fondo de emergencia.",
@@ -1692,7 +1694,8 @@ def hoja_resumen(wb):
 
 ETAPAS_PASOS = [
     ("Anotar cada gasto con el método de la Clase 3.",
-     "El día de pago, repartir el dinero disponible con la regla de esta hoja.",
+     "El día de pago, los dos padres reparten el dinero disponible con la regla de esta hoja: cada "
+     "parte a su lugar, sin mezclar.",
      "Último domingo: reunión de 20 minutos y marcar el mes en Hábitos."),
     ("Confirmar que la semilla está apartada y anotada en Metas.",
      "Guardar el fondo en un lugar seguro, apartado del dinero del gasto diario.",
@@ -1757,7 +1760,8 @@ def hoja_plan(wb):
     ws.sheet_view.showGridLines = False
     ancho(ws, {"A": 30, "B": 16, "C": 16, "D": 16, "E": 16, "F": 16, "G": 16, "H": 46})
     titulo(ws, f"Plan de finanzas de la familia: {ANIO} en cinco etapas",
-           "Celdas amarillas: aquí se cambian los porcentajes, los montos y los meses de las metas", col_fin=8)
+           "Celdas amarillas: los números son de la familia; si no calzan, se cambian aquí: "
+           "porcentajes, montos y meses de las metas", col_fin=8)
     primero, ultimo = PL_ETAPA_INI, PL_ETAPA_FIN
     celda(ws, PL_ETAPA_NUM, 1, "Etapa actual (1 a 5; 0 quiere decir que todas están cumplidas)", negrita=True)
     celda(ws, PL_ETAPA_NUM, 2, f'=IFERROR(MATCH("No",$F${primero}:$F${ultimo},0),0)', formato="0", negrita=True,
@@ -1788,7 +1792,8 @@ def hoja_plan(wb):
         ws.merge_cells(f"{col[0]}{PL_ETAPA_ENC}:{col[1]}{PL_ETAPA_ENC}")
     etapas = [
         ("Empezar bien",
-         "Anotar los gastos, repartir el dinero disponible el día de pago y hacer la reunión del mes.",
+         "Anotar los gastos, repartir el dinero disponible el día de pago, cada parte a su lugar, y "
+         "hacer la reunión del mes.",
          "Algún mes quedó completo: los cuatro hábitos en verde (hoja Hábitos).",
          f'=IFERROR(INDEX(Hábitos!$F${H_INI}:$F${H_FIN},MATCH("Sí",Hábitos!$F${H_INI}:$F${H_FIN},0)),"No")',
          "Dos semanas bastan para crear el hábito. El registro se hace con el método de la Clase 3."),
@@ -1990,8 +1995,8 @@ def hoja_plan(wb):
 
 GUION = [
     ("5 min", f"Lo que sí salió. Cada quien dice una cosa que le salió bien en el mes."),
-    ("5 min", "Las cifras del libro. Se miran el Resumen y el Balance por persona: ingreso, gasto real y "
-              "cuánto se apartó para cada meta."),
+    ("5 min", "Las cifras del libro. Se mira cuánto fue a cada lugar en el mes, con el Resumen y el "
+              "Balance por persona: ingreso, gasto real y cuánto se apartó para cada meta."),
     ("5 min", "Lo que se pasó. Se busca la causa: no se anotó, no estaba previsto o no se apartó."),
     ("5 min", "Una sola decisión para el mes que viene. Se escribe en la última columna de la tabla."),
 ]
