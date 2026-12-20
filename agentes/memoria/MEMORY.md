@@ -1,0 +1,3 @@
+- [Todo en español](feedback-spanish-everything.md) — respuestas, preguntas, entregables y razonamiento
+- [Presupuesto familiar 2027](project-mb2027-presupuesto-familiar.md) — mb2027, libro de Excel de 24 hojas con plan en cinco etapas, clases y tres páginas web de aprendizaje; cifras, decisiones y pendientes; el manejo individual del dinero se dice de pasada y sin mencionar la app del banco
+- [Trampas de Excel y web en mb2027](reference-mb2027-trampas-excel.md) — formato condicional con bgColor, fórmulas que impiden abrir, Value2 que convierte texto en fecha, filas distintas por hoja, oyentes y rejillas de las páginas, parches que rompen la sangría y CRLF

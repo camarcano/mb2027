@@ -1,0 +1,48 @@
+/* Estilos de la presentación en familia (van después de comun.css) */
+.indice__rutas { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 4px; }
+.indice__rutas .pill { min-height: 42px; cursor: pointer; border: 1.5px solid var(--linea); background: var(--superficie); color: var(--tinta); font-size: .95rem; text-decoration: none; }
+.indice__rutas .pill--activa { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); }
+.indice__ayuda { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 18px; color: var(--tinta-2); font-size: .92rem; }
+kbd { font: inherit; font-weight: 700; padding: 1px 7px; border: 1px solid var(--linea); border-bottom-width: 2px; border-radius: 6px; background: var(--superficie); }
+
+/* Índice de lecciones (la presentación no carga curso.css) */
+.lista-lecciones { margin-top: 16px; }
+.lista-lecciones .ficha { margin-bottom: 10px; }
+.lista-lecciones .ficha__titulo { grid-column: 2; font-size: 1.02rem; }
+.ficha--lista .pill { grid-column: 3; grid-row: 1 / span 2; justify-self: end; }
+.ficha__detalle { grid-column: 2; color: var(--tinta-2); font-size: .9rem; }
+
+body.en-presentacion { overflow: hidden; }
+body.en-presentacion > .barra { display: none; }
+.pres { position: fixed; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; background: var(--fondo); }
+.pres__progreso { position: fixed; top: 0; left: 0; right: 0; height: 5px; background: var(--superficie-2); z-index: 30; }
+.pres__progreso div { height: 100%; background: var(--acento); transition: width .2s; }
+.pres__barra { display: flex; align-items: center; gap: 8px 12px; padding: 12px 12px 4px 16px; min-width: 0; }
+.pres__barra .barra__titulo { font-size: .98rem; }
+.pres__cuenta { color: var(--tinta-2); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: .95rem; }
+.pres__escenario { overflow: auto; padding: 2vmin 6vmin; display: grid; align-content: center; justify-items: center;
+  font-size: clamp(15px, 2.25vmin, 28px); touch-action: pan-y; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.pres__escenario > * { width: 100%; max-width: 1120px; }
+.pres__escenario .tarjeta { padding: 3.2vmin 4.5vmin; }
+.pres__escenario .dia h2 { margin-bottom: .6em; }
+.pres__escenario .puntos { gap: .55em; }
+.pres__escenario .cajas { margin-top: 1em; }
+.pres__escenario .vista-cifra__valor { font-size: 2.6em; }
+.pres__presencia { padding: 0 12px 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.pres__salto { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.pres__salto button { width: 12px; height: 12px; padding: 0; border: 0; border-radius: 50%; background: var(--linea); cursor: pointer; }
+.pres__salto button.actual { background: var(--acento); width: 30px; border-radius: 999px; }
+.pres__salto button.vista { background: var(--acento-suave); }
+.pres__titulo { text-align: center; display: grid; gap: 12px; justify-items: center; min-width: 0; overflow-wrap: anywhere; }
+.pres__titulo h1 { font-size: 2.3em; max-width: 18em; }
+.pres__resumen { font-size: 1.15em; color: var(--tinta-2); max-width: 30em; }
+.pres__conversar h2 { font-size: 1.75em; margin: .3em 0 .6em; }
+.pres__conversar .aviso { margin-top: 1.2em; font-size: .92em; text-align: left; }
+.pres__fin { text-align: center; display: grid; gap: 10px; justify-items: center; }
+
+@media (max-width: 600px) {
+  .pres__barra .chico { display: none; }
+  .pres__escenario { font-size: 16px; padding: 8px 16px; align-content: start; }
+  .pres__escenario .tarjeta { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .pres__progreso div { transition: none; } }

@@ -1,0 +1,119 @@
+/* Estilos de la práctica con simuladores (van después de comun.css) */
+.simuladores { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin: 18px 0 8px; }
+
+.sim__cabecera { margin-bottom: 14px; }
+.sim__cabecera p { color: var(--tinta-2); margin-bottom: 0; }
+.panel { display: grid; gap: 16px; }
+@media (min-width: 900px) {
+  .panel { grid-template-columns: minmax(280px, 5fr) minmax(0, 7fr); align-items: start; }
+  .panel--pleno { grid-template-columns: 1fr; }
+}
+.panel__entradas { display: grid; gap: 14px; }
+.panel__resultados { display: grid; gap: 14px; }
+
+.campo-numero { display: grid; gap: 4px; }
+.campo-numero__etiqueta { font-size: .92rem; font-weight: 600; }
+.campo-numero .entrada input { min-width: 0; width: 100%; }
+
+.elecciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.elecciones button {
+  min-height: 42px; padding: 8px 14px; border-radius: 999px;
+  border: 1.5px solid var(--linea); background: var(--superficie); color: var(--tinta);
+  font-weight: 600; font-size: .93rem; text-align: left;
+}
+.elecciones button:hover { border-color: var(--acento); }
+.elecciones button.elegido { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); }
+
+.deslizador { display: grid; gap: 2px; }
+.deslizador__etiqueta { display: flex; justify-content: space-between; gap: 10px; font-weight: 600; }
+.deslizador__etiqueta output { font-variant-numeric: tabular-nums; color: var(--acento); font-weight: 700; white-space: nowrap; }
+.deslizador__fila { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; }
+.deslizador__fila small { color: var(--tinta-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.cifra-principal { font-size: clamp(2.6rem, 9vw, 4.2rem); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; color: var(--tinta); }
+.cifra-etiqueta { color: var(--tinta-2); font-size: 1rem; }
+.losas { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.losa { background: var(--superficie-2); border-radius: 12px; padding: 14px 16px; display: grid; gap: 2px; align-content: start; }
+.losa__etiqueta { font-size: .9rem; color: var(--tinta-2); font-weight: 600; }
+.losa__valor { font-size: 1.5rem; font-weight: 700; line-height: 1.15; }
+.losa__nota { font-size: .88rem; color: var(--tinta-2); }
+.losa--cumplida { box-shadow: inset 0 0 0 1.5px var(--ok); }
+
+.lista-reparto { display: grid; gap: 8px; }
+.fila-reparto { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; }
+.fila-reparto i { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.fila-reparto__texto { display: grid; }
+.fila-reparto__texto small { color: var(--tinta-2); }
+.fila-reparto output { font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.suma { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 12px; background: var(--superficie-2); font-weight: 650; }
+.suma output { font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+
+/* Gráficas */
+.graf { position: relative; width: 100%; }
+.graf__svg { display: block; width: 100%; overflow: visible; touch-action: pan-y; }
+.graf__linea { stroke: var(--g-linea); stroke-width: 1; shape-rendering: crispEdges; }
+.graf__eje { stroke: var(--g-eje); stroke-width: 1; shape-rendering: crispEdges; }
+.graf__cruz { stroke: var(--g-eje); stroke-width: 1; }
+.graf__referencia { stroke: var(--g-tinta-2); stroke-width: 1; stroke-dasharray: 4 4; }
+.graf__texto { fill: var(--g-muted); font-size: 12px; font-variant-numeric: tabular-nums; font-family: inherit; }
+.graf__texto--fuerte { fill: var(--g-tinta-2); font-weight: 600; }
+.graf__texto--fin { fill: var(--g-tinta-2); font-weight: 600; paint-order: stroke; stroke: var(--superficie); stroke-width: 4px; stroke-linejoin: round; }
+.graf__columna { transition: opacity .1s; }
+.graf__tooltip {
+  position: absolute; top: 4px; left: 0; transform: translateX(-50%); z-index: 5;
+  display: none; pointer-events: none; max-width: 260px;
+  padding: 8px 12px; border-radius: 10px;
+  background: var(--tinta); color: var(--fondo); font-size: .88rem;
+  box-shadow: var(--sombra);
+}
+.graf__tooltip.activa { display: block; }
+.graf__tooltip__titulo { font-weight: 700; margin-bottom: 2px; }
+.graf__fila { display: flex; justify-content: space-between; gap: 16px; }
+.graf__fila b { font-variant-numeric: tabular-nums; }
+.graf__detalle { color: var(--tinta-2); margin-top: 4px; }
+.graf__llave { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.leyenda { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .9rem; color: var(--tinta-2); margin-bottom: 6px; }
+.leyenda__item { display: inline-flex; align-items: center; gap: 7px; }
+.leyenda__item i { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.titulo-grafica { font-size: .98rem; font-weight: 650; margin-bottom: 6px; }
+.tabla-datos { margin-top: 8px; font-size: .9rem; }
+.tabla-datos summary { cursor: pointer; color: var(--acento); font-weight: 600; min-height: 32px; display: flex; align-items: center; }
+.tabla-datos table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; margin-top: 6px; }
+.tabla-datos th, .tabla-datos td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--linea); font-weight: 500; }
+.tabla-datos th:first-child { text-align: left; }
+.tabla-datos thead th { color: var(--tinta-2); font-weight: 600; }
+.tabla-datos tbody th { text-align: left; font-weight: 600; }
+
+.barra-seg { display: flex; gap: 2px; height: 28px; }
+.barra-seg__parte { border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; min-width: 0; }
+.barra-seg__texto { font-size: .82rem; font-weight: 700; color: #fff; padding: 0 8px; white-space: nowrap; }
+
+/* Gastos anuales */
+.tabla-anuales { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.tabla-anuales th { text-align: left; color: var(--tinta-2); font-size: .86rem; font-weight: 600; padding: 4px 6px; }
+.tabla-anuales td { padding: 4px 4px 4px 0; }
+.tabla-anuales .campo { min-height: 42px; padding: 6px 10px; }
+.tabla-anuales input { width: 100%; min-width: 0; text-align: right; }
+.tabla-anuales td:nth-child(2) input { text-align: left; }
+.tabla-anuales .quitar { min-width: 40px; min-height: 40px; padding: 4px 10px; }
+.tabla-anuales select { width: 100%; min-width: 0; padding: 6px 6px; text-align: center; }
+.tabla-anuales td:last-child { padding-right: 0; }
+
+/* Registro relámpago */
+.juego { display: grid; gap: 14px; }
+.juego__marcador { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; }
+.juego__tiempo { height: 10px; }
+.compra { padding: 22px 18px; text-align: center; display: grid; gap: 4px; }
+.compra__detalle { font-size: 1.1rem; color: var(--tinta-2); }
+.compra__monto { font-size: clamp(1.9rem, 7vw, 2.8rem); font-weight: 700; line-height: 1.1; }
+.compra__origen { font-size: .9rem; color: var(--tinta-2); }
+.opciones-juego { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.opciones-juego .opcion { min-height: 60px; font-weight: 600; }
+.opciones-juego .opcion.bien { border-color: var(--ok); background: var(--ok-suave); }
+.opciones-juego .opcion.mal { border-color: var(--mal); background: var(--mal-suave); }
+.juego__aviso { min-height: 26px; font-weight: 650; }
+.juego__fin { text-align: center; display: grid; gap: 6px; justify-items: center; }
+.juego__fin .cifra-principal { color: var(--acento); }
+.racha { display: inline-flex; gap: 4px; }
+.racha i { width: 10px; height: 10px; border-radius: 50%; background: var(--linea); }
+.racha i.llena { background: var(--realce); }

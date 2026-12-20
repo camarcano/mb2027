@@ -1,0 +1,1602 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Simuladores para practicar lo de las clases.">
+<title>Práctica con simuladores</title>
+<script>try{var t=localStorage.getItem('mb.tema');if(t==='claro'||t==='oscuro'){document.documentElement.setAttribute('data-tema',t);}}catch(e){}</script>
+<style>
+/* Estilos comunes a las tres páginas. Sin librerías: fuentes del sistema y modo claro y oscuro. */
+:root {
+  color-scheme: light dark;
+  --fondo: #f7f5f0;
+  --superficie: #ffffff;
+  --superficie-2: #f0ede6;
+  --tinta: #1d1b18;
+  --tinta-2: #5d574f;
+  --linea: #e1dcd2;
+  --acento: #0f6b5c;
+  --sobre-acento: #ffffff;
+  --acento-suave: #dff0ea;
+  --fijo-acento: #0b4f44;
+  --realce: #b7791f;
+  --realce-suave: #fdf0d5;
+  --ok: #1e7a3c;
+  --ok-suave: #dff1e3;
+  --mal: #b3261e;
+  --mal-suave: #fbe3e1;
+  --radio: 14px;
+  --sombra: 0 1px 2px rgba(29, 27, 24, .06), 0 6px 20px rgba(29, 27, 24, .06);
+  --casa-borde: #c9922e;
+  /* Colores de las gráficas: paleta validada (orden fijo) y tintas del eje */
+  --serie-1: #2a78d6; --serie-2: #eb6834; --serie-3: #1baf7a; --serie-4: #eda100; --serie-5: #e87ba4; --serie-6: #008300;
+  --g-tinta-2: #52514e; --g-muted: #898781; --g-linea: #e1e0d9; --g-eje: #c3c2b7;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    --fondo: #161412;
+    --superficie: #201d1a;
+    --superficie-2: #2a2622;
+    --tinta: #f2eee8;
+    --tinta-2: #b9b1a7;
+    --linea: #3a352f;
+    --acento: #6fcbb6;
+    --sobre-acento: #0b2c26;
+    --acento-suave: #183b34;
+    --fijo-acento: #9adfd0;
+    --realce: #e6b45c;
+    --realce-suave: #3a2d14;
+    --ok: #7bd49a;
+    --ok-suave: #1b3524;
+    --mal: #ff9a92;
+    --mal-suave: #43201d;
+    --sombra: 0 1px 2px rgba(0, 0, 0, .4), 0 6px 20px rgba(0, 0, 0, .35);
+    --casa-borde: #d9a545;
+    --serie-1: #3987e5; --serie-2: #d95926; --serie-3: #199e70; --serie-4: #c98500; --serie-5: #d55181; --serie-6: #008300;
+    --g-tinta-2: #c3c2b7; --g-muted: #898781; --g-linea: #2c2c2a; --g-eje: #383835;
+  }
+}
+:root[data-tema="oscuro"] {
+  --fondo: #161412; --superficie: #201d1a; --superficie-2: #2a2622; --tinta: #f2eee8; --tinta-2: #b9b1a7;
+  --linea: #3a352f; --acento: #6fcbb6; --sobre-acento: #0b2c26; --acento-suave: #183b34;
+  --fijo-acento: #9adfd0; --realce: #e6b45c; --realce-suave: #3a2d14; --ok: #7bd49a; --ok-suave: #1b3524;
+  --mal: #ff9a92; --mal-suave: #43201d; --sombra: 0 1px 2px rgba(0, 0, 0, .4), 0 6px 20px rgba(0, 0, 0, .35);
+  --casa-borde: #d9a545;
+  --serie-1: #3987e5; --serie-2: #d95926; --serie-3: #199e70; --serie-4: #c98500; --serie-5: #d55181; --serie-6: #008300;
+  --g-tinta-2: #c3c2b7; --g-muted: #898781; --g-linea: #2c2c2a; --g-eje: #383835;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+}
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; font-weight: 650; letter-spacing: -.01em; }
+h1 { font-size: clamp(1.7rem, 4.5vw, 2.5rem); }
+h2 { font-size: clamp(1.3rem, 3.4vw, 1.8rem); }
+h3 { font-size: 1.1rem; }
+p { margin: 0 0 .8em; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--acento); }
+
+.barra {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 12px;
+  min-height: 56px; padding: 8px 16px;
+  background: var(--superficie);
+  border-bottom: 1px solid var(--linea);
+}
+.barra__titulo { font-weight: 650; font-size: 1.05rem; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.barra__persona { color: var(--tinta-2); font-size: .9rem; white-space: nowrap; }
+.contenedor { max-width: 980px; margin: 0 auto; padding: 20px 16px 56px; }
+.contenedor--angosto { max-width: 720px; }
+.oculto { display: none !important; }
+.chico { font-size: .9rem; }
+.tinta-2 { color: var(--tinta-2); }
+.centrado { text-align: center; }
+
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 46px; padding: 10px 20px;
+  border-radius: 999px; border: 1px solid transparent;
+  background: var(--acento); color: var(--sobre-acento);
+  font-weight: 600; text-decoration: none;
+  transition: background .15s, transform .06s;
+}
+.boton:active { transform: translateY(1px); }
+.boton:hover { background: var(--fijo-acento); }
+.boton:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.boton--segundo { background: transparent; color: var(--tinta); border-color: var(--linea); }
+.boton--segundo:hover { background: var(--superficie-2); }
+.boton--fantasma { background: transparent; color: var(--acento); min-height: 40px; padding: 6px 12px; }
+.boton--fantasma:hover { background: var(--acento-suave); }
+.boton--grande { min-height: 54px; padding: 14px 28px; font-size: 1.08rem; }
+
+.tarjeta {
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  padding: 20px;
+  box-shadow: var(--sombra);
+}
+.tarjeta--clic { display: block; color: inherit; text-decoration: none; transition: border-color .15s, transform .06s; }
+.tarjeta--clic:hover { border-color: var(--acento); }
+.tarjeta--clic:active { transform: translateY(1px); }
+
+.ficha {
+  display: grid; gap: 8px; text-align: left;
+  padding: 20px 18px; min-height: 132px;
+  background: var(--superficie); color: inherit; text-decoration: none;
+  border: 1px solid var(--linea); border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  transition: border-color .15s, transform .06s;
+}
+.ficha:hover { border-color: var(--acento); }
+.ficha:active { transform: translateY(1px); }
+.ficha__titulo { font-size: 1.15rem; font-weight: 650; line-height: 1.25; }
+.ficha__texto { color: var(--tinta-2); font-size: .95rem; }
+.ficha__pie { margin-top: auto; font-weight: 600; color: var(--acento); font-size: .95rem; }
+.ficha--lista { grid-template-columns: auto 1fr auto; align-items: center; min-height: 0; padding: 14px 16px; gap: 14px; }
+.ficha--lista:hover { transform: none; }
+
+.numero {
+  display: inline-grid; place-items: center;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--acento-suave); color: var(--acento);
+  font-weight: 700; flex: none;
+}
+.numero--ok { background: var(--ok-suave); color: var(--ok); }
+
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 11px; border-radius: 999px;
+  background: var(--superficie-2); color: var(--tinta-2);
+  font-size: .82rem; font-weight: 600; white-space: nowrap;
+}
+.pill--ok { background: var(--ok-suave); color: var(--ok); }
+.pill--acento { background: var(--acento-suave); color: var(--acento); }
+.pill--realce { background: var(--realce-suave); color: var(--realce); }
+
+.barra-progreso { height: 8px; border-radius: 999px; background: var(--superficie-2); overflow: hidden; }
+.barra-progreso__lleno { height: 100%; background: var(--acento); border-radius: 999px; transition: width .25s; }
+
+.casa {
+  border: 1.5px solid var(--casa-borde);
+  border-left-width: 8px;
+  border-radius: var(--radio);
+  background: var(--realce-suave);
+  padding: 18px 20px;
+}
+.casa__etiqueta {
+  display: inline-block; margin-bottom: 10px;
+  font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--realce);
+}
+
+.aviso { border-radius: var(--radio); padding: 14px 18px; border: 1px solid var(--linea); background: var(--superficie-2); }
+.aviso--ok { background: var(--ok-suave); border-color: transparent; }
+.aviso--mal { background: var(--mal-suave); border-color: transparent; }
+
+.campo {
+  width: 100%; min-height: 48px; padding: 10px 14px;
+  border: 1.5px solid var(--linea); border-radius: 10px;
+  background: var(--fondo); color: var(--tinta);
+}
+.campo:focus { outline: 2px solid var(--acento); outline-offset: 1px; border-color: var(--acento); }
+
+.entrada { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; }
+.entrada input { flex: 1 1 160px; min-width: 0; }
+.entrada__unidad {
+  display: inline-flex; align-items: center; padding: 0 14px;
+  border: 1.5px solid var(--linea); border-radius: 10px;
+  background: var(--superficie-2); color: var(--tinta-2); font-weight: 600;
+}
+
+input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 36px; background: transparent; margin: 0; }
+input[type="range"]::-webkit-slider-runnable-track { height: 8px; border-radius: 999px; background: var(--superficie-2); }
+input[type="range"]::-moz-range-track { height: 8px; border-radius: 999px; background: var(--superficie-2); }
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 28px; height: 28px; margin-top: -10px;
+  border-radius: 50%; background: var(--acento); border: 3px solid var(--superficie);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .25);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--acento); border: 3px solid var(--superficie);
+}
+
+.pila { display: grid; gap: 12px; }
+.filas { display: grid; gap: 10px; }
+.botones { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.botones--fin { justify-content: flex-end; }
+.botones--entre { justify-content: space-between; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.icono { display: inline-flex; flex: none; }
+
+/* Diapositivas de una lección (las usan el curso y la presentación) */
+.dia h2 { margin-bottom: 14px; }
+.dia__texto { font-size: 1.08rem; }
+.puntos { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.puntos li { position: relative; padding-left: 26px; }
+.puntos li::before {
+  content: ""; position: absolute; left: 4px; top: .62em;
+  width: 9px; height: 9px; border-radius: 50%; background: var(--acento);
+}
+.pasos { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; counter-reset: paso; }
+.pasos li { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; }
+.pasos__n {
+  display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--acento); color: var(--sobre-acento); font-weight: 700; font-size: .95rem;
+}
+.vista-cifra { display: grid; gap: 2px; }
+.vista-cifra__valor { font-size: clamp(2rem, 7vw, 3.2rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.1; color: var(--acento); font-variant-numeric: tabular-nums; }
+.cajas { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 16px; }
+.caja { background: var(--superficie-2); border-radius: 10px; padding: 12px 14px; display: grid; gap: 2px; align-content: start; }
+.caja__titulo { font-size: .88rem; color: var(--tinta-2); font-weight: 600; }
+.caja__valor { font-size: 1.3rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.caja__texto { font-size: .86rem; color: var(--tinta-2); }
+.comparar { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.comparar__col { border: 1px solid var(--linea); border-radius: 12px; padding: 14px 16px; background: var(--superficie-2); display: grid; gap: 8px; align-content: start; }
+.comparar__col h3 { margin: 0; }
+.comparar dl { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; }
+.comparar dt { color: var(--tinta-2); }
+.comparar dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; text-align: right; }
+.comparar__col p { margin: 0; }
+.casa__texto { font-size: 1.1rem; font-weight: 550; }
+.casa .puntos { margin-top: 10px; }
+
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .contenedor { padding: 16px 16px 48px; }
+  .tarjeta { padding: 16px; border-radius: 12px; }
+  .barra__persona { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* Estilos de la práctica con simuladores (van después de comun.css) */
+.simuladores { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin: 18px 0 8px; }
+
+.sim__cabecera { margin-bottom: 14px; }
+.sim__cabecera p { color: var(--tinta-2); margin-bottom: 0; }
+.panel { display: grid; gap: 16px; }
+@media (min-width: 900px) {
+  .panel { grid-template-columns: minmax(280px, 5fr) minmax(0, 7fr); align-items: start; }
+  .panel--pleno { grid-template-columns: 1fr; }
+}
+.panel__entradas { display: grid; gap: 14px; }
+.panel__resultados { display: grid; gap: 14px; }
+
+.campo-numero { display: grid; gap: 4px; }
+.campo-numero__etiqueta { font-size: .92rem; font-weight: 600; }
+.campo-numero .entrada input { min-width: 0; width: 100%; }
+
+.elecciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.elecciones button {
+  min-height: 42px; padding: 8px 14px; border-radius: 999px;
+  border: 1.5px solid var(--linea); background: var(--superficie); color: var(--tinta);
+  font-weight: 600; font-size: .93rem; text-align: left;
+}
+.elecciones button:hover { border-color: var(--acento); }
+.elecciones button.elegido { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); }
+
+.deslizador { display: grid; gap: 2px; }
+.deslizador__etiqueta { display: flex; justify-content: space-between; gap: 10px; font-weight: 600; }
+.deslizador__etiqueta output { font-variant-numeric: tabular-nums; color: var(--acento); font-weight: 700; white-space: nowrap; }
+.deslizador__fila { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; }
+.deslizador__fila small { color: var(--tinta-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.cifra-principal { font-size: clamp(2.6rem, 9vw, 4.2rem); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; color: var(--tinta); }
+.cifra-etiqueta { color: var(--tinta-2); font-size: 1rem; }
+.losas { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.losa { background: var(--superficie-2); border-radius: 12px; padding: 14px 16px; display: grid; gap: 2px; align-content: start; }
+.losa__etiqueta { font-size: .9rem; color: var(--tinta-2); font-weight: 600; }
+.losa__valor { font-size: 1.5rem; font-weight: 700; line-height: 1.15; }
+.losa__nota { font-size: .88rem; color: var(--tinta-2); }
+.losa--cumplida { box-shadow: inset 0 0 0 1.5px var(--ok); }
+
+.lista-reparto { display: grid; gap: 8px; }
+.fila-reparto { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; }
+.fila-reparto i { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.fila-reparto__texto { display: grid; }
+.fila-reparto__texto small { color: var(--tinta-2); }
+.fila-reparto output { font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.suma { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 12px; background: var(--superficie-2); font-weight: 650; }
+.suma output { font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+
+/* Gráficas */
+.graf { position: relative; width: 100%; }
+.graf__svg { display: block; width: 100%; overflow: visible; touch-action: pan-y; }
+.graf__linea { stroke: var(--g-linea); stroke-width: 1; shape-rendering: crispEdges; }
+.graf__eje { stroke: var(--g-eje); stroke-width: 1; shape-rendering: crispEdges; }
+.graf__cruz { stroke: var(--g-eje); stroke-width: 1; }
+.graf__referencia { stroke: var(--g-tinta-2); stroke-width: 1; stroke-dasharray: 4 4; }
+.graf__texto { fill: var(--g-muted); font-size: 12px; font-variant-numeric: tabular-nums; font-family: inherit; }
+.graf__texto--fuerte { fill: var(--g-tinta-2); font-weight: 600; }
+.graf__texto--fin { fill: var(--g-tinta-2); font-weight: 600; paint-order: stroke; stroke: var(--superficie); stroke-width: 4px; stroke-linejoin: round; }
+.graf__columna { transition: opacity .1s; }
+.graf__tooltip {
+  position: absolute; top: 4px; left: 0; transform: translateX(-50%); z-index: 5;
+  display: none; pointer-events: none; max-width: 260px;
+  padding: 8px 12px; border-radius: 10px;
+  background: var(--tinta); color: var(--fondo); font-size: .88rem;
+  box-shadow: var(--sombra);
+}
+.graf__tooltip.activa { display: block; }
+.graf__tooltip__titulo { font-weight: 700; margin-bottom: 2px; }
+.graf__fila { display: flex; justify-content: space-between; gap: 16px; }
+.graf__fila b { font-variant-numeric: tabular-nums; }
+.graf__detalle { color: var(--tinta-2); margin-top: 4px; }
+.graf__llave { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.leyenda { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .9rem; color: var(--tinta-2); margin-bottom: 6px; }
+.leyenda__item { display: inline-flex; align-items: center; gap: 7px; }
+.leyenda__item i { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.titulo-grafica { font-size: .98rem; font-weight: 650; margin-bottom: 6px; }
+.tabla-datos { margin-top: 8px; font-size: .9rem; }
+.tabla-datos summary { cursor: pointer; color: var(--acento); font-weight: 600; min-height: 32px; display: flex; align-items: center; }
+.tabla-datos table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; margin-top: 6px; }
+.tabla-datos th, .tabla-datos td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--linea); font-weight: 500; }
+.tabla-datos th:first-child { text-align: left; }
+.tabla-datos thead th { color: var(--tinta-2); font-weight: 600; }
+.tabla-datos tbody th { text-align: left; font-weight: 600; }
+
+.barra-seg { display: flex; gap: 2px; height: 28px; }
+.barra-seg__parte { border-radius: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; min-width: 0; }
+.barra-seg__texto { font-size: .82rem; font-weight: 700; color: #fff; padding: 0 8px; white-space: nowrap; }
+
+/* Gastos anuales */
+.tabla-anuales { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.tabla-anuales th { text-align: left; color: var(--tinta-2); font-size: .86rem; font-weight: 600; padding: 4px 6px; }
+.tabla-anuales td { padding: 4px 4px 4px 0; }
+.tabla-anuales .campo { min-height: 42px; padding: 6px 10px; }
+.tabla-anuales input { width: 100%; min-width: 0; text-align: right; }
+.tabla-anuales td:nth-child(2) input { text-align: left; }
+.tabla-anuales .quitar { min-width: 40px; min-height: 40px; padding: 4px 10px; }
+.tabla-anuales select { width: 100%; min-width: 0; padding: 6px 6px; text-align: center; }
+.tabla-anuales td:last-child { padding-right: 0; }
+
+/* Registro relámpago */
+.juego { display: grid; gap: 14px; }
+.juego__marcador { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; }
+.juego__tiempo { height: 10px; }
+.compra { padding: 22px 18px; text-align: center; display: grid; gap: 4px; }
+.compra__detalle { font-size: 1.1rem; color: var(--tinta-2); }
+.compra__monto { font-size: clamp(1.9rem, 7vw, 2.8rem); font-weight: 700; line-height: 1.1; }
+.compra__origen { font-size: .9rem; color: var(--tinta-2); }
+.opciones-juego { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.opciones-juego .opcion { min-height: 60px; font-weight: 600; }
+.opciones-juego .opcion.bien { border-color: var(--ok); background: var(--ok-suave); }
+.opciones-juego .opcion.mal { border-color: var(--mal); background: var(--mal-suave); }
+.juego__aviso { min-height: 26px; font-weight: 650; }
+.juego__fin { text-align: center; display: grid; gap: 6px; justify-items: center; }
+.juego__fin .cifra-principal { color: var(--acento); }
+.racha { display: inline-flex; gap: 4px; }
+.racha i { width: 10px; height: 10px; border-radius: 50%; background: var(--linea); }
+.racha i.llena { background: var(--realce); }
+
+</style>
+</head>
+<body>
+<header class="barra">
+  <span class="barra__titulo">Práctica con simuladores</span>
+  <span class="barra__persona" id="barra-persona"></span>
+  <button class="boton boton--fantasma" id="tema" type="button">Tema</button>
+</header>
+<div class="contenedor" id="app">
+  <noscript><p>Esta página necesita JavaScript, que está apagado en este navegador.</p></noscript>
+</div>
+<script>
+var DATOS = {"titulo":"Práctica con simuladores","portada":"Cinco juegos para practicar lo de las clases con las cifras de la familia. Equivocarse aquí no cuesta nada; por eso conviene hacerlo antes que en la vida real.","en_casa":["El libro dice la parte de cada quien","Cada uno sabe cuánto le toca cubrir y cuánto apartar en el mes.","El registro manda","Para saber en qué se fue el dinero se mira la hoja del mes, que trae cada gasto con su categoría. Lo anotado es lo que cuenta.","Ahorro primero","El día de pago, cada uno aparta lo de sus metas y marca su casilla en Hábitos. En la reunión se miran el Resumen y el Balance por persona."],"cifras":{"ingreso_normal":2018000,"carlos_ingreso":1358000,"maria_ingreso":660000,"obligaciones":1693000,"carlos_obligaciones":1116200,"maria_obligaciones":576800,"disponible":211000,"disponible_febrero":1214200,"fondo_febrero":728520,"disponible_freelance":2191000,"fondo_freelance":1314600,"extraordinario_ano":3986400,"gasto_anual":1360000,"reserva":114000,"esencial":1331200,"metas_normal":{"Fondo de emergencia":126600,"Necesidades de los hijos":31650,"Fondo de salud":21100,"Bienestar y proyectos":21100,"Pensión":0,"Disfrutar en familia":10550},"reparto":[{"nombre":"Fondo de emergencia","pct1":60,"pct2":40},{"nombre":"Necesidades de los hijos","pct1":15,"pct2":10},{"nombre":"Fondo de salud","pct1":10,"pct2":10},{"nombre":"Bienestar y proyectos","pct1":10,"pct2":15},{"nombre":"Pensión","pct1":0,"pct2":15},{"nombre":"Disfrutar en familia","pct1":5,"pct2":10}],"meta1":1331200,"meta3":3993600,"meta6":7987200,"etapa3":2795520,"semilla":2100000,"semilla_meses":1.5775240384615385,"auto":{"precio":10900,"cuota":250,"plazo":72,"cuotas_total":18000,"total":20273,"intereses":9373,"prima":2273,"tasa_anual":"32,24","monto_colones":3796000,"cuota_colones":110000,"tasa_mensual":2.35583914640328},"pension":{"cuotas":300,"edad":65,"proporcional_min":180,"cuotas_carlos":204,"cuotas_maria":228,"pct_carlos":68,"pct_maria":76,"tasa_ivm":"11,66","tasa_2029":"12,16"},"renta":{"libre_mensual":520333,"tasa":"10","alquiler":"15"},"tasas_ahorro":{"cuenta_min":"0,3","cuenta_max":"1,5","cdp_min":"2,2","cdp_max":"4,65","inflacion":"3"},"ahorro_ejemplo":{"aporte":100000,"anios":10,"meses":120,"tasa":3,"final":13974142,"aportado":12000000},"ahorro_joven":{"aporte":5000,"anios":3,"meses":36,"tasa":3,"final":188103,"aportado":180000},"mesada_ejemplo_alta":40000,"mesada_ejemplo_baja":10000,"aporte_fondo":126600,"tipo_cambio":440,"frascos":["Gastar","Ahorrar para mi meta","Compartir"],"meses_cortos":["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"],"meses_nombre":["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"],"escenarios":[{"id":"normal","texto":"Mes normal","disponible":211000,"nota":"Un mes sin ingresos extraordinarios: ingreso de ₡2.018.000 menos obligaciones de ₡1.693.000 y la reserva de gastos anuales de ₡114.000."},{"id":"propiedad","texto":"Mes con alquiler","disponible":1214200,"nota":"Febrero o agosto: además del ingreso de siempre llegan los dos alquileres de la propiedad."},{"id":"freelance","texto":"Mes con freelance","disponible":2191000,"nota":"Marzo: además del ingreso de siempre llega el pago del trabajo freelance."}],"anuales":[{"concepto":"Marchamo, RTV y revisión técnica","mes":1,"monto":90000},{"concepto":"Mantenimiento del auto","mes":6,"monto":240000},{"concepto":"Seguro de todo riesgo del auto (renovación)","mes":12,"monto":300000},{"concepto":"Útiles, uniformes y matrícula de colegio","mes":2,"monto":100000},{"concepto":"Universidad de Sara (un semestre en mayo, otro en noviembre)","mes":5,"monto":460000},{"concepto":"Regalos y celebraciones","mes":6,"monto":120000},{"concepto":"Citas médicas y odontología","mes":3,"monto":50000}],"categorias":["Cuota CCSS de María Antonieta","Provisión impuesto sobre la renta","Alquiler","Aporte a familiar","Electricidad","Agua","Gas y otros servicios de la casa","Internet","Teléfonos (líneas y datos)","Supermercado","Panadería, mercados y frescos","Gasolina","Transporte de Sara (bus, tren, aplicaciones)","Taxis y aplicaciones","Materiales, fotocopias y gastos de la UCR","Gastos de colegio de Carlos Alfonso","Cursos, deportes y actividades","Medicinas y farmacia","Citas médicas y exámenes","Limpieza y cuidado personal","Mantenimiento y arreglos de la casa","Ropa y calzado","Restaurantes y comida rápida","Entretenimiento, salidas y pasatiempos","Mesada de Sara","Mesada de Carlos Alfonso","Gastos personales de los adultos","Imprevistos","Fondo de gastos anuales"],"compras":[{"que":"Supermercado de la semana","monto":78500,"persona":"Carlos Augusto","categoria":"Supermercado","cuando":"con tarjeta"},{"que":"Pan y gallos de la mañana","monto":4500,"persona":"María Antonieta","categoria":"Panadería, mercados y frescos","cuando":"en efectivo"},{"que":"Llenar el tanque","monto":40000,"persona":"Carlos Augusto","categoria":"Gasolina","cuando":"con tarjeta"},{"que":"Bus de Sara a la universidad","monto":1200,"persona":"Carlos Augusto","categoria":"Transporte de Sara (bus, tren, aplicaciones)","cuando":"en efectivo"},{"que":"Viaje de vuelta del correo en aplicación","monto":6800,"persona":"María Antonieta","categoria":"Taxis y aplicaciones","cuando":"en línea"},{"que":"Fotocopias para un trabajo de la UCR","monto":3500,"persona":"Carlos Augusto","categoria":"Materiales, fotocopias y gastos de la UCR","cuando":"en efectivo"},{"que":"Útiles que pidió el colegio","monto":9000,"persona":"Carlos Augusto","categoria":"Gastos de colegio de Carlos Alfonso","cuando":"en efectivo"},{"que":"Mes del gimnasio del barrio","monto":18000,"persona":"María Antonieta","categoria":"Cursos, deportes y actividades","cuando":"con tarjeta"},{"que":"Antigripales en la farmacia","monto":8700,"persona":"María Antonieta","categoria":"Medicinas y farmacia","cuando":"en efectivo"},{"que":"Análisis de sangre","monto":22000,"persona":"María Antonieta","categoria":"Citas médicas y exámenes","cuando":"con tarjeta"},{"que":"Shampoo, jabón y pasta dental","monto":6300,"persona":"María Antonieta","categoria":"Limpieza y cuidado personal","cuando":"con tarjeta"},{"que":"Arreglo de la llave del lavabo","monto":14000,"persona":"Carlos Augusto","categoria":"Mantenimiento y arreglos de la casa","cuando":"en efectivo"},{"que":"Un par de tenis nuevos","monto":28000,"persona":"Carlos Augusto","categoria":"Ropa y calzado","cuando":"con tarjeta"},{"que":"Pizza en familia del viernes","monto":19500,"persona":"María Antonieta","categoria":"Restaurantes y comida rápida","cuando":"con tarjeta"},{"que":"Dos entradas al cine","monto":9000,"persona":"Carlos Augusto","categoria":"Entretenimiento, salidas y pasatiempos","cuando":"en línea"},{"que":"Recarga del paquete de datos","monto":15000,"persona":"Carlos Augusto","categoria":"Teléfonos (líneas y datos)","cuando":"en línea"},{"que":"Factura de electricidad","monto":31000,"persona":"María Antonieta","categoria":"Electricidad","cuando":"en línea"},{"que":"Agua potable del mes","monto":30000,"persona":"María Antonieta","categoria":"Agua","cuando":"en línea"},{"que":"Una bombona de gas","monto":12500,"persona":"Carlos Augusto","categoria":"Gas y otros servicios de la casa","cuando":"en efectivo"},{"que":"Internet del mes","monto":34000,"persona":"Carlos Augusto","categoria":"Internet","cuando":"en línea"},{"que":"Aporte del mes a la abuela","monto":57200,"persona":"María Antonieta","categoria":"Aporte a familiar","cuando":"por transferencia"},{"que":"Seguro voluntario de salud de la CCSS","monto":29000,"persona":"María Antonieta","categoria":"Cuota CCSS de María Antonieta","cuando":"en línea"},{"que":"Lo apartado para marchamo, matrículas y seguros","monto":114000,"persona":"Carlos Augusto","categoria":"Fondo de gastos anuales","cuando":"por transferencia"},{"que":"Alquiler de la casa","monto":374000,"persona":"Carlos Augusto","categoria":"Alquiler","cuando":"por transferencia"},{"que":"Libreta y lapiceros para la UCR","monto":5200,"persona":"Carlos Augusto","categoria":"Materiales, fotocopias y gastos de la UCR","cuando":"en efectivo"},{"que":"Taxi al aeropuerto, ida y vuelta","monto":32000,"persona":"Carlos Augusto","categoria":"Taxis y aplicaciones","cuando":"en línea"},{"que":"Se quebró el parabrisas del auto","monto":38000,"persona":"Carlos Augusto","categoria":"Imprevistos","cuando":"con tarjeta"},{"que":"Helados del paseo","monto":4800,"persona":"Carlos Augusto","categoria":"Entretenimiento, salidas y pasatiempos","cuando":"en efectivo"},{"que":"Corte de cabello","monto":8000,"persona":"Carlos Augusto","categoria":"Gastos personales de los adultos","cuando":"en efectivo"},{"que":"Esmalte y crema","monto":7400,"persona":"María Antonieta","categoria":"Gastos personales de los adultos","cuando":"con tarjeta"},{"que":"Mesada del mes de Sara","monto":40000,"persona":"Carlos Augusto","categoria":"Mesada de Sara","cuando":"por transferencia"},{"que":"Mesada de la semana de Carlos Alfonso","monto":3750,"persona":"Carlos Augusto","categoria":"Mesada de Carlos Alfonso","cuando":"por transferencia"},{"que":"Detergente y cloro","monto":9100,"persona":"María Antonieta","categoria":"Limpieza y cuidado personal","cuando":"con tarjeta"},{"que":"Taller de natación del colegio","monto":25000,"persona":"Carlos Augusto","categoria":"Cursos, deportes y actividades","cuando":"por transferencia"},{"que":"Consulta al dentista","monto":30000,"persona":"María Antonieta","categoria":"Citas médicas y exámenes","cuando":"con tarjeta"},{"que":"Vitaminas","monto":11500,"persona":"María Antonieta","categoria":"Medicinas y farmacia","cuando":"en efectivo"},{"que":"Dos camisas para el trabajo","monto":35000,"persona":"Carlos Augusto","categoria":"Ropa y calzado","cuando":"con tarjeta"},{"que":"Suscripción mensual de películas","monto":5600,"persona":"Carlos Augusto","categoria":"Entretenimiento, salidas y pasatiempos","cuando":"en línea"},{"que":"Café con las compañeras del trabajo","monto":6500,"persona":"María Antonieta","categoria":"Restaurantes y comida rápida","cuando":"en efectivo"},{"que":"Tren y bus de Sara, la semana","monto":4200,"persona":"Carlos Augusto","categoria":"Transporte de Sara (bus, tren, aplicaciones)","cuando":"en efectivo"},{"que":"Impresión de dos trabajos","monto":2800,"persona":"Carlos Augusto","categoria":"Materiales, fotocopias y gastos de la UCR","cuando":"en efectivo"},{"que":"Pintura para el cuarto","monto":16000,"persona":"Carlos Augusto","categoria":"Mantenimiento y arreglos de la casa","cuando":"con tarjeta"},{"que":"Verduras y frutas de la feria","monto":14300,"persona":"María Antonieta","categoria":"Panadería, mercados y frescos","cuando":"en efectivo"},{"que":"Medicina para la presión","monto":9800,"persona":"María Antonieta","categoria":"Medicinas y farmacia","cuando":"con tarjeta"},{"que":"Entradas al partido","monto":12000,"persona":"Carlos Augusto","categoria":"Entretenimiento, salidas y pasatiempos","cuando":"en línea"},{"que":"Ropa interior y medias","monto":13000,"persona":"María Antonieta","categoria":"Ropa y calzado","cuando":"con tarjeta"},{"que":"Curso de inglés en línea, el mes","monto":25000,"persona":"María Antonieta","categoria":"Cursos, deportes y actividades","cuando":"en línea"},{"que":"Galletas y pan dulce","monto":3900,"persona":"Carlos Augusto","categoria":"Panadería, mercados y frescos","cuando":"en efectivo"},{"que":"Arreglo de la lavadora","monto":55000,"persona":"Carlos Augusto","categoria":"Imprevistos","cuando":"por transferencia"},{"que":"Medicina para el colesterol","monto":13200,"persona":"María Antonieta","categoria":"Medicinas y farmacia","cuando":"con tarjeta"},{"que":"Sandía y piñas de la feria","monto":5600,"persona":"Carlos Augusto","categoria":"Panadería, mercados y frescos","cuando":"en efectivo"},{"que":"Aplicación de transporte al centro","monto":7300,"persona":"Carlos Augusto","categoria":"Taxis y aplicaciones","cuando":"en línea"},{"que":"Sánduches del paseo","monto":8900,"persona":"María Antonieta","categoria":"Restaurantes y comida rápida","cuando":"en efectivo"},{"que":"Zapatos para Sara","monto":38000,"persona":"Carlos Augusto","categoria":"Ropa y calzado","cuando":"con tarjeta"},{"que":"Compra grande del supermercado","monto":142000,"persona":"María Antonieta","categoria":"Supermercado","cuando":"con tarjeta"},{"que":"Pago de la línea telefónica","monto":30000,"persona":"María Antonieta","categoria":"Teléfonos (líneas y datos)","cuando":"en línea"},{"que":"Lo apartado para el impuesto sobre la renta","monto":15000,"persona":"María Antonieta","categoria":"Provisión impuesto sobre la renta","cuando":"por transferencia"},{"que":"Recarga de gasolina de la semana","monto":25000,"persona":"María Antonieta","categoria":"Gasolina","cuando":"en efectivo"}]}};
+</script>
+<script>
+/* Funciones comunes a las tres páginas. JavaScript puro, sin librerías.
+   La primera parte (Cálculo y Formato) no toca la pantalla: se puede probar sola en node. */
+var MB = (function () {
+  "use strict";
+
+  // ---------------------------------------------------------------- Cálculo
+  function redondear(x) {
+    /* Al múltiplo entero más cercano; los .5 van al par, igual que Python (para que la página y el libro coincidan). */
+    var f = Math.floor(x), d = x - f;
+    if (d > 0.5) { return f + 1; }
+    if (d < 0.5) { return f; }
+    return (f % 2 === 0) ? f : f + 1;
+  }
+
+  function repartir(disponible, porcentajes) {
+    /* Como el libro: cada meta se redondea y la última recibe el ajuste, para que el mes cierre exacto. */
+    var metas = [], i, suma = 0;
+    for (i = 0; i < porcentajes.length - 1; i++) {
+      metas.push(redondear(disponible * porcentajes[i]));
+      suma += metas[i];
+    }
+    metas.push(disponible - suma);
+    return metas;
+  }
+
+  // Las tres funciones de ahorro reciben la tasa como porcentaje al año (3 = 3 %), como se escribe en la pantalla.
+  function interesCompuesto(aporte, tasaAnual, meses, inicial) {
+    /* Valor de guardar `aporte` al final de cada mes, con una tasa anual efectiva. */
+    var i = tasaAnual / 1200, v = inicial || 0;
+    var factor = (i === 0) ? meses : (Math.pow(1 + i, meses) - 1) / i;
+    return v * Math.pow(1 + i, meses) + aporte * factor;
+  }
+
+  function serieAhorro(aporte, tasaAnual, meses, inicial) {
+    /* Saldo al cierre de cada mes, para dibujar la gráfica. */
+    var i = tasaAnual / 1200, saldo = inicial || 0, out = [], m;
+    for (m = 0; m < meses; m++) { saldo = saldo * (1 + i) + aporte; out.push(saldo); }
+    return out;
+  }
+
+  function serieDeuda(monto, tasaMensual, plazo) {
+    /* Saldo que se debe al cierre de cada mes, pagando la cuota fija. */
+    var cuota = cuotaDeuda(monto, tasaMensual, plazo), saldo = monto, out = [], m;
+    for (m = 0; m < plazo; m++) {
+      saldo = saldo * (1 + tasaMensual) - cuota;
+      if (saldo < 0.005) { saldo = 0; }
+      out.push(saldo);
+    }
+    return out;
+  }
+
+  function cuotaDeuda(monto, tasaMensual, plazo) {
+    if (tasaMensual === 0) { return monto / plazo; }
+    return monto * tasaMensual / (1 - Math.pow(1 + tasaMensual, -plazo));
+  }
+
+  function mesesParaLlegar(meta, aporte, tasaAnual, inicial) {
+    /* Meses que toma llegar a la meta; null si el aporte no alcanza o no se llega en 600 meses. */
+    var i = tasaAnual / 1200, saldo = inicial || 0, m;
+    if (aporte <= 0 && saldo < meta) { return null; }
+    for (m = 1; m <= 600; m++) {
+      saldo = saldo * (1 + i) + aporte;
+      if (saldo >= meta) { return m; }
+    }
+    return null;
+  }
+
+  function saldoActual(mes, aporteMensual, fondoHoy) {
+    return fondoHoy + aporteMensual * mes;
+  }
+
+  // ---------------------------------------------------------------- Formato
+  function miles(n) {
+    var s = String(Math.round(Math.abs(n))), out = "";
+    while (s.length > 3) { out = "." + s.slice(-3) + out; s = s.slice(0, -3); }
+    return (n < 0 ? "-" : "") + s + out;
+  }
+  function decimal(n, cifras) {
+    return Number(n).toFixed(cifras === undefined ? 0 : cifras).replace(".", ",");
+  }
+  function colones(n) { return "₡" + miles(n); }
+  function dolares(n) { return "$" + miles(n); }
+  function porcentaje(n, cifras) { return decimal(n, cifras === undefined ? 0 : cifras) + " %"; }
+
+  function leerNumero(texto) {
+    /* Acepta 1234567, 1.234.567, 1,234,567, ₡1.234.567, 12,5 o 12.5 */
+    var t = String(texto).replace(/[₡$\s  ]/g, "").replace(/,/g, ".");
+    var partes = t.split("."), ultimo, i;
+    if (partes.length === 1) { return t === "" || isNaN(Number(t)) ? NaN : Number(t); }
+    ultimo = partes[partes.length - 1];
+    if (ultimo.length !== 3 && ultimo.length > 0) {
+      /* el último punto es decimal */
+      for (i = 0; i < partes.length - 2; i++) { if (partes[i].length !== 3 && i > 0) { return NaN; } }
+      return Number(partes.slice(0, -1).join("") + "." + ultimo);
+    }
+    for (i = 1; i < partes.length; i++) { if (partes[i].length !== 3) { return NaN; } }
+    return Number(partes.join(""));
+  }
+
+  function cercano(respuesta, esperado) {
+    if (isNaN(respuesta)) { return false; }
+    if (Math.abs(esperado) < 100) { return Math.abs(respuesta - esperado) <= 0.011; }
+    return Math.abs(respuesta - esperado) <= Math.max(1, Math.abs(esperado) * 0.005);
+  }
+
+  function mismaCifra(a, b, tolerancia) { return Math.abs(a - b) <= (tolerancia === undefined ? 0.5 : tolerancia); }
+
+  // ---------------------------------------------------------------- Utilidades
+  function mezclar(lista, azar) {
+    var a = lista.slice(), i, j, tmp;
+    azar = azar || Math.random;
+    for (i = a.length - 1; i > 0; i--) {
+      j = Math.floor(azar() * (i + 1));
+      tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function parametros() {
+    /* ?persona=2&leccion=3 para abrir directo en una pantalla */
+    var q = {}, partes = (location.search || "").replace(/^\?/, "").split("&"), kv, i;
+    for (i = 0; i < partes.length; i++) {
+      kv = partes[i].split("=");
+      if (kv[0]) { q[decodeURIComponent(kv[0])] = decodeURIComponent((kv[1] || "").replace(/\+/g, " ")); }
+    }
+    return q;
+  }
+
+  var Memoria = {};
+  var Almacen = {
+    cargar: function (clave) {
+      try { var v = localStorage.getItem(clave); return v ? JSON.parse(v) : null; } catch (e) { return Memoria[clave] || null; }
+    },
+    guardar: function (clave, valor) {
+      Memoria[clave] = valor;
+      try { localStorage.setItem(clave, JSON.stringify(valor)); return true; } catch (e) { return false; }
+    }
+  };
+
+  // ---------------------------------------------------------------- Pantalla
+  function h(tag, props) {
+    /* Crea un elemento: h("div", {clase: "tarjeta", texto: "Hola", "al-click": fn}, hijo, "texto") */
+    var e = document.createElement(tag);
+    var hijos = Array.prototype.slice.call(arguments, 2), i, k, v, d;
+    if (props) {
+      for (k in props) {
+        if (!Object.prototype.hasOwnProperty.call(props, k)) { continue; }
+        v = props[k];
+        if (v === null || v === undefined || v === false) { continue; }
+        if (k === "clase") { e.className = v; }
+        else if (k === "texto") { e.textContent = v; }
+        else if (k === "html") { e.innerHTML = v; }
+        else if (k === "estilo") { e.style.cssText = v; }
+        else if (k.indexOf("al-") === 0) { e.addEventListener(k.slice(3), v); }
+        else if (k === "desactivado") { e.disabled = true; }
+        else if (k === "marcado") { e.checked = true; }
+        else if (k === "datos") { for (d in v) { e.dataset[d] = v[d]; } }
+        else { e.setAttribute(k, v === true ? "" : v); }
+      }
+    }
+    for (i = 0; i < hijos.length; i++) {
+      v = hijos[i];
+      if (v === null || v === undefined || v === false) { continue; }
+      if (Array.isArray(v)) {
+        /* una lista de hijos se agrega uno por uno */
+        Array.prototype.splice.apply(hijos, [i, 1].concat(v));
+        i -= 1; continue;
+      }
+      e.appendChild((typeof v === "string" || typeof v === "number") ? document.createTextNode(String(v)) : v);
+    }
+    return e;
+  }
+
+  function vaciar(e) { while (e.firstChild) { e.removeChild(e.firstChild); } }
+
+  function vistaCifra(etiqueta, valor, pie) {
+    /* Un número grande: la etiqueta, el valor y una nota */
+    return h("div", {clase: "vista-cifra"},
+             h("div", {clase: "vista-cifra__etiqueta chico tinta-2", texto: etiqueta}),
+             h("div", {clase: "vista-cifra__valor", texto: valor}),
+             pie ? h("div", {clase: "vista-cifra__pie chico tinta-2", texto: pie}) : null);
+  }
+
+  function barraProgreso(porcentaje) {
+    var lleno = h("div", {clase: "barra-progreso__lleno"});
+    lleno.style.width = Math.max(0, Math.min(100, porcentaje)) + "%";
+    return h("div", {clase: "barra-progreso", role: "progressbar", "aria-valuenow": Math.round(porcentaje),
+                     "aria-valuemin": 0, "aria-valuemax": 100}, lleno);
+  }
+
+  function icono(nombre) {
+    /* Dibujos sencillos en SVG propio */
+    var trazos = {
+      casa: "M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10M10 19.5v-5.5h4v5.5",
+      ok: "M5 12.5l4.5 4.5L19 7.5",
+      mal: "M7 7l10 10M17 7L7 17",
+      pantalla: "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5",
+      flecha: "M5 12h14M13 6l6 6-6 6",
+      volver: "M19 12H5M11 6l-6 6 6 6",
+      repetir: "M4 12a8 8 0 1 0 2.6-5.9M4 4.5V9h4.5",
+      moneda: "M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17M12 7.5v9M9.8 15.2c.5.8 1.3 1.2 2.2 1.2 1.4 0 2.5-.8 2.5-1.9s-1-1.6-2.5-1.9c-1.4-.3-2.4-.8-2.4-1.9s1-1.9 2.4-1.9c.9 0 1.7.4 2.2 1.1"
+    };
+    return h("span", {clase: "icono", "aria-hidden": "true", html:
+      '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" ' +
+      'stroke-linecap="round" stroke-linejoin="round"><path d="' + (trazos[nombre] || "") + '"/></svg>'});
+  }
+
+  return {
+    redondear: redondear, repartir: repartir, interesCompuesto: interesCompuesto, serieAhorro: serieAhorro,
+    serieDeuda: serieDeuda, cuotaDeuda: cuotaDeuda, mesesParaLlegar: mesesParaLlegar,
+    miles: miles, decimal: decimal, colones: colones, dolares: dolares, porcentaje: porcentaje,
+    leerNumero: leerNumero, cercano: cercano, mismaCifra: mismaCifra,
+    mezclar: mezclar, parametros: parametros, Almacen: Almacen,
+    h: h, vaciar: vaciar, vistaCifra: vistaCifra, barraProgreso: barraProgreso, icono: icono
+  };
+})();
+
+if (typeof module !== "undefined" && module.exports) { module.exports = MB; }
+
+/* Gráficas en SVG propio: línea con puntero, columnas y barra segmentada.
+   Formas y marcas según la guía de gráficos: líneas de 2 px, columnas de hasta 24 px con la punta
+   redondeada, rejilla de un pelo, textos en tinta (nunca en el color de la serie) y tabla de datos. */
+var Graficas = (function () {
+  "use strict";
+  var h = MB.h, NS = "http://www.w3.org/2000/svg";
+
+  function s(tag, atributos, texto) {
+    var e = document.createElementNS(NS, tag), k;
+    for (k in atributos) { if (atributos[k] !== null && atributos[k] !== undefined) { e.setAttribute(k, atributos[k]); } }
+    if (texto !== null && texto !== undefined) { e.textContent = texto; }
+    return e;
+  }
+  function vaciarSvg(svg) { while (svg.firstChild) { svg.removeChild(svg.firstChild); } }
+
+  function ejes(maximo) {
+    /* Divisiones redondas (1, 2, 2.5 o 5 por una potencia de diez) con el menor aire por encima del máximo */
+    var mejor = null, n, paso, mag, r, redondo;
+    for (n = 3; n <= 6; n++) {
+      paso = maximo / n;
+      mag = Math.pow(10, Math.floor(Math.log10(paso) + 1e-9));
+      r = paso / mag;
+      redondo = (r <= 1 ? 1 : r <= 2 ? 2 : r <= 2.5 ? 2.5 : r <= 5 ? 5 : 10) * mag;
+      if (redondo * n >= maximo && (!mejor || redondo * n < mejor.top)) { mejor = {paso: redondo, top: redondo * n}; }
+    }
+    if (!mejor) { return {paso: maximo, top: maximo, valores: [0, maximo]}; }
+    mejor.valores = [];
+    for (n = 0; n <= mejor.top + 1e-6 * mejor.paso; n += mejor.paso) { mejor.valores.push(n); }
+    return mejor;
+  }
+
+  function compacto(v) {
+    /* Cifra corta para el eje: 250 mil, 2,5 M */
+    var a = Math.abs(v);
+    if (a >= 1e6) { return MB.decimal(v / 1e6, Math.abs(a % 1e6) > 1 ? 1 : 0) + " M"; }
+    if (a >= 1000) { return MB.decimal(v / 1000, Math.abs(a % 1000) > 1 ? 1 : 0) + " mil"; }
+    return String(Math.round(v));
+  }
+
+  function tabla(cabeceras, filas) {
+    return h("details", {clase: "tabla-datos"}, h("summary", {texto: "Ver los datos en tabla"}),
+             h("table", null,
+               h("thead", null, h("tr", null, cabeceras.map(function (c) { return h("th", {scope: "col", texto: c}); }))),
+               h("tbody", null, filas.map(function (f) {
+                 return h("tr", null, f.map(function (c, i) { return h(i === 0 ? "th" : "td", i === 0 ? {scope: "row"} : null, c); }));
+               }))));
+  }
+
+  function leyenda(series) {
+    return h("div", {clase: "leyenda"}, series.map(function (ser) {
+      return h("span", {clase: "leyenda__item"}, h("i", {estilo: "background:" + ser.color}), ser.nombre);
+    }));
+  }
+
+  function textoAncho(texto) { return String(texto).length * 7 + 2; }
+
+  /* Cada gráfica se redibuja al cambiar el tamaño; cuando su dueño la quita de la pantalla llama a lo que
+     esto devuelve, para no dejar escuchas sueltas en la ventana. */
+  function seguirTamano(nodo, dibujar) {
+    var observador = (window.ResizeObserver) ? new ResizeObserver(dibujar) : null;
+    if (observador) { observador.observe(nodo); }
+    window.addEventListener("resize", dibujar);
+    return function () {
+      window.removeEventListener("resize", dibujar);
+      if (observador) { observador.disconnect(); }
+    };
+  }
+
+  // ---------------------------------------------------------------- Línea
+  /* op = {etiquetas, series: [{nombre, valores, color}], formato, meta: {valor, texto}, alto, titulo} */
+  function linea(op) {
+    var caja = h("div", {clase: "graf"}), svg = s("svg", {class: "graf__svg", role: "img", "aria-label": op.titulo || "Gráfica"}),
+        punta = h("div", {clase: "graf__tooltip", "aria-hidden": "true"}), guia = s("g"), marcas = s("g"), zona = s("rect"),
+        geo = null, destruir = null;
+    caja.appendChild(svg);
+    caja.appendChild(punta);
+
+    function dibujar() {
+      var ancho = caja.clientWidth || 320, alto = op.alto || 260, n = op.etiquetas.length, series = op.series;
+      var maximo = 0, m = {arr: 14, der: 20, aba: 26, izq: 58}, ej, X, Y, cada, cada2 = Infinity, i, k, prev, finales, anchoFin = 0;
+      series.forEach(function (ser) { ser.valores.forEach(function (v) { if (v > maximo) { maximo = v; } }); });
+      if (op.meta) { maximo = Math.max(maximo, op.meta.valor); }
+      if (maximo <= 0) { maximo = 1; }
+      ej = ejes(maximo * 1.04);
+      // sitio para la etiqueta del final de cada línea
+      series.forEach(function (ser) { anchoFin = Math.max(anchoFin, textoAncho(op.formato(ser.valores[n - 1]))); });
+      m.der = Math.max(m.der, anchoFin + 16);
+      X = function (i) { return m.izq + (ancho - m.izq - m.der) * (n > 1 ? i / (n - 1) : 0.5); };
+      Y = function (v) { return m.arr + (alto - m.arr - m.aba) * (1 - v / ej.top); };
+      geo = {X: X, Y: Y, m: m, ancho: ancho, alto: alto, n: n, series: series, op: op};
+      vaciarSvg(svg);
+      svg.setAttribute("viewBox", "0 0 " + ancho + " " + alto);
+      svg.setAttribute("height", alto);
+      ej.valores.forEach(function (v) {
+        if (v > 0) { svg.appendChild(s("line", {x1: m.izq, x2: ancho - m.der, y1: Y(v), y2: Y(v), class: "graf__linea"})); }
+        svg.appendChild(s("text", {x: m.izq - 8, y: Y(v) + 4, class: "graf__texto", "text-anchor": "end"}, compacto(v)));
+      });
+      svg.appendChild(s("line", {x1: m.izq, x2: ancho - m.der, y1: Y(0), y2: Y(0), class: "graf__eje"}));
+      // Etiquetas del eje separadas por lo menos 56 px, en pasos redondos (10, 20, 12 meses...)
+      cada = Math.max(1, Math.ceil(n * 56 / Math.max(60, ancho - m.izq - m.der)));
+      [1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60, 120].forEach(function (paso) { if (paso >= cada && paso < cada2) { cada2 = paso; } });
+      cada = cada2;
+      prev = null;
+      for (i = 0; i < n; i += cada) {
+        svg.appendChild(s("text", {x: X(i), y: alto - 6, class: "graf__texto", "text-anchor": "middle"}, op.etiquetas[i]));
+        prev = i;
+      }
+      if (n - 1 - cada >= 0 && prev !== n - 1 && X(n - 1) - X(prev) > 44) {
+        svg.appendChild(s("text", {x: X(n - 1), y: alto - 6, class: "graf__texto", "text-anchor": "end"}, op.etiquetas[n - 1]));
+      }
+      if (op.meta) {
+        svg.appendChild(s("line", {x1: m.izq, x2: ancho - m.der, y1: Y(op.meta.valor), y2: Y(op.meta.valor), class: "graf__referencia"}));
+        svg.appendChild(s("text", {x: ancho - m.der, y: Y(op.meta.valor) - 5, class: "graf__texto graf__texto--fuerte",
+                                  "text-anchor": "end"}, op.meta.texto));
+      }
+      series.forEach(function (ser) {
+        var d = ser.valores.map(function (v, i) { return (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1); }).join(" ");
+        svg.appendChild(s("path", {d: d, fill: "none", stroke: ser.color, "stroke-width": 2, "stroke-linejoin": "round",
+                                   "stroke-linecap": "round"}));
+      });
+      // Etiqueta solo al final de cada línea. Si dos terminan muy juntas, se queda una sola (o ninguna) y manda la leyenda.
+      finales = series.map(function (ser, i) {
+        return {i: i, y: Y(ser.valores[n - 1]), v: ser.valores[n - 1], texto: op.formato(ser.valores[n - 1])};
+      }).sort(function (a, b) { return a.y - b.y; });
+      for (k = 0; k < finales.length; k++) {
+        if (k > 0 && finales[k].y - finales[k - 1].mostrada < 15) {
+          if (finales[k].texto === finales[k - 1].texto && finales[k - 1].mostrada !== undefined) { continue; }   // misma cifra: una etiqueta
+          break;                                                                                            // muy juntas: sin etiqueta
+        }
+        finales[k].mostrada = finales[k].y;
+        svg.appendChild(s("circle", {cx: X(n - 1), cy: finales[k].y, r: 5, fill: series[finales[k].i].color,
+                                     stroke: "var(--superficie)", "stroke-width": 2}));
+        svg.appendChild(s("text", {x: X(n - 1) + 10, y: finales[k].y + 4, class: "graf__texto graf__texto--fin"}, finales[k].texto));
+      }
+      guia = s("g");
+      marcas = s("g");
+      zona = s("rect", {x: m.izq, y: m.arr, width: ancho - m.izq - m.der, height: alto - m.arr - m.aba, fill: "transparent"});
+      svg.appendChild(guia);
+      svg.appendChild(marcas);
+      svg.appendChild(zona);
+    }
+
+    function puntero(ev) {
+      var rect, px, i, k, ser;
+      if (!geo) { return; }
+      rect = svg.getBoundingClientRect();
+      px = ev.clientX - rect.left;
+      i = Math.round((px - geo.m.izq) / (geo.ancho - geo.m.izq - geo.m.der) * (geo.n - 1));
+      i = Math.max(0, Math.min(geo.n - 1, i));
+      while (guia.firstChild) { guia.removeChild(guia.firstChild); }
+      while (marcas.firstChild) { marcas.removeChild(marcas.firstChild); }
+      guia.appendChild(s("line", {x1: geo.X(i), x2: geo.X(i), y1: geo.m.arr, y2: geo.Y(0), class: "graf__cruz"}));
+      geo.series.forEach(function (ser) {
+        marcas.appendChild(s("circle", {cx: geo.X(i), cy: geo.Y(ser.valores[i]), r: 5, fill: ser.color,
+                                        stroke: "var(--superficie)", "stroke-width": 2}));
+      });
+      MB.vaciar(punta);
+      punta.appendChild(h("div", {clase: "graf__tooltip__titulo", texto: geo.op.etiquetas[i]}));
+      geo.series.forEach(function (ser) {
+        punta.appendChild(h("div", {clase: "graf__fila"},
+                           h("span", null, h("i", {clase: "graf__llave", estilo: "background:" + ser.color}), ser.nombre),
+                           h("b", {texto: geo.op.formato(ser.valores[i])})));
+      });
+      punta.classList.add("activa");
+      punta.style.left = Math.max(punta.offsetWidth / 2 + 2,
+                                  Math.min(geo.ancho - punta.offsetWidth / 2 - 2, geo.X(i))) + "px";
+    }
+    function salir() {
+      punta.classList.remove("activa");
+      while (guia.firstChild) { guia.removeChild(guia.firstChild); }
+      while (marcas.firstChild) { marcas.removeChild(marcas.firstChild); }
+    }
+    svg.addEventListener("pointermove", puntero);
+    svg.addEventListener("pointerdown", puntero);
+    svg.addEventListener("pointerleave", salir);
+    destruir = seguirTamano(caja, dibujar);
+    dibujar();
+    return {nodo: caja, redibujar: dibujar, destruir: destruir};
+  }
+
+  // ---------------------------------------------------------------- Columnas
+  /* op = {etiquetas, valores, formato, referencia: {valor, texto}, detalle: fn(i) -> texto del aviso} */
+  function columnas(op) {
+    var caja = h("div", {clase: "graf"}), svg = s("svg", {class: "graf__svg", role: "img", "aria-label": op.titulo || "Gráfica"}),
+        punta = h("div", {clase: "graf__tooltip", "aria-hidden": "true"}), geo = null, activa = -1, destruir = null;
+    caja.appendChild(svg);
+    caja.appendChild(punta);
+
+    function dibujar() {
+      var ancho = caja.clientWidth || 320, alto = op.alto || 240, n = op.valores.length, m = {arr: 22, der: 12, aba: 26, izq: 58};
+      var maximo = Math.max.apply(null, op.valores.concat(op.referencia ? [op.referencia.valor] : [])), ej, X, Y;
+      var tramo, anchoBarra, i, x, y, altoBarra, r, camino, mayor = 0;
+      if (maximo <= 0) { maximo = 1; }
+      ej = ejes(maximo * 1.04);
+      tramo = (ancho - m.izq - m.der) / n;
+      anchoBarra = Math.min(24, tramo * 0.6);
+      X = function (i) { return m.izq + tramo * (i + 0.5); };
+      Y = function (v) { return m.arr + (alto - m.arr - m.aba) * (1 - v / ej.top); };
+      geo = {X: X, Y: Y, m: m, ancho: ancho, tramo: tramo, n: n, op: op};
+      vaciarSvg(svg);
+      svg.setAttribute("viewBox", "0 0 " + ancho + " " + alto);
+      svg.setAttribute("height", alto);
+      ej.valores.forEach(function (v) {
+        if (v > 0) { svg.appendChild(s("line", {x1: m.izq, x2: ancho - m.der, y1: Y(v), y2: Y(v), class: "graf__linea"})); }
+        svg.appendChild(s("text", {x: m.izq - 8, y: Y(v) + 4, class: "graf__texto", "text-anchor": "end"}, compacto(v)));
+      });
+      for (i = 0; i < n; i++) {
+        if (op.valores[i] > op.valores[mayor]) { mayor = i; }
+        x = X(i) - anchoBarra / 2;
+        y = Y(op.valores[i]);
+        altoBarra = Y(0) - y;
+        r = Math.min(4, altoBarra, anchoBarra / 2);
+        if (altoBarra > 0) {
+          // punta redondeada y base recta
+          camino = "M" + x + " " + Y(0) + "L" + x + " " + (y + r) + "Q" + x + " " + y + " " + (x + r) + " " + y +
+                   "L" + (x + anchoBarra - r) + " " + y + "Q" + (x + anchoBarra) + " " + y + " " + (x + anchoBarra) + " " + (y + r) +
+                   "L" + (x + anchoBarra) + " " + Y(0) + "Z";
+          svg.appendChild(s("path", {d: camino, fill: op.color || "var(--serie-1)", class: "graf__columna", "data-i": i}));
+        }
+      }
+      svg.appendChild(s("line", {x1: m.izq, x2: ancho - m.der, y1: Y(0), y2: Y(0), class: "graf__eje"}));
+      for (i = 0; i < n; i++) {
+        svg.appendChild(s("text", {x: X(i), y: alto - 6, class: "graf__texto", "text-anchor": "middle"}, op.etiquetas[i]));
+      }
+      if (op.referencia) {
+        /* La etiqueta va arriba de la línea, en el extremo donde las columnas vecinas dejan más sitio */
+        var anchoTexto = textoAncho(op.referencia.texto) + 8;
+        function sitio(alFinal) {
+          var x0 = alFinal ? ancho - m.der - anchoTexto : m.izq, x1 = x0 + anchoTexto, arriba = Y(op.referencia.valor) - 5, j;
+          for (j = 0; j < n; j++) {
+            if (X(j) + anchoBarra / 2 > x0 && X(j) - anchoBarra / 2 < x1) { arriba = Math.min(arriba, Y(op.valores[j]) - 6); }
+          }
+          return Math.max(11, arriba);
+        }
+        var alFinal = sitio(true) >= sitio(false);
+        svg.appendChild(s("line", {x1: m.izq, x2: ancho - m.der, y1: Y(op.referencia.valor), y2: Y(op.referencia.valor), class: "graf__referencia"}));
+        svg.appendChild(s("text", {x: alFinal ? ancho - m.der : m.izq, y: sitio(alFinal), class: "graf__texto graf__texto--fuerte", "text-anchor": alFinal ? "end" : "start"},
+                         op.referencia.texto));
+      }
+      // Una sola etiqueta directa: la columna más alta
+      if (op.valores[mayor] > 0) {
+        svg.appendChild(s("text", {x: X(mayor), y: Y(op.valores[mayor]) - 6, class: "graf__texto graf__texto--fuerte", "text-anchor": "middle"},
+                         op.formato(op.valores[mayor])));
+      }
+      resaltar(activa);
+    }
+
+    function resaltar(i) {
+      var columnas = svg.querySelectorAll(".graf__columna"), k;
+      for (k = 0; k < columnas.length; k++) { columnas[k].style.opacity = (i < 0 || Number(columnas[k].getAttribute("data-i")) === i) ? 1 : 0.55; }
+    }
+    function puntero(ev) {
+      var rect, px, i;
+      if (!geo) { return; }
+      rect = svg.getBoundingClientRect();
+      px = ev.clientX - rect.left;
+      i = Math.floor((px - geo.m.izq) / geo.tramo);
+      if (px < geo.m.izq || i < 0 || i >= geo.n) { salir(); return; }
+      activa = i;
+      resaltar(i);
+      MB.vaciar(punta);
+      punta.appendChild(h("div", {clase: "graf__tooltip__titulo", texto: geo.op.etiquetas[i]}));
+      punta.appendChild(h("div", {clase: "graf__fila"}, h("b", {texto: geo.op.formato(geo.op.valores[i])})));
+      if (geo.op.detalle) { punta.appendChild(h("div", {clase: "graf__detalle", texto: geo.op.detalle(i)})); }
+      punta.classList.add("activa");
+      punta.style.left = Math.max(punta.offsetWidth / 2 + 2,
+                                  Math.min(geo.ancho - punta.offsetWidth / 2 - 2, geo.X(i))) + "px";
+    }
+    function salir() { activa = -1; punta.classList.remove("activa"); resaltar(-1); }
+    svg.addEventListener("pointermove", puntero);
+    svg.addEventListener("pointerdown", puntero);
+    svg.addEventListener("pointerleave", salir);
+    destruir = seguirTamano(caja, dibujar);
+    dibujar();
+    return {nodo: caja, redibujar: dibujar, destruir: destruir};
+  }
+
+  // ---------------------------------------------------------------- Barra segmentada (una cifra repartida en partes)
+  /* op = {partes: [{nombre, valor, color}], formato} */
+  function barraSegmentada(op) {
+    var partes = op.partes, formato = op.formato || MB.miles;
+    var total = partes.reduce(function (a, p) { return a + p.valor; }, 0);
+    var barra = h("div", {clase: "barra-seg", role: "img", "aria-label": (total > 0) ? partes.map(function (p) {
+      return p.nombre + ": " + formato(p.valor) + " (" + MB.porcentaje(100 * p.valor / total, 1) + ")";
+    }).join("; ") : "Nada repartido"});
+    function dibujar() {
+      var ancho = barra.clientWidth || 300;
+      MB.vaciar(barra);
+      if (total <= 0) {
+        barra.appendChild(h("span", {clase: "barra-seg__parte", estilo: "flex: 1; background: var(--linea);"}));
+        return;
+      }
+      partes.forEach(function (p) {
+        if (p.valor <= 0) { return; }
+        var porcion = 100 * p.valor / total, texto = MB.porcentaje(porcion);
+        // En porcentaje, no en píxeles: así la barra no fuerza el ancho de su columna
+        // La cifra va dentro solo si cabe con holgura; si no, la lleva la leyenda y la tabla
+        var cabe = ancho * porcion / 100 > textoAncho(texto) + 16;
+        var bloque = h("span", {clase: "barra-seg__parte", estilo: "flex: 0 0 " + porcion.toFixed(2) + "%; background:" + p.color, title: p.nombre});
+        if (cabe) { bloque.appendChild(h("span", {clase: "barra-seg__texto", texto: texto})); }
+        barra.appendChild(bloque);
+      });
+    }
+    var destruir = seguirTamano(barra, dibujar);
+    dibujar();
+    return {nodo: barra, redibujar: dibujar, destruir: destruir};
+  }
+
+  return {linea: linea, columnas: columnas, barraSegmentada: barraSegmentada, tabla: tabla, leyenda: leyenda,
+          ejes: ejes, compacto: compacto};
+})();
+
+/* Práctica con simuladores: armazón común, ayudas y los dos primeros simuladores.
+   Los demás van en simuladores2.js y se registran igual: SIM.identificador = {nombre, resumen, crear}.
+   crear() devuelve {entradas, resultados}: las entradas se dibujan una sola vez y los resultados se redibujan. */
+var Sim = {
+  h: null, D: null, C: null, CLAVE: "mb.sim.v1", activos: [],
+  color: function (n) { return "var(--serie-" + n + ")"; },
+  leer: function (clave, porDefecto) {
+    var v = MB.Almacen.cargar(Sim.CLAVE);
+    return (v && v[clave] !== undefined) ? v[clave] : porDefecto;
+  },
+  guardar: function (clave, valor) {
+    var v = MB.Almacen.cargar(Sim.CLAVE) || {};
+    v[clave] = valor;
+    MB.Almacen.guardar(Sim.CLAVE, v);
+  },
+  grafica: function (tipo, op) {
+    var g = Graficas[tipo](op);
+    Sim.activos.push(g);
+    return g;
+  },
+  /* Se llama antes de redibujar resultados: quita las gráficas anteriores y sus escuchas. */
+  limpiar: function () {
+    Sim.activos.forEach(function (g) { g.destruir(); });
+    Sim.activos = [];
+  },
+
+  /* Casilla para escribir una cifra. Acepta puntos, comas o espacios. */
+  /* Con `suelto` devuelve solo la casilla (para usar dentro de una tabla). */
+  numero: function (etiqueta, valor, alCambiar, unidad, decimales, suelto) {
+    var h = Sim.h, actual = valor;
+    function texto(v) { return decimales ? MB.decimal(v, decimales) : MB.miles(v); }
+    var input = h("input", {clase: "campo", inputmode: "decimal", autocomplete: "off", value: texto(valor), "aria-label": etiqueta});
+    function aceptar() {
+      var v = MB.leerNumero(input.value), bueno = !isNaN(v) && v >= 0;
+      input.setAttribute("aria-invalid", bueno ? "false" : "true");
+      input.classList.toggle("campo--mal", !bueno);
+      if (bueno) { actual = v; alCambiar(v); }
+    }
+    input.addEventListener("input", aceptar);
+    input.addEventListener("blur", function () {
+      input.value = texto(actual);
+      input.classList.remove("campo--mal");
+      input.setAttribute("aria-invalid", "false");
+    });
+    return {nodo: suelto ? input : h("label", {clase: "campo-numero"},
+                       h("span", {clase: "campo-numero__etiqueta", texto: etiqueta}),
+                       h("div", {clase: "entrada"}, input, unidad ? h("span", {clase: "entrada__unidad", texto: unidad}) : null)),
+            valor: function () { return actual; },
+            fijar: function (v) { actual = v; input.value = texto(v); }};
+  },
+
+  /* Deslizador de 0 a máximo, de uno en uno */
+  deslizador: function (etiqueta, valor, maximo, alCambiar, nota) {
+    var h = Sim.h, actual = valor, salida = h("output", null), lado = h("small", null);
+    var input = h("input", {type: "range", min: 0, max: maximo, step: 1, value: String(valor), "aria-label": etiqueta});
+    function refrescar() { salida.textContent = actual + " %"; lado.textContent = nota(actual); }
+    function fijar(v) { actual = v; input.value = String(v); refrescar(); }
+    input.addEventListener("input", function () { fijar(Number(input.value)); alCambiar(actual); });
+    refrescar();
+    return {nodo: h("label", {clase: "deslizador"},
+                     h("span", {clase: "deslizador__etiqueta"}, h("span", {texto: etiqueta}), salida),
+                     h("span", {clase: "deslizador__fila"}, input, lado)),
+            fijar: fijar, refrescar: refrescar};
+  },
+
+  /* Botones para escoger una opción */
+  eleccion: function (opciones, inicial, alElegir) {
+    var h = Sim.h, activo = inicial;
+    var botones = opciones.map(function (o) {
+      return h("button", {type: "button", datos: {id: o.id}, texto: o.texto, "al-click": function () {
+        activo = o.id; pintar(); alElegir(o.id);
+      }});
+    });
+    function pintar() {
+      botones.forEach(function (b) {
+        var si = b.dataset.id === String(activo);
+        b.classList.toggle("elegido", si);
+        b.setAttribute("aria-pressed", si ? "true" : "false");
+      });
+    }
+    pintar();
+    return {nodo: h("div", {clase: "elecciones", role: "group"}, botones), id: function () { return activo; }};
+  },
+
+  /* Losa de resultado: etiqueta, valor y nota */
+  losa: function (etiqueta, valor, nota, cumplida) {
+    return Sim.h("div", {clase: "losa" + (cumplida ? " losa--cumplida" : "")},
+                 Sim.h("div", {clase: "losa__etiqueta", texto: etiqueta}),
+                 Sim.h("div", {clase: "losa__valor", texto: valor}),
+                 nota ? Sim.h("div", {clase: "losa__nota", texto: nota}) : null);
+  },
+
+  tarjeta: function (titulo, cuerpo) {
+    return Sim.h("div", {clase: "tarjeta"},
+                 titulo ? Sim.h("h3", {estilo: "margin-bottom: 10px;", texto: titulo}) : null, cuerpo);
+  },
+
+  /* "En 5 meses" / "En 1 mes" / "En 3 semanas"; vacío si no hay dato. */
+  enMeses: function (n, que) {
+    que = que || "mes";
+    if (n === null || n === undefined) { return ""; }
+    return "En " + n + " " + que + (n === 1 ? "" : (que === "mes" ? "es" : "s"));
+  }
+};
+var SIM = {};
+
+(function () {
+  "use strict";
+  var D = window.DATOS, C = D.cifras, h = MB.h, vaciar = MB.vaciar;
+  var raiz = document.getElementById("app"), nombreBarra = document.getElementById("barra-persona");
+  var directo = MB.parametros();
+  Sim.h = h; Sim.D = D; Sim.C = C;
+
+  function portada() {
+    var ids = Object.keys(SIM);
+    nombreBarra.textContent = "";
+    document.title = D.titulo;
+    Sim.limpiar();
+    if (Sim.alSalir) { Sim.alSalir(); Sim.alSalir = null; }
+    vaciar(raiz);
+    raiz.appendChild(h("div", null,
+      h("h1", {texto: D.titulo}),
+      h("p", {clase: "portada__intro", texto: D.portada}),
+      h("div", {clase: "simuladores"}, ids.map(function (id, i) {
+        return h("a", {clase: "ficha", href: "#/sim/" + id},
+                 h("div", {clase: "ficha__titulo", texto: (i + 1) + ". " + SIM[id].nombre}),
+                 h("div", {clase: "ficha__texto", texto: SIM[id].resumen}),
+                 h("div", {clase: "ficha__pie", texto: "Abrir →"}));
+      })),
+      h("div", {clase: "casa", estilo: "margin-top: 18px;"},
+        h("span", {clase: "casa__etiqueta", texto: "Cómo se maneja el dinero en esta casa"}),
+        h("ul", {clase: "puntos"}, D.en_casa.map(function (t) { return h("li", {texto: t}); })))));
+  }
+
+  function abrir(id) {
+    var s = SIM[id], partes;
+    if (!s) { location.hash = "#/"; return; }
+    nombreBarra.textContent = "";
+    document.title = s.nombre + " · " + D.titulo;
+    Sim.limpiar();
+    if (Sim.alSalir) { Sim.alSalir(); Sim.alSalir = null; }
+    partes = s.crear();
+    vaciar(raiz);
+    raiz.appendChild(h("div", null,
+      h("p", null, h("a", {href: "#/", texto: "← Todos los simuladores"})),
+      h("div", {clase: "sim__cabecera"}, h("h1", {texto: s.nombre}), h("p", {texto: s.resumen})),
+      h("div", {clase: "panel" + (s.pleno ? " panel--pleno" : "")},
+        s.pleno ? partes.unico : h("div", {clase: "panel__entradas"}, partes.entradas),
+        s.pleno ? null : h("div", {clase: "panel__resultados"}, partes.resultados))));
+    window.scrollTo(0, 0);
+  }
+
+  function leer() {
+    var m;
+    if (directo && directo.sim && SIM[directo.sim]) {
+      m = directo.sim; directo = {};
+      if (!location.hash) { location.hash = "#/sim/" + m; return; }
+    }
+    directo = {};
+    m = location.hash.match(/^#\/sim\/([\w-]+)$/);
+    if (m && SIM[m[1]]) { abrir(m[1]); } else { portada(); }
+  }
+  window.addEventListener("hashchange", leer);
+  Sim.iniciar = leer;
+
+  // ================================================================ 1. Reparte a cero
+  SIM.reparte = {
+    nombre: "Reparte a cero",
+    resumen: "Reparte todo el dinero disponible entre las metas hasta sumar exactamente 100 %, y mira cuánto tarda en llenarse el colchón con ese aporte. En modo 'tres frascos' se reparte una mesada.",
+    crear: function () {
+      var nombresMetas = C.reparto.map(function (r) { return r.nombre; }), reglaMetas = C.reparto.map(function (r) { return r.pct1; });
+      var nombresFrascos = ["Gastar", "Ahorrar para mi meta", "Compartir"], reglaFrascos = [55, 30, 15];
+      var e = {escenario: "normal", propio: 300000, modo: "metas", pct: reglaMetas.slice(), fondoHoy: C.semilla,
+               metaJoven: 180000, mesada: C.mesada_ejemplo_alta || 40000, cada: "mes"};
+      var resultados = h("div", null), zonaSliders = h("div", {clase: "pila"}), suma = h("div", {clase: "suma"}),
+          aviso = h("p", {clase: "aviso", role: "status"}), contexto = h("p", {clase: "chico tinta-2"}), deslizadores = [];
+
+      function nombres() { return e.modo === "metas" ? nombresMetas : nombresFrascos; }
+      function regla() { return e.modo === "metas" ? reglaMetas : reglaFrascos; }
+      function disponible() {
+        if (e.modo === "frascos") { return e.mesada; }
+        if (e.escenario === "propio") { return e.propio; }
+        return C.escenarios.filter(function (x) { return x.id === e.escenario; })[0].disponible;
+      }
+      function contextoDe() {
+        if (e.modo === "frascos") { return "Escribe tu mesada y repártela entre los tres frascos."; }
+        if (e.escenario === "propio") { return "Escribe el monto que quieres repartir."; }
+        return C.escenarios.filter(function (x) { return x.id === e.escenario; })[0].nota;
+      }
+      function montarSliders() {
+        e.pct = regla().slice();
+        vaciar(zonaSliders);
+        deslizadores = nombres().map(function (nombre, i) {
+          var d = Sim.deslizador(nombre, e.pct[i], 100, function (v) { e.pct[i] = v; refrescar(); }, function (v) {
+            return MB.colones(MB.redondear(v / 100 * disponible())) + (e.modo === "metas" ? " al mes" : " por mesada");
+          });
+          zonaSliders.appendChild(d.nodo);
+          return d;
+        });
+      }
+      function refrescar() {
+        var disp = disponible(), t = e.pct.reduce(function (a, b) { return a + b; }, 0), metas, partes, fondo;
+        Sim.limpiar();
+        vaciar(resultados);
+        vaciar(suma);
+        suma.appendChild(h("span", {texto: "Suma"}));
+        suma.appendChild(h("output", {texto: t + " % de " + MB.colones(disp)}));
+        // qué entradas aplican en este modo
+        grupoEscenario.classList.toggle("oculto", e.modo !== "metas");
+        grupoMesada.classList.toggle("oculto", e.modo !== "frascos");
+        fondoHoy.nodo.classList.toggle("oculto", e.modo !== "metas");
+        propio.nodo.classList.toggle("oculto", e.modo !== "metas" || e.escenario !== "propio");
+        reglaBtn.textContent = e.modo === "metas" ? "Usar la regla de la familia" : "Usar 55 · 30 · 15";
+        contexto.textContent = contextoDe();
+        deslizadores.forEach(function (d) { d.refrescar(); });
+        if (t !== 100) {
+          aviso.hidden = false;
+          aviso.textContent = t < 100 ? "Te faltan " + (100 - t) + " puntos por repartir: todavía hay dinero sin nombre."
+                                       : "Te pasaste por " + (t - 100) + " puntos: ese dinero no existe. Baja alguna barra.";
+          suma.style.boxShadow = "inset 0 0 0 1.5px var(--mal)";
+          resultados.appendChild(Sim.tarjeta("Así quedaría repartido",
+            h("p", {clase: "tinta-2", estilo: "margin: 0;", texto: "Ajusta las barras hasta que la suma dé 100 %. Un presupuesto sin nombre para todo el dinero se escapa."})));
+          return;
+        }
+        aviso.hidden = true;
+        suma.style.boxShadow = "inset 0 0 0 1.5px var(--ok)";
+        metas = MB.repartir(disp, e.pct.map(function (p) { return p / 100; }));
+        partes = nombres().map(function (nombre, i) { return {nombre: nombre, valor: metas[i], color: Sim.color(i + 1), pct: e.pct[i]}; });
+        resultados.appendChild(Sim.tarjeta(e.modo === "metas" ? "Cada colón con nombre" : "Mi mesada con nombre", h("div", {clase: "pila"},
+          Sim.grafica("barraSegmentada", {partes: partes, formato: MB.colones}).nodo,
+          h("div", {clase: "lista-reparto"}, partes.map(function (p) {
+            return h("div", {clase: "fila-reparto"},
+                     h("i", {estilo: "background:" + p.color}),
+                     h("span", {clase: "fila-reparto__texto"}, h("span", {texto: p.nombre}), h("small", {texto: p.pct + " %"})),
+                     h("output", {texto: MB.colones(p.valor)}));
+          })))));
+        if (e.modo === "metas") {
+          fondo = metas[nombresMetas.indexOf("Fondo de emergencia")];
+          resultados.appendChild(Sim.tarjeta("Cuánto tarda el colchón", h("div", {clase: "pila"},
+            h("p", {clase: "tinta-2", texto: "Si todos los meses se aportaran esos " + MB.colones(fondo) + " al fondo, y hoy tiene " + MB.colones(e.fondoHoy) + ":"}),
+            h("div", {clase: "losas"},
+              Sim.losa("Etapa 3 (70 % de 3 meses)", C.etapa3 <= e.fondoHoy ? "Ya cumplida" : (Sim.enMeses(MB.mesesParaLlegar(C.etapa3, fondo, 0, e.fondoHoy)) || "No llega"), MB.colones(C.etapa3), C.etapa3 <= e.fondoHoy),
+              Sim.losa("Colchón completo (3 meses)", C.meta3 <= e.fondoHoy ? "Ya cumplido" : (Sim.enMeses(MB.mesesParaLlegar(C.meta3, fondo, 0, e.fondoHoy)) || "No llega"), MB.colones(C.meta3), C.meta3 <= e.fondoHoy)),
+            h("p", {clase: "chico tinta-2", estilo: "margin: 0;", texto: "El libro usa los aportes reales de cada mes: febrero, agosto y el mes del trabajo freelance adelantan el colchón."}))));
+        } else {
+          resultados.appendChild(Sim.tarjeta("Mi meta", h("div", {clase: "pila"},
+            h("p", {clase: "tinta-2", texto: "Apartando " + MB.colones(metas[1]) + (e.cada === "mes" ? " cada mes" : " cada semana") + " para tu meta de " + MB.colones(e.metaJoven) + ":"}),
+            Sim.losa("Llegas a tu meta",
+                     metas[1] <= 0 ? "El frasco de ahorrar está vacío"
+                                   : (Sim.enMeses(MB.mesesParaLlegar(e.metaJoven, metas[1], 0, 0), e.cada === "mes" ? "mes" : "semana") || "No llega: sube el frasco de ahorrar"),
+                     "", false),
+            h("p", {clase: "aviso " + (e.pct[1] >= 20 ? "aviso--ok" : ""), estilo: "margin: 0;", texto: e.pct[1] >= 20 ?
+              "Bien: apartas " + e.pct[1] + " % para tu meta. La regla de la casa para empezar es 20 % o más." :
+              "Para tu meta va el " + e.pct[1] + " % de la mesada. La regla de la casa para empezar es 20 % o más: prueba subir ese frasco."}))));
+        }
+      }
+
+      var eleccionModo = Sim.eleccion([{id: "metas", texto: "Metas de la casa"}, {id: "frascos", texto: "Tres frascos (una mesada)"}], "metas", function (id) {
+        e.modo = id; montarSliders(); refrescar();
+      });
+      var eleccionEsc = Sim.eleccion(C.escenarios.map(function (x) { return {id: x.id, texto: x.texto}; }).concat([{id: "propio", texto: "Un monto mío"}]), "normal", function (id) {
+        e.escenario = id; refrescar();
+      });
+      var propio = Sim.numero("Monto a repartir", e.propio, function (v) { e.propio = v; refrescar(); }, "₡");
+      var fondoHoy = Sim.numero("Fondo de emergencia que ya tengo", e.fondoHoy, function (v) { e.fondoHoy = v; refrescar(); }, "₡");
+      var mesada = Sim.numero("Mi mesada", e.mesada, function (v) { e.mesada = v; refrescar(); }, "₡");
+      var metaJoven = Sim.numero("Mi meta", e.metaJoven, function (v) { e.metaJoven = v; refrescar(); }, "₡");
+      var eleccionCada = Sim.eleccion([{id: "mes", texto: "Me la dan cada mes"}, {id: "semana", texto: "Me la dan cada semana"}], "mes", function (id) {
+        e.cada = id; refrescar();
+      });
+      var reglaBtn = h("button", {clase: "boton boton--segundo", type: "button"}, "Usar la regla de la familia");
+      reglaBtn.addEventListener("click", function () {
+        e.pct = regla().slice();
+        deslizadores.forEach(function (d, i) { d.fijar(e.pct[i]); });
+        refrescar();
+      });
+      var grupoEscenario = h("div", {clase: "pila"}, eleccionEsc.nodo, propio.nodo);
+      var grupoMesada = h("div", {clase: "pila oculto"}, mesada.nodo, eleccionCada.nodo, metaJoven.nodo);
+
+      montarSliders();
+      refrescar();
+      return {entradas: h("div", {clase: "pila"},
+                        eleccionModo.nodo, grupoEscenario, grupoMesada, contexto, fondoHoy.nodo, zonaSliders, suma, aviso, reglaBtn),
+              resultados: resultados};
+    }
+  };
+
+  // ================================================================ 2. El colchón
+  SIM.colchon = {
+    nombre: "El colchón",
+    resumen: "Cuántos meses de gasto esencial cubre hoy el fondo de emergencia, y en cuántos meses se llega a 1, 3 y 6 meses de colchón.",
+    crear: function () {
+      var e = {esencial: C.esencial, fondo: C.semilla, aporte: C.aporte_fondo, tasa: 3};
+      var resultados = h("div", null);
+      function refrescar() {
+        var meses = e.fondo / e.esencial, etiquetas = ["Hoy"], serie, filas, metas, siguiente, i;
+        Sim.limpiar();
+        vaciar(resultados);
+        for (i = 1; i <= 60; i++) { etiquetas.push("Mes " + i); }
+        serie = [e.fondo].concat(MB.serieAhorro(e.aporte, e.tasa, 60, e.fondo));
+        filas = [["Hoy", MB.colones(serie[0])]].concat([12, 24, 36, 48, 60].map(function (m) { return ["Mes " + m, MB.colones(serie[m])]; }));
+        metas = [1, 3, 6].map(function (n) {
+          var monto = e.esencial * n;
+          return {n: n, monto: monto, cumplida: e.fondo >= monto,
+                  meses: e.fondo >= monto ? 0 : MB.mesesParaLlegar(monto, e.aporte, e.tasa, e.fondo)};
+        });
+        resultados.appendChild(Sim.tarjeta(null, h("div", {clase: "pila"},
+          h("div", {clase: "cifra-principal", texto: MB.decimal(meses, 1) + " meses"}),
+          h("div", {clase: "cifra-etiqueta", texto: "de colchón tienes hoy: " + MB.colones(e.fondo) + " guardados entre " + MB.colones(e.esencial) + " de gasto esencial al mes."}),
+          h("div", {clase: "losas"}, metas.map(function (x) {
+            return Sim.losa(x.n + (x.n === 1 ? " mes de colchón" : " meses de colchón"),
+                            x.cumplida ? "Cumplida" : (Sim.enMeses(x.meses) || "No llega"), MB.colones(x.monto), x.cumplida);
+          })))));
+        siguiente = metas.filter(function (x) { return !x.cumplida; })[0] || null;
+        resultados.appendChild(Sim.tarjeta("Cómo crece el fondo, mes a mes", h("div", {clase: "pila"},
+          h("p", {clase: "chico tinta-2", estilo: "margin: 0;", texto: "Con " + MB.colones(e.aporte) + " al mes" + (e.tasa > 0 ? " y un " + MB.decimal(e.tasa, 1) + " % al año" : "") + ". Pasa el dedo o el mouse por la línea para ver cada mes."}),
+          Sim.grafica("linea", {etiquetas: etiquetas, series: [{nombre: "Fondo de emergencia", valores: serie, color: Sim.color(1)}],
+                               formato: MB.colones, meta: siguiente ? {valor: siguiente.monto, texto: "Siguiente meta: " + siguiente.n + " meses"} : null,
+                               alto: 280, titulo: "Fondo de emergencia mes a mes"}).nodo,
+          Graficas.tabla(["Mes", "Fondo de emergencia"], filas))));
+      }
+      refrescar();
+      return {entradas: h("div", {clase: "pila"},
+               Sim.numero("Gasto esencial al mes", e.esencial, function (v) { e.esencial = Math.max(v, 1); refrescar(); }, "₡").nodo,
+               Sim.numero("Fondo de emergencia que ya tengo", e.fondo, function (v) { e.fondo = v; refrescar(); }, "₡").nodo,
+               Sim.numero("Aporte al fondo cada mes", e.aporte, function (v) { e.aporte = v; refrescar(); }, "₡").nodo,
+               Sim.numero("Interés al año", e.tasa, function (v) { e.tasa = v; refrescar(); }, "%", 1).nodo,
+               h("p", {clase: "chico tinta-2", texto: "El cálculo supone un aporte igual cada mes. En el libro los aportes cambian: febrero, agosto y el mes del trabajo freelance llevan más al fondo."})),
+              resultados: resultados};
+    }
+  };
+})();
+
+/* Simuladores 3, 4 y 5. Usa las ayudas de Sim (simuladores.js). */
+(function () {
+  "use strict";
+  var C = Sim.C, h = Sim.h, vaciar = MB.vaciar, colones = MB.colones;
+
+  // ================================================================ 3. Interés compuesto
+  SIM.interes = {
+    nombre: "Interés compuesto",
+    resumen: "Dos caras: a favor, cuando ahorras; en contra, cuando debes. Mueve el aporte, la tasa o el plazo y mira cuánto pesa el interés.",
+    crear: function () {
+      var ej = C.ahorro_ejemplo;
+      var a = {aporte: ej.aporte, anios: ej.anios, tasa: ej.tasa};
+      var d = {monto: C.auto.monto_colones, tasa: C.auto.tasa_mensual, plazo: C.auto.plazo};
+      var rAhorro = h("div", null), rDeuda = h("div", null), zAhorro = h("div", {clase: "pila"}), zDeuda = h("div", {clase: "pila oculto"});
+      var e = {pestana: "ahorro"};
+
+      function ahorro() {
+        var meses = a.anios * 12, final = MB.interesCompuesto(a.aporte, a.tasa, meses, 0), aportado = a.aporte * meses;
+        var etiquetas = ["Hoy"], valoresTienes = [0], valoresAportaste = [0], i, filas = [["Hoy", "₡0", "₡0"]];
+        Sim.limpiar();
+        vaciar(rAhorro);
+        for (i = 1; i <= a.anios; i++) {
+          etiquetas.push("Año " + i);
+          valoresTienes.push(MB.interesCompuesto(a.aporte, a.tasa, i * 12, 0));
+          valoresAportaste.push(a.aporte * 12 * i);
+          filas.push(["Año " + i, colones(valoresAportaste[i]), colones(valoresTienes[i])]);
+        }
+        rAhorro.appendChild(Sim.tarjeta(null, h("div", {clase: "pila"},
+          h("div", {clase: "cifra-principal", texto: colones(final)}),
+          h("div", {clase: "cifra-etiqueta", texto: "es lo que tendrás después de " + a.anios + (a.anios === 1 ? " año" : " años") + ", aportando " + colones(a.aporte) + " cada mes."}))));
+        rAhorro.appendChild(Sim.tarjeta("De dónde sale", h("div", {clase: "pila"},
+          h("div", {clase: "losas"},
+            Sim.losa("Lo que aportaste", colones(aportado), a.anios + " años × 12 cuotas"),
+            Sim.losa("Lo que puso el interés", colones(final - aportado), "Sin hacer nada más que dejarlo guardado"),
+            Sim.losa("El interés agregó", aportado > 0 ? MB.decimal(100 * (final - aportado) / aportado, 1) + " %" : "0 %", "Por cada ₡100 aportados")),
+          h("p", {clase: "chico tinta-2", estilo: "margin: 0;", texto: "El interés compuesto es interés sobre el interés: cada mes la tasa se aplica a lo aportado y también a lo que ya había ganado. Al principio pesa poco; con los años es lo que más crece."}))));
+        rAhorro.appendChild(Sim.tarjeta("Lo que aportas y lo que tienes, año a año", h("div", {clase: "pila"},
+          Graficas.leyenda([{nombre: "Lo que tienes", color: Sim.color(1)}, {nombre: "Lo que aportaste", color: Sim.color(2)}]),
+          Sim.grafica("linea", {etiquetas: etiquetas, formato: colones, alto: 280, titulo: "Ahorro año a año",
+            series: [{nombre: "Lo que tienes", valores: valoresTienes, color: Sim.color(1)},
+                     {nombre: "Lo que aportaste", valores: valoresAportaste, color: Sim.color(2)}]}).nodo,
+          Graficas.tabla(["Año", "Lo que aportaste", "Lo que tienes"], filas))));
+        rAhorro.appendChild(h("p", {clase: "chico tinta-2", texto: "De referencia (diciembre de 2026): una cuenta de ahorro pagaba entre " + C.tasas_ahorro.cuenta_min + " % y " + C.tasas_ahorro.cuenta_max + " % al año y un CDP en colones entre " + C.tasas_ahorro.cdp_min + " % y " + C.tasas_ahorro.cdp_max + " %. Conviene confirmar la tasa antes de decidir."}));
+      }
+      function deuda() {
+        var cuota = MB.cuotaDeuda(d.monto, d.tasa / 100, d.plazo), total = cuota * d.plazo, intereses = total - d.monto;
+        var anual = (Math.pow(1 + d.tasa / 100, 12) - 1) * 100, serie, etiquetas = [], i, filas = [];
+        Sim.limpiar();
+        vaciar(rDeuda);
+        serie = MB.serieDeuda(d.monto, d.tasa / 100, d.plazo);
+        for (i = 1; i <= d.plazo; i++) { etiquetas.push("Mes " + i); }
+        for (i = 1; i <= d.plazo; i++) { if (i % Math.max(1, Math.ceil(d.plazo / 6)) === 0 || i === 1) { filas.push(["Mes " + i, colones(serie[i - 1])]); } }
+        rDeuda.appendChild(Sim.tarjeta(null, h("div", {clase: "pila"},
+          h("div", {clase: "cifra-principal", texto: colones(cuota)}),
+          h("div", {clase: "cifra-etiqueta", texto: "es la cuota de cada mes, durante " + d.plazo + " meses, por los " + colones(d.monto) + " que pediste prestados."}))));
+        rDeuda.appendChild(Sim.tarjeta("Lo que devuelve el dinero prestado", h("div", {clase: "pila"},
+          h("div", {clase: "losas"},
+            Sim.losa("Total que pagas", colones(total), d.plazo + " cuotas"),
+            Sim.losa("Intereses", colones(intereses), d.monto > 0 ? MB.decimal(100 * intereses / d.monto, 1) + " % de lo prestado" : ""),
+            Sim.losa("Tasa anual efectiva", MB.decimal(anual, 2) + " %", "La tasa del mes, dicho en términos de año")),
+          h("p", {clase: "chico tinta-2", estilo: "margin: 0;", texto: "Una tasa de " + MB.decimal(d.tasa, 2) + " % al mes parece pequeña; dicho al año es " + MB.decimal(anual, 2) + " %. Por eso las deudas se miran siempre con la tasa anual efectiva."}),
+          Sim.grafica("barraSegmentada", {formato: colones, partes: [
+            {nombre: "Capital (lo que te prestaron)", valor: d.monto, color: Sim.color(1)},
+            {nombre: "Intereses", valor: Math.max(0, intereses), color: Sim.color(2)}]}).nodo,
+          h("div", {clase: "leyenda"}, h("span", {clase: "leyenda__item"}, h("i", {estilo: "background:" + Sim.color(1)}), "Capital: ", colones(d.monto)),
+                    h("span", {clase: "leyenda__item"}, h("i", {estilo: "background:" + Sim.color(2)}), "Intereses: ", colones(intereses))))));
+        rDeuda.appendChild(Sim.tarjeta("Cuánto debes después de cada cuota", h("div", {clase: "pila"},
+          h("p", {clase: "chico tinta-2", estilo: "margin: 0;", texto: "Al principio casi toda la cuota se va en intereses y el saldo baja despacio. Por eso, si se puede, abonar extra al principio ahorra más."}),
+          Sim.grafica("linea", {etiquetas: etiquetas, formato: colones, alto: 260, titulo: "Saldo debido mes a mes",
+            series: [{nombre: "Lo que debes", valores: serie, color: Sim.color(1)}]}).nodo,
+          Graficas.tabla(["Mes", "Lo que debes"], filas))));
+      }
+
+      var pestanas = Sim.eleccion([{id: "ahorro", texto: "Ahorro: el interés trabaja a favor"}, {id: "deuda", texto: "Deuda: el interés trabaja en contra"}], "ahorro", function (id) {
+        e.pestana = id;
+        zAhorro.classList.toggle("oculto", id !== "ahorro");
+        zDeuda.classList.toggle("oculto", id !== "deuda");
+        rAhorro.classList.toggle("oculto", id !== "ahorro");
+        rDeuda.classList.toggle("oculto", id !== "deuda");
+        if (id === "ahorro") { ahorro(); } else { deuda(); }
+      });
+      var entradaAporte = Sim.numero("Aporte al mes", a.aporte, function (v) { a.aporte = v; ahorro(); }, "₡");
+      var entradaAnios = Sim.numero("Años", a.anios, function (v) { a.anios = Math.min(50, Math.max(1, Math.round(v))); ahorro(); }, undefined, 0);
+      var entradaTasa = Sim.numero("Interés al año", a.tasa, function (v) { a.tasa = Math.min(100, v); ahorro(); }, "%", 1);
+      zAhorro.appendChild(h("div", {clase: "pila"}, entradaAporte.nodo, entradaAnios.nodo, entradaTasa.nodo));
+
+      var entradaMonto = Sim.numero("Monto que pediste prestado", d.monto, function (v) { d.monto = v; deuda(); }, "₡");
+      var entradaTasaMes = Sim.numero("Tasa de interés al mes", d.tasa, function (v) { d.tasa = Math.min(50, v); deuda(); }, "%", 2);
+      var entradaPlazo = Sim.numero("Plazo", d.plazo, function (v) { d.plazo = Math.min(600, Math.max(1, Math.round(v))); deuda(); }, "meses", 0);
+      var cargarAuto = h("button", {clase: "boton boton--segundo", type: "button"}, "Cargar el caso del auto");
+      cargarAuto.addEventListener("click", function () {
+        d.monto = C.auto.monto_colones; d.tasa = C.auto.tasa_mensual; d.plazo = C.auto.plazo;
+        entradaMonto.fijar(d.monto); entradaTasaMes.fijar(d.tasa); entradaPlazo.fijar(d.plazo);
+        deuda();
+      });
+      zDeuda.appendChild(h("div", {clase: "pila"}, entradaMonto.nodo, entradaTasaMes.nodo, entradaPlazo.nodo, cargarAuto,
+        h("p", {clase: "chico tinta-2", texto: "El caso del auto es el de la hoja Metas: " + C.auto.plazo + " cuotas de " + colones(C.auto.cuota_colones) + " por un monto financiado de " + colones(C.auto.monto_colones) + "."})));
+      ahorro();
+      rDeuda.classList.add("oculto");
+      return {entradas: h("div", {clase: "pila"}, pestanas.nodo, zAhorro, zDeuda),
+              resultados: h("div", null, rAhorro, rDeuda)};
+    }
+  };
+
+  // ================================================================ 4. Gastos que sorprenden
+  SIM.anuales = {
+    nombre: "Gastos que sorprenden",
+    resumen: "Los gastos que llegan una o dos veces al año (matrícula, seguros, marchamos) sorprenden si no se apartó nada. Agrega los tuyos y mira cuánto hay que reservar cada mes.",
+    pleno: true,
+    crear: function () {
+      var guardado = Sim.leer("gastos", null);
+      var filas = (guardado || C.anuales.map(function (g) { return {concepto: g.concepto, mes: g.mes, monto: g.monto}; }))
+        .map(function (g) { return {concepto: String(g.concepto), mes: Number(g.mes), monto: Number(g.monto)}; });
+      var tabla = h("table", {clase: "tabla-anuales"}), cuerpo = h("tbody"), resultados = h("div", {clase: "pila", estilo: "margin-top: 14px;"});
+
+      function guardar() { Sim.guardar("gastos", filas); }
+      function refrescar() {
+        var total = 0, porMes = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], reserva, mayor = 0, i;
+        filas.forEach(function (g) { total += g.monto; porMes[g.mes - 1] += g.monto; });
+        reserva = Math.ceil(total / 12 / 1000) * 1000;
+        for (i = 1; i < 12; i++) { if (porMes[i] > porMes[mayor]) { mayor = i; } }
+        Sim.limpiar();
+        vaciar(resultados);
+        resultados.appendChild(Sim.tarjeta(null, h("div", {clase: "pila"},
+          h("div", {clase: "cifra-principal", texto: colones(reserva)}),
+          h("div", {clase: "cifra-etiqueta", texto: "es lo que hay que reservar cada mes para que los gastos de la lista no tienten las tarjetas. Se aparta igual que el alquiler o la cuota de la CCSS."}),
+          h("div", {clase: "losas"},
+            Sim.losa("La lista completa cuesta al año", colones(total), filas.length + (filas.length === 1 ? " gasto" : " gastos")),
+            Sim.losa("El mes más cargado es " + C.meses_nombre[mayor], colones(porMes[mayor]), porMes[mayor] > reserva ? "Por encima de la reserva del mes: ahí se usa lo guardado" : "Cabe en la reserva del mes")))));
+        resultados.appendChild(Sim.tarjeta("En qué mes cae cada gasto", h("div", {clase: "pila"},
+          h("p", {clase: "chico tinta-2", estilo: "margin: 0;", texto: "Cada columna es un mes. La línea punteada es la reserva del mes: cuando un mes la pasa, la diferencia sale de lo ya reservado en los meses anteriores."}),
+          Sim.grafica("columnas", {etiquetas: C.meses_cortos, valores: porMes, formato: colones, alto: 260, titulo: "Gastos anuales por mes",
+                                   referencia: {valor: reserva, texto: "Reserva del mes: " + colones(reserva)},
+                                   detalle: function (i) {
+                                     var nombres = filas.filter(function (g) { return g.mes === i + 1; }).map(function (g) { return g.concepto; });
+                                     return nombres.length ? nombres.join(" · ") : "Sin gastos de la lista";
+                                   }}).nodo,
+          Graficas.tabla(["Mes", "Gastos de la lista"], C.meses_nombre.map(function (n, i) { return [n, colones(porMes[i])]; })))));
+      }
+      function pintarFilas() {
+        var num = 0;
+        vaciar(cuerpo);
+        filas.forEach(function (g, i) {
+          num += 1;
+          var concepto = h("input", {clase: "campo", value: g.concepto, "aria-label": "Concepto", maxlength: "40"});
+          concepto.addEventListener("input", function () { g.concepto = concepto.value; guardar(); });
+          var mes = h("select", {clase: "campo", "aria-label": "Mes"}, C.meses_nombre.map(function (n, k) {
+            return h("option", {value: String(k + 1), selected: k + 1 === g.mes}, n);
+          }));
+          mes.addEventListener("change", function () { g.mes = Number(mes.value); guardar(); refrescar(); });
+          var monto = Sim.numero("Monto", g.monto, function (v) { g.monto = v; guardar(); refrescar(); }, undefined, 0, true);
+          var quitar = h("button", {clase: "boton boton--fantasma quitar", type: "button", "aria-label": "Quitar " + (g.concepto || "el gasto")}, "Quitar");
+          quitar.addEventListener("click", function () { filas.splice(i, 1); guardar(); pintarFilas(); refrescar(); });
+          cuerpo.appendChild(h("tr", null, h("td", null, num), h("td", null, concepto), h("td", null, mes), h("td", null, monto.nodo), h("td", null, quitar)));
+        });
+      }
+      var agregar = h("button", {clase: "boton boton--segundo", type: "button"}, "+ Agregar un gasto");
+      agregar.addEventListener("click", function () {
+        filas.push({concepto: "", mes: 1, monto: 0});
+        guardar(); pintarFilas(); refrescar();
+        var ultimo = cuerpo.lastChild && cuerpo.lastChild.querySelector("input");
+        if (ultimo) { ultimo.focus(); }
+      });
+      var restaurar = h("button", {clase: "boton boton--fantasma", type: "button"}, "Volver a la lista de la familia");
+      restaurar.addEventListener("click", function () {
+        filas = C.anuales.map(function (g) { return {concepto: g.concepto, mes: g.mes, monto: g.monto}; });
+        guardar(); pintarFilas(); refrescar();
+      });
+      tabla.appendChild(h("thead", null, h("tr", null,
+        h("th", {scope: "col"}, "#"), h("th", {scope: "col"}, "Concepto"), h("th", {scope: "col"}, "Mes"),
+        h("th", {scope: "col"}, "Monto"), h("th", {scope: "col"}, h("span", {clase: "sr"}, "Quitar")))));;
+      tabla.appendChild(cuerpo);
+      pintarFilas();
+      refrescar();
+      return {unico: h("div", null, h("div", {clase: "tabla-anuales__contenedor"}, tabla),
+              h("div", {clase: "botones", estilo: "margin-top: 12px;"}, agregar, restaurar), resultados)};
+    }
+  };
+
+  // ================================================================ 5. Registro relámpago
+  SIM.relampago = {
+    nombre: "Registro relámpago",
+    resumen: "Cuarenta y cinco segundos para decirle a cada gasto su categoría, como se hace en la hoja del mes. Practicar aquí hace que registrar el mes tome minutos.",
+    pleno: true,
+    crear: function () {
+      var unico = h("div", {clase: "juego"}), DURACION = 45, CATEGORIAS = C.categorias;
+      var e = null;
+      function mazo() {
+        return MB.mezclar(C.compras.map(function (c, i) { return i; }));
+      }
+      function mejores() { return Sim.leer("mejor_relampago", 0); }
+      function inicio() {
+        var mejor = mejores();
+        vaciar(unico);
+        unico.appendChild(Sim.tarjeta(null, h("div", {clase: "pila"},
+          h("p", {texto: "En la hoja del mes cada línea lleva tres cosas: qué se pagó, en qué categoría va y quién lo pagó. Aquí practicamos la segunda, con el reloj en contra."}),
+          h("ul", {clase: "puntos"},
+            h("li", {texto: "Aparece un gasto de la vida real de esta casa. Tócale su categoría."}),
+            h("li", {texto: "Cada acierto vale 10 puntos. Las respuestas seguidas suman racha."}),
+            h("li", {texto: "Si te equivocas, no pasa nada: abajo aparece la categoría correcta."})),
+          h("p", {clase: "tinta-2", texto: "Truco: tampoco hay que saberlo de memoria. Registrar es mirar el recibo y elegir la categoría; a la tercera línea del mes ya sale solo."}))));
+        var empezar = h("button", {clase: "boton boton--grande", type: "button"}, "Empezar");
+        empezar.addEventListener("click", jugar);
+        unico.appendChild(h("div", {clase: "botones", estilo: "margin-top: 14px;"}, empezar,
+          mejor > 0 ? h("span", {clase: "pill pill--acento"}, "Tu mejor puntaje: " + mejor) : null));
+        setTimeout(function () { empezar.focus(); }, 0);
+      }
+      function jugar() {
+        e = {cola: mazo(), actual: null, opciones: [], puntos: 0, racha: 0, aciertos: 0, total: 0, bloqueado: false, timer: null};
+        vaciar(unico);
+        e.tiempo = h("div", {clase: "barra-progreso juego__tiempo"}, h("div", {clase: "barra-progreso__lleno", estilo: "width: 100%; background: var(--acento);"}));
+        e.marcador = h("div", {clase: "juego__marcador"});
+        e.compra = h("div", {clase: "tarjeta compra"});
+        e.botones = h("div", {clase: "opciones-juego", role: "group", "aria-label": "Categorías"});
+        e.aviso = h("p", {clase: "juego__aviso", role: "status", "aria-live": "polite"});
+        unico.appendChild(h("div", {clase: "pila"}, e.tiempo, e.marcador, e.compra, e.botones, e.aviso));
+        e.fin = Date.now() + DURACION * 1000;
+        e.timer = setInterval(tic, 100);
+        Sim.alSalir = detener;
+        siguiente();
+        document.addEventListener("keydown", teclas);
+      }
+      /* Corta la partida (por tiempo o porque se cambió de pantalla) sin mostrar el final. */
+      function detener() {
+        if (e && e.timer) { clearInterval(e.timer); }
+        document.removeEventListener("keydown", teclas);
+        Sim.alSalir = null;
+        e = null;
+      }
+      function tic() {
+        var queda = Math.max(0, e.fin - Date.now());
+        e.tiempo.firstChild.style.width = (100 * queda / (DURACION * 1000)) + "%";
+        if (queda <= 0) { terminar(); }
+      }
+      function teclas(ev) {
+        var n = Number(ev.key);
+        if (e && n >= 1 && n <= 4) { ev.preventDefault(); responder(n - 1); }
+      }
+      function siguiente() {
+        var c, distractores, i;
+        if (e.cola.length === 0) { e.cola = mazo(); }
+        c = C.compras[e.cola.pop()];
+        e.actual = c;
+        distractores = MB.mezclar(CATEGORIAS.filter(function (cat) { return cat !== c.categoria; })).slice(0, 3);
+        e.opciones = MB.mezclar([c.categoria].concat(distractores));
+        vaciar(e.compra);
+        e.compra.appendChild(h("div", {clase: "compra__detalle", texto: c.que}));
+        e.compra.appendChild(h("div", {clase: "compra__monto", texto: colones(c.monto)}));
+        e.compra.appendChild(h("div", {clase: "compra__origen", texto: "Lo pagó " + c.persona + " · " + c.cuando}));
+        vaciar(e.botones);
+        e.opciones.forEach(function (cat, i) {
+          e.botones.appendChild(h("button", {clase: "opcion", type: "button", "al-click": function () { responder(i); }}, (i + 1) + ". " + cat));
+        });
+        e.aviso.textContent = "";
+        e.bloqueado = false;
+        marcador();
+      }
+      function marcador() {
+        var i;
+        vaciar(e.marcador);
+        e.marcador.appendChild(h("span", {clase: "pill pill--acento"}, e.puntos + " puntos"));
+        e.marcador.appendChild(h("span", {clase: "pill"}, e.aciertos + " de " + e.total + " aciertos"));
+        if (e.racha >= 2) { e.marcador.appendChild(h("span", {clase: "pill pill--realce"}, "Racha de " + e.racha)); }
+      }
+      function responder(i) {
+        var c, correcta, acierto;
+        if (!e || e.bloqueado) { return; }
+        e.bloqueado = true;
+        c = e.actual;
+        correcta = e.opciones.indexOf(c.categoria);
+        acierto = i === correcta;
+        e.total += 1;
+        if (acierto) { e.puntos += 10; e.aciertos += 1; e.racha += 1; } else { e.racha = 0; }
+        Array.prototype.forEach.call(e.botones.children, function (b, k) {
+          if (k === correcta) { b.classList.add("bien"); } else if (k === i) { b.classList.add("mal"); }
+          b.disabled = true;
+        });
+        e.aviso.textContent = acierto ? "Bien: va en " + c.categoria + "." : "Va en " + c.categoria + ".";
+        marcador();
+        setTimeout(function () {
+          if (!e || e.bloqueado !== true || Date.now() >= e.fin) { return; }
+          siguiente();
+        }, acierto ? 450 : 900);
+      }
+      function terminar() {
+        var mejor, pct, mensaje, partida;
+        if (!e) { return; }
+        partida = e;
+        detener();
+        pct = partida.total ? Math.round(100 * partida.aciertos / partida.total) : 0;
+        mejor = Math.max(mejores(), partida.puntos);
+        Sim.guardar("mejor_relampago", mejor);
+        if (partida.total === 0) { mensaje = "Se acabó el tiempo antes de la primera. Otra vez y más rápido."; }
+        else if (pct >= 90) { mensaje = "Registras rapidísimo y casi sin equivocarte. El mes te va a tomar minutos."; }
+        else if (pct >= 70) { mensaje = "Buena mano: la mayoría al primer toque. Las dudas se resuelven mirando el recibo."; }
+        else { mensaje = "Todavía cuesta. No pasa nada: en el libro cada categoría está en la lista de la hoja del mes, y con el gasto real de enero se vuelve costumbre."; }
+        vaciar(unico);
+        unico.appendChild(h("div", {clase: "tarjeta juego__fin"},
+          h("p", {clase: "chico tinta-2", estilo: "margin: 0;", texto: "Se acabó el tiempo"}),
+          h("div", {clase: "cifra-principal", texto: String(partida.puntos)}),
+          h("div", {clase: "cifra-etiqueta", texto: "puntos, con " + partida.aciertos + " aciertos de " + partida.total + " (" + pct + " %)"}),
+          h("p", {clase: "cifra-etiqueta", texto: mensaje}),
+          h("p", {clase: "chico tinta-2", estilo: "margin: 0;", texto: "En el libro esto es la hoja del mes: cada gasto se anota con su categoría, y el control del mes se hace con ese registro."})));
+        var otra = h("button", {clase: "boton boton--grande", type: "button"}, "Jugar otra vez");
+        otra.addEventListener("click", jugar);
+        unico.appendChild(h("div", {clase: "botones", estilo: "margin-top: 14px; justify-content: center;"}, otra,
+        h("button", {clase: "boton boton--fantasma", type: "button", "al-click": function () { detener(); inicio(); }}, "Salir")));
+        setTimeout(function () { otra.focus(); }, 0);
+      }
+      inicio();
+      return {unico: unico};
+    }
+  };
+
+  Sim.iniciar();
+})();
+
+</script>
+<script>(function () {
+  var r = document.documentElement, b = document.getElementById('tema'), orden = ['auto', 'claro', 'oscuro'], memo = null;
+  function actual() { if (memo) { return memo; } try { return localStorage.getItem('mb.tema') || 'auto'; } catch (e) { return 'auto'; } }
+  function pintar() {
+    var t = actual(), nombre = t === 'auto' ? 'automático' : t;
+    if (t === 'auto') { r.removeAttribute('data-tema'); } else { r.setAttribute('data-tema', t); }
+    b.textContent = 'Tema: ' + nombre;
+    b.title = 'Cambiar el tema (ahora: ' + nombre + ')';
+  }
+  b.addEventListener('click', function () {
+    var t = orden[(orden.indexOf(actual()) + 1) % orden.length];
+    memo = t;
+    try { if (t === 'auto') { localStorage.removeItem('mb.tema'); } else { localStorage.setItem('mb.tema', t); } } catch (e) {}
+    pintar();
+  });
+  pintar();
+})();</script>
+</body>
+</html>

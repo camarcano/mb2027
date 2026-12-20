@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Las lecciones del curso para verlas en familia.">
+<title>Presentación en familia</title>
+<script>try{var t=localStorage.getItem('mb.tema');if(t==='claro'||t==='oscuro'){document.documentElement.setAttribute('data-tema',t);}}catch(e){}</script>
+<style>
+/* Estilos comunes a las tres páginas. Sin librerías: fuentes del sistema y modo claro y oscuro. */
+:root {
+  color-scheme: light dark;
+  --fondo: #f7f5f0;
+  --superficie: #ffffff;
+  --superficie-2: #f0ede6;
+  --tinta: #1d1b18;
+  --tinta-2: #5d574f;
+  --linea: #e1dcd2;
+  --acento: #0f6b5c;
+  --sobre-acento: #ffffff;
+  --acento-suave: #dff0ea;
+  --fijo-acento: #0b4f44;
+  --realce: #b7791f;
+  --realce-suave: #fdf0d5;
+  --ok: #1e7a3c;
+  --ok-suave: #dff1e3;
+  --mal: #b3261e;
+  --mal-suave: #fbe3e1;
+  --radio: 14px;
+  --sombra: 0 1px 2px rgba(29, 27, 24, .06), 0 6px 20px rgba(29, 27, 24, .06);
+  --casa-borde: #c9922e;
+  /* Colores de las gráficas: paleta validada (orden fijo) y tintas del eje */
+  --serie-1: #2a78d6; --serie-2: #eb6834; --serie-3: #1baf7a; --serie-4: #eda100; --serie-5: #e87ba4; --serie-6: #008300;
+  --g-tinta-2: #52514e; --g-muted: #898781; --g-linea: #e1e0d9; --g-eje: #c3c2b7;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    --fondo: #161412;
+    --superficie: #201d1a;
+    --superficie-2: #2a2622;
+    --tinta: #f2eee8;
+    --tinta-2: #b9b1a7;
+    --linea: #3a352f;
+    --acento: #6fcbb6;
+    --sobre-acento: #0b2c26;
+    --acento-suave: #183b34;
+    --fijo-acento: #9adfd0;
+    --realce: #e6b45c;
+    --realce-suave: #3a2d14;
+    --ok: #7bd49a;
+    --ok-suave: #1b3524;
+    --mal: #ff9a92;
+    --mal-suave: #43201d;
+    --sombra: 0 1px 2px rgba(0, 0, 0, .4), 0 6px 20px rgba(0, 0, 0, .35);
+    --casa-borde: #d9a545;
+    --serie-1: #3987e5; --serie-2: #d95926; --serie-3: #199e70; --serie-4: #c98500; --serie-5: #d55181; --serie-6: #008300;
+    --g-tinta-2: #c3c2b7; --g-muted: #898781; --g-linea: #2c2c2a; --g-eje: #383835;
+  }
+}
+:root[data-tema="oscuro"] {
+  --fondo: #161412; --superficie: #201d1a; --superficie-2: #2a2622; --tinta: #f2eee8; --tinta-2: #b9b1a7;
+  --linea: #3a352f; --acento: #6fcbb6; --sobre-acento: #0b2c26; --acento-suave: #183b34;
+  --fijo-acento: #9adfd0; --realce: #e6b45c; --realce-suave: #3a2d14; --ok: #7bd49a; --ok-suave: #1b3524;
+  --mal: #ff9a92; --mal-suave: #43201d; --sombra: 0 1px 2px rgba(0, 0, 0, .4), 0 6px 20px rgba(0, 0, 0, .35);
+  --casa-borde: #d9a545;
+  --serie-1: #3987e5; --serie-2: #d95926; --serie-3: #199e70; --serie-4: #c98500; --serie-5: #d55181; --serie-6: #008300;
+  --g-tinta-2: #c3c2b7; --g-muted: #898781; --g-linea: #2c2c2a; --g-eje: #383835;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+}
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; font-weight: 650; letter-spacing: -.01em; }
+h1 { font-size: clamp(1.7rem, 4.5vw, 2.5rem); }
+h2 { font-size: clamp(1.3rem, 3.4vw, 1.8rem); }
+h3 { font-size: 1.1rem; }
+p { margin: 0 0 .8em; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--acento); }
+
+.barra {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 12px;
+  min-height: 56px; padding: 8px 16px;
+  background: var(--superficie);
+  border-bottom: 1px solid var(--linea);
+}
+.barra__titulo { font-weight: 650; font-size: 1.05rem; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.barra__persona { color: var(--tinta-2); font-size: .9rem; white-space: nowrap; }
+.contenedor { max-width: 980px; margin: 0 auto; padding: 20px 16px 56px; }
+.contenedor--angosto { max-width: 720px; }
+.oculto { display: none !important; }
+.chico { font-size: .9rem; }
+.tinta-2 { color: var(--tinta-2); }
+.centrado { text-align: center; }
+
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 46px; padding: 10px 20px;
+  border-radius: 999px; border: 1px solid transparent;
+  background: var(--acento); color: var(--sobre-acento);
+  font-weight: 600; text-decoration: none;
+  transition: background .15s, transform .06s;
+}
+.boton:active { transform: translateY(1px); }
+.boton:hover { background: var(--fijo-acento); }
+.boton:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.boton--segundo { background: transparent; color: var(--tinta); border-color: var(--linea); }
+.boton--segundo:hover { background: var(--superficie-2); }
+.boton--fantasma { background: transparent; color: var(--acento); min-height: 40px; padding: 6px 12px; }
+.boton--fantasma:hover { background: var(--acento-suave); }
+.boton--grande { min-height: 54px; padding: 14px 28px; font-size: 1.08rem; }
+
+.tarjeta {
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  padding: 20px;
+  box-shadow: var(--sombra);
+}
+.tarjeta--clic { display: block; color: inherit; text-decoration: none; transition: border-color .15s, transform .06s; }
+.tarjeta--clic:hover { border-color: var(--acento); }
+.tarjeta--clic:active { transform: translateY(1px); }
+
+.ficha {
+  display: grid; gap: 8px; text-align: left;
+  padding: 20px 18px; min-height: 132px;
+  background: var(--superficie); color: inherit; text-decoration: none;
+  border: 1px solid var(--linea); border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  transition: border-color .15s, transform .06s;
+}
+.ficha:hover { border-color: var(--acento); }
+.ficha:active { transform: translateY(1px); }
+.ficha__titulo { font-size: 1.15rem; font-weight: 650; line-height: 1.25; }
+.ficha__texto { color: var(--tinta-2); font-size: .95rem; }
+.ficha__pie { margin-top: auto; font-weight: 600; color: var(--acento); font-size: .95rem; }
+.ficha--lista { grid-template-columns: auto 1fr auto; align-items: center; min-height: 0; padding: 14px 16px; gap: 14px; }
+.ficha--lista:hover { transform: none; }
+
+.numero {
+  display: inline-grid; place-items: center;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--acento-suave); color: var(--acento);
+  font-weight: 700; flex: none;
+}
+.numero--ok { background: var(--ok-suave); color: var(--ok); }
+
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 11px; border-radius: 999px;
+  background: var(--superficie-2); color: var(--tinta-2);
+  font-size: .82rem; font-weight: 600; white-space: nowrap;
+}
+.pill--ok { background: var(--ok-suave); color: var(--ok); }
+.pill--acento { background: var(--acento-suave); color: var(--acento); }
+.pill--realce { background: var(--realce-suave); color: var(--realce); }
+
+.barra-progreso { height: 8px; border-radius: 999px; background: var(--superficie-2); overflow: hidden; }
+.barra-progreso__lleno { height: 100%; background: var(--acento); border-radius: 999px; transition: width .25s; }
+
+.casa {
+  border: 1.5px solid var(--casa-borde);
+  border-left-width: 8px;
+  border-radius: var(--radio);
+  background: var(--realce-suave);
+  padding: 18px 20px;
+}
+.casa__etiqueta {
+  display: inline-block; margin-bottom: 10px;
+  font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--realce);
+}
+
+.aviso { border-radius: var(--radio); padding: 14px 18px; border: 1px solid var(--linea); background: var(--superficie-2); }
+.aviso--ok { background: var(--ok-suave); border-color: transparent; }
+.aviso--mal { background: var(--mal-suave); border-color: transparent; }
+
+.campo {
+  width: 100%; min-height: 48px; padding: 10px 14px;
+  border: 1.5px solid var(--linea); border-radius: 10px;
+  background: var(--fondo); color: var(--tinta);
+}
+.campo:focus { outline: 2px solid var(--acento); outline-offset: 1px; border-color: var(--acento); }
+
+.entrada { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; }
+.entrada input { flex: 1 1 160px; min-width: 0; }
+.entrada__unidad {
+  display: inline-flex; align-items: center; padding: 0 14px;
+  border: 1.5px solid var(--linea); border-radius: 10px;
+  background: var(--superficie-2); color: var(--tinta-2); font-weight: 600;
+}
+
+input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 36px; background: transparent; margin: 0; }
+input[type="range"]::-webkit-slider-runnable-track { height: 8px; border-radius: 999px; background: var(--superficie-2); }
+input[type="range"]::-moz-range-track { height: 8px; border-radius: 999px; background: var(--superficie-2); }
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 28px; height: 28px; margin-top: -10px;
+  border-radius: 50%; background: var(--acento); border: 3px solid var(--superficie);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .25);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--acento); border: 3px solid var(--superficie);
+}
+
+.pila { display: grid; gap: 12px; }
+.filas { display: grid; gap: 10px; }
+.botones { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.botones--fin { justify-content: flex-end; }
+.botones--entre { justify-content: space-between; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.icono { display: inline-flex; flex: none; }
+
+/* Diapositivas de una lección (las usan el curso y la presentación) */
+.dia h2 { margin-bottom: 14px; }
+.dia__texto { font-size: 1.08rem; }
+.puntos { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.puntos li { position: relative; padding-left: 26px; }
+.puntos li::before {
+  content: ""; position: absolute; left: 4px; top: .62em;
+  width: 9px; height: 9px; border-radius: 50%; background: var(--acento);
+}
+.pasos { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; counter-reset: paso; }
+.pasos li { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; }
+.pasos__n {
+  display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--acento); color: var(--sobre-acento); font-weight: 700; font-size: .95rem;
+}
+.vista-cifra { display: grid; gap: 2px; }
+.vista-cifra__valor { font-size: clamp(2rem, 7vw, 3.2rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.1; color: var(--acento); font-variant-numeric: tabular-nums; }
+.cajas { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 16px; }
+.caja { background: var(--superficie-2); border-radius: 10px; padding: 12px 14px; display: grid; gap: 2px; align-content: start; }
+.caja__titulo { font-size: .88rem; color: var(--tinta-2); font-weight: 600; }
+.caja__valor { font-size: 1.3rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.caja__texto { font-size: .86rem; color: var(--tinta-2); }
+.comparar { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.comparar__col { border: 1px solid var(--linea); border-radius: 12px; padding: 14px 16px; background: var(--superficie-2); display: grid; gap: 8px; align-content: start; }
+.comparar__col h3 { margin: 0; }
+.comparar dl { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; }
+.comparar dt { color: var(--tinta-2); }
+.comparar dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; text-align: right; }
+.comparar__col p { margin: 0; }
+.casa__texto { font-size: 1.1rem; font-weight: 550; }
+.casa .puntos { margin-top: 10px; }
+
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .contenedor { padding: 16px 16px 48px; }
+  .tarjeta { padding: 16px; border-radius: 12px; }
+  .barra__persona { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* Estilos de la presentación en familia (van después de comun.css) */
+.indice__rutas { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 4px; }
+.indice__rutas .pill { min-height: 42px; cursor: pointer; border: 1.5px solid var(--linea); background: var(--superficie); color: var(--tinta); font-size: .95rem; text-decoration: none; }
+.indice__rutas .pill--activa { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); }
+.indice__ayuda { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 18px; color: var(--tinta-2); font-size: .92rem; }
+kbd { font: inherit; font-weight: 700; padding: 1px 7px; border: 1px solid var(--linea); border-bottom-width: 2px; border-radius: 6px; background: var(--superficie); }
+
+/* Índice de lecciones (la presentación no carga curso.css) */
+.lista-lecciones { margin-top: 16px; }
+.lista-lecciones .ficha { margin-bottom: 10px; }
+.lista-lecciones .ficha__titulo { grid-column: 2; font-size: 1.02rem; }
+.ficha--lista .pill { grid-column: 3; grid-row: 1 / span 2; justify-self: end; }
+.ficha__detalle { grid-column: 2; color: var(--tinta-2); font-size: .9rem; }
+
+body.en-presentacion { overflow: hidden; }
+body.en-presentacion > .barra { display: none; }
+.pres { position: fixed; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; background: var(--fondo); }
+.pres__progreso { position: fixed; top: 0; left: 0; right: 0; height: 5px; background: var(--superficie-2); z-index: 30; }
+.pres__progreso div { height: 100%; background: var(--acento); transition: width .2s; }
+.pres__barra { display: flex; align-items: center; gap: 8px 12px; padding: 12px 12px 4px 16px; min-width: 0; }
+.pres__barra .barra__titulo { font-size: .98rem; }
+.pres__cuenta { color: var(--tinta-2); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: .95rem; }
+.pres__escenario { overflow: auto; padding: 2vmin 6vmin; display: grid; align-content: center; justify-items: center;
+  font-size: clamp(15px, 2.25vmin, 28px); touch-action: pan-y; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.pres__escenario > * { width: 100%; max-width: 1120px; }
+.pres__escenario .tarjeta { padding: 3.2vmin 4.5vmin; }
+.pres__escenario .dia h2 { margin-bottom: .6em; }
+.pres__escenario .puntos { gap: .55em; }
+.pres__escenario .cajas { margin-top: 1em; }
+.pres__escenario .vista-cifra__valor { font-size: 2.6em; }
+.pres__presencia { padding: 0 12px 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.pres__salto { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.pres__salto button { width: 12px; height: 12px; padding: 0; border: 0; border-radius: 50%; background: var(--linea); cursor: pointer; }
+.pres__salto button.actual { background: var(--acento); width: 30px; border-radius: 999px; }
+.pres__salto button.vista { background: var(--acento-suave); }
+.pres__titulo { text-align: center; display: grid; gap: 12px; justify-items: center; min-width: 0; overflow-wrap: anywhere; }
+.pres__titulo h1 { font-size: 2.3em; max-width: 18em; }
+.pres__resumen { font-size: 1.15em; color: var(--tinta-2); max-width: 30em; }
+.pres__conversar h2 { font-size: 1.75em; margin: .3em 0 .6em; }
+.pres__conversar .aviso { margin-top: 1.2em; font-size: .92em; text-align: left; }
+.pres__fin { text-align: center; display: grid; gap: 10px; justify-items: center; }
+
+@media (max-width: 600px) {
+  .pres__barra .chico { display: none; }
+  .pres__escenario { font-size: 16px; padding: 8px 16px; align-content: start; }
+  .pres__escenario .tarjeta { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .pres__progreso div { transition: none; } }
+
+</style>
+</head>
+<body>
+<header class="barra">
+  <span class="barra__titulo">Presentación en familia</span>
+  <span class="barra__persona" id="barra-persona"></span>
+  <button class="boton boton--fantasma" id="tema" type="button">Tema</button>
+</header>
+<div class="contenedor" id="app">
+  <noscript><p>Esta página necesita JavaScript, que está apagado en este navegador.</p></noscript>
+</div>
+<script>
+var DATOS = {"titulo":"Presentación en familia","portada_presentacion":"Las mismas lecciones del curso, para verlas los cuatro juntos. Cada una termina con una pregunta para conversar y con la tarea en el libro.","en_casa":["El libro dice la parte de cada quien","Cada uno sabe cuánto le toca cubrir y cuánto apartar en el mes.","El registro manda","Para saber en qué se fue el dinero se mira la hoja del mes, que trae cada gasto con su categoría. Lo anotado es lo que cuenta.","Ahorro primero","El día de pago, cada uno aparta lo de sus metas y marca su casilla en Hábitos. En la reunión se miran el Resumen y el Balance por persona."],"personas":[{"ruta":"casa"},{"ruta":"casa"},{"ruta":"joven18"},{"ruta":"joven13"}],"rutas":[{"id":"casa","nombre":"Ruta de la casa","para":"los dos adultos","descripcion":"Las diez lecciones del libro, con las cifras de la familia. Cada quien avanza a su ritmo y hace la tarea en su hoja Mi mes.","lecciones":[{"titulo":"Lo que entra y lo que sale","resumen":"Dos preguntas: ¿cuánto entra de verdad y en qué se va?","diapositivas":[{"t":"idea","titulo":"Todo empieza con dos preguntas","puntos":["¿Cuánto dinero entra de verdad?","¿En qué se va?","Si entra más de lo que sale, sobra. Si sale más de lo que entra, falta. Todas las demás lecciones salen de aquí."]},{"t":"texto","titulo":"Lo que entra de verdad","texto":"No es lo que dice el papel, sino lo que llega a las manos. A ese dinero se le llama ingreso neto: lo que queda después de los descuentos.","puntos":["El libro trabaja solo con lo que llega a las manos."]},{"t":"cifra","titulo":"Lo que entra en un mes normal","cifra":"₡2.018.000","etiqueta":"en total, cada mes","cajas":[["Carlos Augusto","₡1.358.000","aporta"],["María Antonieta","₡660.000","aporta"],["Personas","4","en la familia"]],"puntos":[]},{"t":"idea","titulo":"Lo que sale se divide en tres","puntos":["Obligaciones: hay que pagarlas sí o sí (la casa, la comida, el transporte).","Reservas: gastos que ya sabemos que van a llegar, aunque no sea este mes.","Metas: el dinero que se queda en la familia.","En un mes normal: ₡1.693.000 + ₡114.000 + ₡211.000 = ₡2.018.000."]},{"t":"casa","texto":"En el libro está la parte de cada quien: cuánto le toca cubrir y cuánto apartar en el mes.","puntos":["Esta lección se aplica así: cada quien abre su hoja Mi mes y revisa su ingreso y lo que le toca cubrir."]}],"ejercicios":[{"tipo":"om","pregunta":"¿Qué es el ingreso de verdad?","opciones":["Lo que llega a las manos después de los descuentos","Lo que dice el contrato antes de los descuentos","Lo que se espera ganar el próximo año"],"respuesta":0,"explicacion":"El presupuesto se hace con lo que llega a las manos. Lo que nunca llegó no se puede repartir."},{"tipo":"canastos","pregunta":"Clasifica estas salidas de la familia en sus tres grupos.","canastos":["Obligación","Reserva","Meta"],"items":[["Supermercado del mes: ₡320.000",0,"se paga sí o sí"],["Seguro del auto que se renueva en diciembre",1,"gasto anual ya conocido"],["Aporte al fondo de emergencia: ₡126.600",2,"se queda en la familia"],["Alquiler de la casa",0,"se paga sí o sí"]],"explicacion":"El seguro se reserva un poco cada mes porque ya sabemos que llega. Lo que va al fondo de emergencia es una meta: se queda con la familia."},{"tipo":"cifra","pregunta":"Si entran ₡2.018.000 y las obligaciones suman ₡1.693.000, ¿cuánto queda antes de reservas y metas?","respuesta":325000,"unidad":"₡","explicacion":"₡2.018.000 − ₡1.693.000 = ₡325.000. De ahí salen la reserva y las metas."},{"tipo":"vf","pregunta":"El dinero que sobra sin destino suele gastarse sin darse cuenta.","respuesta":true,"explicacion":"Sin nombre, el dinero se va en pequeñas cosas. Por eso la lección siguiente lo reparte a cero."}],"tarea":"Abran Presupuesto 2027 y cambien una cifra, por ejemplo el supermercado. Vuelvan a la fila 'Dinero disponible para repartir'. ¿Subió o bajó?","conversar":"¿En qué se fue el dinero el mes pasado? ¿Alguien lo sabría decir de memoria?","id":"casa-1","numero":1},{"titulo":"Presupuesto a cero: cada colón con nombre","resumen":"Repartir todo lo que sobra hasta que quede ₡0","diapositivas":[{"t":"idea","titulo":"Qué significa","puntos":["No significa gastarse todo. Significa que cada colón tiene un trabajo antes de que empiece el mes.","El mes cierra en ₡0: ni sobra dinero sin nombre ni falta.","Por eso se llama 'a cero'."]},{"t":"texto","titulo":"El dinero sin nombre es el que se pierde","texto":"Lo que sobra 'por si acaso' se va en pequeñas cosas y nadie sabe en qué. La salida es repartirlo el mismo día con una regla fija.","puntos":["La regla se decide una vez, en la hoja Plan. El libro la aplica todos los meses."]},{"t":"pasos","titulo":"Cómo se hace, en cuatro pasos","pasos":["Sumar todo lo que entra en el mes.","Restar las obligaciones.","Apartar la reserva para gastos anuales.","Repartir el resto entre las metas, hasta que quede ₡0."]},{"t":"cifra","titulo":"Para repartir en un mes normal","cifra":"₡211.000","etiqueta":"con la regla de la familia","cajas":[["Fondo de emergencia","₡126.600","60 %"],["Necesidades de los hijos","₡31.650","15 %"],["Fondo de salud","₡21.100","10 %"],["Bienestar y proyectos","₡21.100","10 %"],["Disfrutar en familia","₡10.550","5 %"]],"puntos":[]},{"t":"texto","titulo":"Un mes con ingreso extraordinario","texto":"En febrero llega el alquiler de la propiedad y hay ₡1.214.200 para repartir. Con la misma regla, el fondo de emergencia recibe ₡728.520: en un solo mes avanza lo de varios.","puntos":["La regla no cambia. Cambia el monto, y las metas crecen solas."]},{"t":"casa","texto":"Lo de las metas se aparta el día de pago y después se marca la casilla en Hábitos. Así el mes de cada quien cierra en ₡0.","puntos":["Esta lección se aplica así: el saldo de cada quien se ve en la hoja Mi mes y en Balance por persona."]}],"ejercicios":[{"tipo":"ordenar","pregunta":"Ordena los cuatro pasos del presupuesto a cero.","orden":["Sumar lo que entra","Restar las obligaciones","Apartar la reserva de gastos anuales","Repartir el resto entre las metas"],"explicacion":"Primero lo que entra, después lo que no se puede dejar de pagar, luego lo que ya sabemos que va a llegar y al final las metas."},{"tipo":"deslizar","pregunta":"Reparte 100 % del dinero disponible entre las metas.","etiquetas":["Fondo","Hijos","Salud","Disfrutar"],"meta":100,"unidad":"%","explicacion":"Cuando suma 100 %, cada colón tiene nombre. No hay una sola forma correcta: la familia decide la regla una vez y la mantiene.","limites":[]},{"tipo":"cifra","pregunta":"Con la regla de la familia, ¿cuánto va al fondo de emergencia en un mes normal (₡211.000 × 60 %)?","respuesta":126600,"unidad":"₡","explicacion":"El 60 % de ₡211.000 es ₡126.600."},{"tipo":"om","pregunta":"¿Qué significa 'presupuesto a cero'?","opciones":["Cada colón tiene un destino antes de que empiece el mes","Gastarse todo lo que entra","No gastar nada en todo el mes","Terminar el mes con las cuentas en cero"],"respuesta":0,"explicacion":"A cero se llega dando nombre a todo el dinero, no gastándolo."}],"tarea":"Vayan a Plan y muevan un porcentaje, sin pasar de 100 %. Vuelvan a Presupuesto 2027 y miren cómo cambian las filas de Metas.","conversar":"¿Hay dinero en la casa que hoy no tiene nombre? ¿Cuál?","id":"casa-2","numero":2},{"titulo":"El registro sin esfuerzo","resumen":"Un método tan corto que no cuesta","diapositivas":[{"t":"idea","titulo":"El control no se logra con fuerza de voluntad","puntos":["Se logra con un método tan corto que no cuesta.","Por eso los intentos anteriores se abandonaron: anotar se volvió una tarea pesada.","Este método toma una foto y quince minutos a la semana."]},{"t":"pasos","titulo":"El método, en tres pasos","pasos":["Al momento: foto del recibo o del cobro con el celular. Todavía no se anota nada.","El domingo, 15 minutos: pasar las fotos a la hoja del mes.","Una línea incompleta se pinta de rojo. Se completa y listo.","Cada línea lleva fecha, qué fue, categoría, quién pagó y monto."]},{"t":"texto","titulo":"El registro manda","texto":"Para saber en qué se fue el dinero se mira la hoja del mes, que trae cada gasto con su categoría. Lo anotado es lo que cuenta.","puntos":["En el registro cada gasto ya tiene su categoría y dice quién lo pagó.","Con todo anotado, la foto del mes sale en un minuto."]},{"t":"cifra","titulo":"La meta","cifra":"9 de cada 10 días","etiqueta":"con los gastos de ese día anotados","cajas":[],"puntos":["Junto al registro se leen los días con gastos anotados.","Una línea roja es un aviso amable, no un castigo.","Una semana fallida no reinicia nada."]},{"t":"casa","texto":"El domingo se pasan al registro los recibos de la semana. Ahí queda cada gasto con su categoría.","puntos":["Esta lección se aplica así: el domingo, 15 minutos para pasar las fotos a la hoja del mes."]}],"ejercicios":[{"tipo":"ordenar","pregunta":"Ordena el método del registro.","orden":["Foto del recibo al momento","El domingo, 15 minutos: pasar las fotos a la hoja","Revisar que no queden líneas en rojo"],"explicacion":"La foto se hace al momento porque después se olvida. El domingo se pasa todo de una vez."},{"tipo":"om","pregunta":"¿Dónde se mira para saber en qué se fue el dinero?","opciones":["En la hoja del mes del libro","De memoria","A ojo, sin anotar","Preguntándole a otro"],"respuesta":0,"explicacion":"La hoja del mes tiene cada gasto con su categoría y dice quién lo pagó."},{"tipo":"vf","pregunta":"Una línea incompleta en rojo es un castigo.","respuesta":false,"explicacion":"Es un aviso amable. Se completa la línea y listo. Una semana fallida no reinicia nada."},{"tipo":"om","pregunta":"¿Cuál de estas líneas del registro está completa?","opciones":["12 de enero · Supermercado · pagó Carlos Augusto · ₡18.500","Supermercado · ₡18.500","12 de enero · ₡18.500","12 de enero · Supermercado · falta el precio"],"respuesta":0,"explicacion":"Una línea completa lleva fecha, qué fue, categoría, quién pagó y monto."}],"tarea":"Anoten hoy tres gastos de esta semana en la hoja del mes en curso. Vean cómo cambia la columna 'Real' de su categoría.","conversar":"¿Qué les ha impedido anotar antes? ¿Cómo encajaría el método de la foto en su semana?","id":"casa-3","numero":3},{"titulo":"Ingresos que no llegan todos los meses","resumen":"Corrientes y extraordinarios: cómo se trata cada uno","diapositivas":[{"t":"idea","titulo":"Dos clases de ingreso","puntos":["Corriente: llega todos los meses (el salario, los servicios profesionales).","Extraordinario: llega a veces (el trabajo freelance, el alquiler de la propiedad, los bonos).","Se tratan distinto, y por eso se anotan aparte."]},{"t":"texto","titulo":"El error más común","texto":"Contar el extraordinario como si llegara siempre, y gastarlo antes de que llegue.","puntos":["La regla: un ingreso extraordinario no entra en el gasto del mes hasta que llega.","Cuando llega, se reparte ese mismo día con la regla de la hoja Plan."]},{"t":"cifra","titulo":"Cuando llega el pago freelance","cifra":"₡2.191.000","etiqueta":"hay para repartir ese mes","cajas":[["Fondo de emergencia","₡1.314.600","60 % de una sola vez"],["Hijos, salud y bienestar","₡766.850","35 %"],["Disfrutar en familia","₡109.550","5 %"]],"puntos":[]},{"t":"texto","titulo":"También hay obligaciones con Hacienda","texto":"Quien factura servicios profesionales paga impuesto sobre la renta con la tabla del año. Tabla 2026: no se paga hasta ₡520.333 al mes; del excedente se paga 10 % (15 %, 20 % y 25 % en los tramos siguientes). Los alquileres pagan un 15 %.","puntos":["Por eso cada mes se aparta una provisión de impuesto: para que la declaración no sea una sorpresa."]},{"t":"casa","texto":"El día que llega un ingreso extraordinario, quien lo recibe lo anota en Ingresos y se reparte ese mismo día.","puntos":["Esta lección se aplica así: el mes del freelance se escoge en Ingresos y el libro lo reparte solo."]}],"ejercicios":[{"tipo":"om","pregunta":"¿Cuándo se reparte un ingreso extraordinario?","opciones":["El mismo día que llega","El mes anterior, por si acaso","Repartido en partes iguales durante todo el año","No se reparte: se gasta"],"respuesta":0,"explicacion":"Hasta que no llega, no se reparte. Cuando llega, ese mismo día, con la regla de la hoja Plan."},{"tipo":"vf","pregunta":"Conviene contar el pago freelance como si llegara todos los meses.","respuesta":false,"explicacion":"Es un ingreso extraordinario. Contarlo como fijo es el error más común: se gasta antes de llegar."},{"tipo":"canastos","pregunta":"¿Cuál ingreso es corriente y cuál extraordinario?","canastos":["Corriente (todos los meses)","Extraordinario (a veces)"],"items":[["Salario de maestro",0,"llega todos los meses"],["Alquiler de la propiedad",1,"febrero y agosto"],["Servicios profesionales",0,"llega todos los meses"],["Trabajo freelance",1,"un pago pendiente"],["Bono de fin de año",1,"llega en diciembre"]],"explicacion":"El corriente se puede planificar mes a mes. El extraordinario se reparte cuando llega."},{"tipo":"cifra","pregunta":"En 2027, lo extraordinario (propiedad y freelance) suma ₡3.986.400. Si se aparta 60 % para el fondo de emergencia, ¿cuánto es?","respuesta":2391840,"unidad":"₡","explicacion":"El 60 % de ₡3.986.400 es ₡2.391.840."}],"tarea":"Cuando sepan el mes del pago freelance, escríbanlo en Ingresos, en la celda amarilla 'Mes en que llega'. Miren cómo cambia ese mes.","conversar":"¿Qué ingresos extraordinarios esperan en 2027? ¿Ya les pusieron destino?","id":"casa-4","numero":4},{"titulo":"Los gastos que sorprenden","resumen":"Reservar cada mes lo que se paga una o dos veces al año","diapositivas":[{"t":"idea","titulo":"No existen gastos sorpresa","puntos":["Existen gastos anuales que no se reservaron.","El marchamo, los útiles, la matrícula, el seguro: todos se sabía que iban a llegar.","Sorprenden porque llegan juntos y no se había apartado nada."]},{"t":"pasos","titulo":"El método","pasos":["Sumar todo lo que se paga una o dos veces al año.","Dividir entre 12.","Apartar esa cifra cada mes.","Cada vez que algo sorprenda, anotarlo en Gastos anuales."]},{"t":"cifra","titulo":"Los gastos anuales de la familia","cifra":"₡1.360.000","etiqueta":"en todo 2027","cajas":[["Reserva de cada mes","₡114.000","apartada de una vez"]],"puntos":["Mayo y noviembre llega un semestre de la universidad: ₡230.000 cada vez.","En diciembre llegan juntos el seguro, los regalos y el gasto extra de fin de año.","Por eso se aparta un poco cada mes, y no se junta todo de golpe."]},{"t":"texto","titulo":"Lo imprevisible de verdad","texto":"Lo que no tiene fecha posible se paga del fondo de emergencia, y el retiro se anota en Metas.","puntos":["Un gasto con fecha no es una emergencia: es una reserva que faltó.","El fondo de emergencia es para lo que no se podía prever."]},{"t":"casa","texto":"Quien se sorprende con un gasto lo anota ese mismo día en Gastos anuales: la próxima vez ya está reservado.","puntos":["Esta lección se aplica así: la reserva del mes se recalcula sola con cada gasto anotado."]}],"ejercicios":[{"tipo":"cifra","pregunta":"Un seguro de ₡360.000 que se paga una vez al año, ¿cuánto hay que apartar cada mes?","respuesta":30000,"unidad":"₡","explicacion":"₡360.000 ÷ 12 = ₡30.000. Es como pagar el seguro poco a poco."},{"tipo":"canastos","pregunta":"¿De dónde se paga cada cosa?","canastos":["Reserva de gastos anuales","Fondo de emergencia","Gasto del mes"],"items":[["Marchamo del auto en enero",0,"se sabe que llega"],["Una reparación urgente de la tubería",1,"no tenía fecha"],["La factura de la electricidad",2,"se paga todos los meses"],["Útiles y matrícula del colegio",0,"se sabe que llega"]],"explicacion":"Lo que tiene fecha se reserva. Lo imprevisto sale del fondo. Lo de todos los meses es gasto del mes."},{"tipo":"om","pregunta":"¿Qué hacer cuando un gasto toma por sorpresa?","opciones":["Anotarlo en Gastos anuales, para reservarlo desde el mes siguiente","Olvidarlo, porque ya pasó","Pedir prestado para cubrirlo","Quitarle a las metas de los próximos meses"],"respuesta":0,"explicacion":"Anotado en Gastos anuales, la próxima vez ya está reservado."},{"tipo":"vf","pregunta":"Mayo y diciembre son meses difíciles porque el dinero alcanza menos esos meses.","respuesta":false,"explicacion":"El dinero entra igual. Lo que pasa es que llegan juntos gastos anuales que no se reservaron."}],"tarea":"Piensen en los últimos tres gastos que los tomaron por sorpresa y anótenlos en los renglones libres de Gastos anuales, con su mes.","conversar":"¿Qué gastos los tomaron por sorpresa este año? ¿Cuánto habrían necesitado apartar al mes?","id":"casa-5","numero":5},{"titulo":"El fondo de emergencia","resumen":"Dinero guardado para lo que no se puede prever","diapositivas":[{"t":"idea","titulo":"Para qué sirve","puntos":["Es dinero guardado para lo que no se puede prever: perder un ingreso, una emergencia médica, una reparación urgente.","No es dinero para invertir: su trabajo es estar disponible.","Se construye por etapas y cada etapa se celebra."]},{"t":"texto","titulo":"¿De cuánto?","texto":"Se mide en meses de gasto esencial, no en un monto fijo.","puntos":["Primera meta: 1 mes. Segunda: 3 meses. Tercera: 6 meses.","El gasto esencial es lo que hay que pagar sí o sí para vivir un mes."]},{"t":"cifra","titulo":"El gasto esencial de la familia","cifra":"₡1.331.200","etiqueta":"al mes","cajas":[["1 mes","₡1.331.200","primera meta"],["3 meses","₡3.993.600","colchón completo"],["6 meses","₡7.987.200","tercera meta"]],"puntos":[]},{"t":"texto","titulo":"¿Dónde?","texto":"En un lugar seguro, que se pueda usar en uno o dos días y apartado del dinero del gasto diario.","puntos":["No está en la cuenta del gasto diario: ahí se gasta.","Cada retiro se anota en Metas."]},{"t":"casa","texto":"El fondo se llena con la parte de cada quien, que se aparta el día de pago.","puntos":["Esta lección se aplica así: el día de pago, cada quien aparta su parte del fondo y marca su casilla en Hábitos."]},{"t":"cifra","titulo":"Ya tienen una semilla","cifra":"₡2.100.000","etiqueta":"apartada para el fondo","cajas":[["Cubre","1,6 meses","de gasto esencial"],["Meta de 2027","₡2.795.520","70 % de tres meses"]],"puntos":[]}],"ejercicios":[{"tipo":"om","pregunta":"¿Cómo se mide el fondo de emergencia?","opciones":["En meses de gasto esencial","En millones de colones","En la cantidad de cuentas que se tienen","En semanas de salario"],"respuesta":0,"explicacion":"Así sirve aunque los precios cambien: 1 mes, 3 meses, 6 meses."},{"tipo":"cifra","pregunta":"Si el gasto esencial es ₡1.331.200 al mes, ¿cuánto es el colchón de 3 meses?","respuesta":3993600,"unidad":"₡","explicacion":"₡1.331.200 × 3 = ₡3.993.600."},{"tipo":"canastos","pregunta":"¿Qué es una emergencia y qué no?","canastos":["Es emergencia","No es emergencia"],"items":[["Se daña la nevera y hay que cambiarla",0,"no tenía fecha"],["Vacaciones de fin de año",1,"se puede reservar"],["Una cita médica de control",1,"se puede reservar"],["Se pierde el trabajo",0,"no tenía fecha"]],"explicacion":"El fondo es para lo que no se podía prever. Lo demás se reserva o se planifica."},{"tipo":"vf","pregunta":"El fondo de emergencia se puede usar para las vacaciones.","respuesta":false,"explicacion":"Las vacaciones se pueden reservar con anticipación. El fondo es solo para lo imprevisto."}],"tarea":"Lean la lista 'Qué es una emergencia' en la hoja Plan y agreguen o quiten una situación propia.","conversar":"¿De cuántos meses es hoy su colchón? ¿Qué les faltaría para llegar a tres?","id":"casa-6","numero":6},{"titulo":"Intereses e interés compuesto","resumen":"El precio del dinero: en contra con las deudas, a favor con el ahorro","diapositivas":[{"t":"idea","titulo":"Qué es el interés","puntos":["Interés es el precio del dinero. Cuando se pide prestado, se paga; cuando se guarda, se recibe.","Interés compuesto quiere decir que los intereses también ganan intereses.","Con las deudas juega en contra; con el ahorro, a favor. Lo que más pesa es el tiempo."]},{"t":"comparar","titulo":"Un auto: de contado o financiado","columnas":[["De contado",[["Precio","$10.900"],["Intereses","$0"]],"se paga una vez"],["Financiado",[["Prima","$2.273"],["72 cuotas de","$250"],["Total","$20.273"]],"de los cuales son intereses $9.373"]]},{"t":"texto","titulo":"Una cuota pequeña puede esconder un costo grande","texto":"El auto financiado cuesta $9.373 más que de contado. Eso es una tasa de 32,24 % anual efectiva.","puntos":["Siempre se pregunta: ¿cuánto pago en total?","La cuota parece pequeña. El total no."]},{"t":"cifra","titulo":"El mismo mecanismo, a favor","cifra":"₡13.974.142","etiqueta":"al aportar ₡100.000 al mes durante 10 años","cajas":[["Aportado","₡12.000.000","sale del bolsillo"],["Intereses","₡1.974.142","los pone el tiempo"],["Tasa de ejemplo","3 %","anual"]],"puntos":[]},{"t":"texto","titulo":"Referencia de tasas (diciembre de 2026)","texto":"Las cuentas de ahorro pagan entre 0,3 % y 1,5 % al año; los certificados a plazo en colones, entre 2,2 % y 4,65 %. La meta de inflación del Banco Central es 3 %: ahorrar por debajo de eso pierde poder de compra.","puntos":["Son referencias para comparar, no una recomendación de producto."]},{"t":"casa","texto":"Ninguna deuda nueva sin pasar por la reunión del mes.","puntos":["Esta lección se aplica así: la calculadora del auto está en Metas, para comparar antes de decidir."]}],"ejercicios":[{"tipo":"vf","pregunta":"Con las deudas, el interés compuesto juega a favor de quien pide prestado.","respuesta":false,"explicacion":"Juega en contra: los intereses se suman y también generan intereses."},{"tipo":"cifra","pregunta":"Si son 72 cuotas de $250, ¿cuánto se paga solo en cuotas?","respuesta":18000,"unidad":"$","explicacion":"72 × $250 = $18.000. Más la prima. el total es $20.273"},{"tipo":"om","pregunta":"¿Cuál es el orden correcto?","opciones":["Primero el colchón, después invertir","Primero invertir, después el colchón","Al mismo tiempo, en partes iguales","Nunca invertir"],"respuesta":0,"explicacion":"El dinero invertido no debe ser el que se necesita para una emergencia."},{"tipo":"cifra","pregunta":"Con ₡100.000 al mes durante 10 años, ¿cuánto sale del bolsillo en total?","respuesta":12000000,"unidad":"₡","explicacion":"Son 120 aportes de ₡100.000: ₡12.000.000. Lo demás lo pone el tiempo."}],"tarea":"En Metas, en la calculadora del auto, cambien el plazo de 72 a 48 meses y comparen los intereses.","conversar":"¿Alguna vez una cuota pequeña les costó más de lo esperado? ¿Preguntaron el total?","id":"casa-7","numero":7},{"titulo":"Metas con monto y fecha","resumen":"De deseo a plan en una resta y una división","diapositivas":[{"t":"idea","titulo":"Deseo o plan","puntos":["Una meta sin monto ni fecha es un deseo. Con monto y fecha es un plan.","Monto: cuánto cuesta. Fecha: para cuándo.","Los dos se escriben, no se dejan en la cabeza."]},{"t":"pasos","titulo":"La fórmula, en tres pasos","pasos":["Lo que cuesta, menos lo que ya se tiene.","Dividir entre los meses que faltan.","Ese es el dinero que hay que apartar cada mes."]},{"t":"cifra","titulo":"Ejemplo: el aire acondicionado","cifra":"₡450.000","etiqueta":"es el monto estimado","cajas":[["Para dentro de un año","₡37.500","al mes, durante 12 meses"],["Ya ahorrado","₡0","todavía nada"],["Para dentro de dos años","₡18.750","al mes, durante 24 meses"]],"puntos":[]},{"t":"texto","titulo":"Se ordenan por prioridad","texto":"Primero lo que protege (salud, chequeos), después lo que mejora la vida (muebles, aire acondicionado), luego lo que se disfruta (vacaciones).","puntos":["Una compra grande, como el auto, se decide cuando el colchón de tres meses está completo.","Nunca se paga con el fondo de emergencia."]},{"t":"casa","texto":"Las metas de bienestar se deciden en la reunión; el monto y el mes se escriben en Plan.","puntos":["Esta lección se aplica así: cada meta lleva su monto y su mes en la hoja Plan, y su estado se lee ahí mismo."]}],"ejercicios":[{"tipo":"cifra","pregunta":"Una meta cuesta ₡450.000 y ya hay ₡90.000. Si faltan 12 meses, ¿cuánto hay que apartar al mes?","respuesta":30000,"unidad":"₡","explicacion":"(₡450.000 − ₡90.000) ÷ 12 = ₡30.000 al mes."},{"tipo":"om","pregunta":"¿Qué va primero al ordenar las metas?","opciones":["Lo que protege: salud y chequeos","Lo que más antoja en el momento","Lo que se disfruta","Lo más caro"],"respuesta":0,"explicacion":"Primero lo que protege, después lo que mejora la vida y al final lo que se disfruta."},{"tipo":"vf","pregunta":"El auto se puede pagar con el fondo de emergencia si aparece una buena oferta.","respuesta":false,"explicacion":"Nunca. El fondo es para lo imprevisto. La compra grande se decide con el colchón completo."},{"tipo":"ordenar","pregunta":"Ordena los pasos para convertir un deseo en plan.","orden":["Averiguar cuánto cuesta","Decidir para cuándo","Restar lo que ya se tiene","Dividir entre los meses que faltan"],"explicacion":"Sin monto ni fecha no hay plan. Con los dos, una división da el aporte de cada mes."}],"tarea":"En Plan, llenen el monto y el mes de una de las metas de bienestar y miren su 'Estado'. Si dice 'Falta': ¿más tiempo, un monto menor o más prioridad?","conversar":"¿Qué meta de bienestar quieren primero? ¿Para cuándo?","id":"casa-8","numero":8},{"titulo":"Pensión: el ingreso de cuando se deje de trabajar","resumen":"Cómo funciona la pensión de la CCSS y qué toca hacer este año","diapositivas":[{"t":"idea","titulo":"Qué es la pensión","puntos":["Es el ingreso que llega cuando se deja de trabajar.","En Costa Rica la construye la Caja Costarricense de Seguro Social (CCSS) con las cuotas pagadas durante la vida laboral.","Cada mes cotizado es una cuota."]},{"t":"texto","titulo":"Los ₡29.000 no construyen pensión","texto":"Los ₡29.000 que se pagan cada mes a la CCSS son seguro de salud voluntario: dan atención médica, pero no construyen pensión.","puntos":["Para pensionarse hay que cotizar al régimen de Invalidez, Vejez y Muerte (IVM).","Pagar solo el seguro de salud voluntario no acumula cuotas."]},{"t":"cifra","titulo":"Las reglas vigentes (diciembre de 2026)","cifra":"300 cuotas","etiqueta":"a los 65 años para la pensión completa","cajas":[["Proporcional","180 a 299","cuotas: pensión reducida"],["Sin pensión de vejez","menos de 180","cuotas"]],"puntos":["El monto se calcula sobre el promedio de los mejores 300 salarios."]},{"t":"texto","titulo":"Cotizar desde ahora marca la diferencia","texto":"A los 48 y los 46 años, cotizando todos los meses desde 2027, llegarían a los 65 con 204 y 228 cuotas: el 68 % y el 76 % de una pensión completa.","puntos":["No da para las 300 cuotas, pero sí para la pensión proporcional.","Cada mes sin cotizar baja ese porcentaje."]},{"t":"texto","titulo":"Quien trabaja por cuenta propia","texto":"Cotiza como trabajador independiente: 11,66 % del ingreso en 2026 (12,16 % desde 2029).","puntos":["Es una cuota mensual, como cualquier obligación.","Las reglas pueden cambiar: se confirman en la CCSS."]},{"t":"casa","texto":"Cada quien averigua sus cuotas en la CCSS y las anota en Metas.","puntos":["Esta lección se aplica así: cada uno pide su estado de cuentas y lo anota en Metas."]}],"ejercicios":[{"tipo":"vf","pregunta":"Los ₡29.000 del seguro de salud voluntario construyen pensión.","respuesta":false,"explicacion":"Dan atención médica, pero no acumulan cuotas del IVM. Para pensión hay que cotizar al IVM."},{"tipo":"om","pregunta":"¿Cuántas cuotas pide la pensión completa a los 65 años?","opciones":["300 cuotas","180 cuotas","100 cuotas","No pide cuotas"],"respuesta":0,"explicacion":"Con 300 cuotas es completa. Entre 180 y 299 es proporcional."},{"tipo":"cifra","pregunta":"Con 204 cuotas, ¿qué porcentaje de la pensión completa corresponde?","respuesta":68,"unidad":"%","explicacion":"204 ÷ 300 = 68 % (aproximado)."},{"tipo":"om","pregunta":"¿Qué porcentaje del ingreso cotiza un trabajador independiente en 2026?","opciones":["11,66 %","12,16 %","5 %","No cotiza"],"respuesta":0,"explicacion":"Es la cuota del IVM en 2026. Sube a 12,16 % en 2029."}],"tarea":"Primer paso, este año: entren a la plataforma en línea de la CCSS o vayan a una oficina y anoten en Metas las cuotas registradas de cada quien.","conversar":"¿Sabían que el seguro voluntario no da pensión? ¿Quién de los dos debería cotizar al IVM?","id":"casa-9","numero":9},{"titulo":"La reunión familiar y la racha","resumen":"El presupuesto se decide una vez y se cuida cada mes","diapositivas":[{"t":"idea","titulo":"Para qué es la reunión","puntos":["Es el momento en que el presupuesto se cuida.","20 minutos, el último domingo del mes.","Una reunión al mes son cuatro horas al año: es todo el tiempo que pide este plan."]},{"t":"pasos","titulo":"El guion, en cuatro pasos de 5 minutos","pasos":["Lo que sí salió: cada quien dice una cosa que le salió bien en el mes.","Las cifras del libro: Resumen y Balance por persona.","Lo que se pasó: se busca la causa (no se anotó, no estaba previsto o no se apartó).","Una sola decisión para el mes que viene."]},{"t":"texto","titulo":"La racha","texto":"Cuenta los meses seguidos en que se cumplieron los cuatro hábitos.","puntos":["Los cuatro hábitos: anotar, que los dos apartaran lo suyo, la reunión y el fondo intacto.","Si se rompe, lo andado no se borra."]},{"t":"cifra","titulo":"La reunión","cifra":"20 minutos","etiqueta":"el último domingo de cada mes","cajas":[],"puntos":["Son cuatro horas al año: es todo el tiempo que pide este plan.","Una reunión al mes, con fecha fija, para que no dependa del ánimo."]},{"t":"casa","texto":"En la reunión se miran el Resumen y el Balance por persona. Cada quien cuenta cómo le fue en el mes.","puntos":["Esta lección se aplica así: el guion está en la hoja Hábitos, con la casilla de 'Hecho'."]}],"ejercicios":[{"tipo":"ordenar","pregunta":"Ordena el guion de la reunión.","orden":["Lo que sí salió","Las cifras del libro","Lo que se pasó","Una sola decisión"],"explicacion":"Se empieza por lo bueno. Las cifras se miran en el libro. Al final, una sola decisión: una sola cosa por cambiar."},{"tipo":"om","pregunta":"¿Cuándo es la reunión familiar?","opciones":["El último domingo de cada mes","Cuando hay un problema","Solo en diciembre","Cada día, después de cenar"],"respuesta":0,"explicacion":"Tiene fecha fija: el último domingo del mes. Así no depende del ánimo."},{"tipo":"vf","pregunta":"Dos meses seguidos sin completar son un fracaso.","respuesta":false,"explicacion":"Es la señal de que el método pesa demasiado para la vida real: se simplifica."},{"tipo":"om","pregunta":"¿Qué se revisa para saber en qué se fue el dinero?","opciones":["El Resumen y el Balance por persona","Los recuerdos de cada quien","No se revisa","A ojo, sin cifras"],"respuesta":0,"explicacion":"Las cifras se miran en el libro: allí cada gasto tiene su categoría."}],"tarea":"Agenden la primera reunión y síganla con el guion de la hoja Hábitos.","conversar":"¿Qué día de la semana les queda mejor para los 15 minutos del registro? ¿Y para la reunión mensual?","id":"casa-10","numero":10}]},{"id":"joven18","nombre":"Ruta joven 16 a 18 años","para":"Sara","descripcion":"Seis lecciones para llevar la mesada del mes: un plan a cero, una meta y un registro.","lecciones":[{"titulo":"Mi dinero, con plan y registro","resumen":"Tu mesada se lleva con dos herramientas: tu plan y tu registro","diapositivas":[{"t":"idea","titulo":"Tu mesada","puntos":["Llega cada mes y con ella haces un plan.","Dos herramientas: tu plan (qué va a hacer el dinero) y tu registro (qué hizo de verdad).","Las dos están en la hoja Mesadas del libro."]},{"t":"texto","titulo":"Cómo lo hacen los adultos de la casa","texto":"En el libro está la parte de cada quien: cuánto le toca cubrir y cuánto apartar. Con tu mesada es igual: un plan para el mes.","puntos":["Lo de las metas se aparta el día de pago y el mes de cada quien cierra en ₡0.","Después, cada gasto va al registro con su categoría."]},{"t":"texto","titulo":"El registro manda","texto":"Para saber en qué se fue tu mesada miras tu registro. Lo anotado es lo que cuenta.","puntos":["En tu registro cada gasto dice qué fue y en qué rubro fue.","Foto del recibo al momento, y el domingo pasas las fotos: 15 minutos."]},{"t":"casa","texto":"En casa el dinero de cada quien lleva plan y registro, y el mes cierra en ₡0. Tu mesada también: tu plan y tu registro están en la hoja Mesadas.","puntos":[]},{"t":"texto","titulo":"Los tres rubros de tu plan","texto":"Gastar: lo del día a día (transporte, almuerzos, salidas).","puntos":["Ahorrar para mi meta: lo que apartas primero, no lo que sobra.","Compartir: un detalle para alguien, tu aporte en casa.","En los ejemplos usamos una mesada de ₡40.000. En la hoja Mesadas va la tuya."]}],"ejercicios":[{"tipo":"om","pregunta":"¿Con qué dos herramientas llevas tu mesada?","opciones":["Tu plan y tu registro","La memoria y las ganas","Con lo que sobre a fin de mes","Adivinar a fin de mes"],"respuesta":0,"explicacion":"El plan dice qué va a hacer el dinero; el registro dice qué hizo de verdad."},{"tipo":"vf","pregunta":"Para saber en qué se fue tu mesada, lo mejor es acordarse de memoria.","respuesta":false,"explicacion":"De memoria nadie se acuerda de todo. Lo que dice en qué se fue es tu registro."},{"tipo":"canastos","pregunta":"¿Qué se hace con tu mesada y qué se hace en familia?","canastos":["Lo hago yo","Se hace en familia"],"items":[["Cómo repartir mi mesada entre los rubros",0,"está en mi plan"],["El monto de la mesada",1,"se conversa con tus papás"],["Mi meta de ahorro y para cuándo",0,"la escribo en mi plan"],["El presupuesto de la casa",1,"se mira en la reunión"]],"explicacion":"La mesada se lleva con tu plan y tu registro. Los montos y el plan de la casa se conversan."},{"tipo":"ordenar","pregunta":"Ordena el hábito de cada semana.","orden":["Foto del recibo al momento","El domingo, 15 minutos: pasarlo al registro","Revisar que no quede nada en rojo"],"explicacion":"La foto se hace al momento. El domingo se pasa todo de una vez."}],"tarea":"Abre la hoja Mesadas, busca tu bloque y escribe el monto de tu mesada en la celda amarilla.","conversar":"¿Qué lleva tu plan de mesada y qué se conversa en casa?","id":"joven18-1","numero":1},{"titulo":"Plan a cero: mi mesada con nombre","resumen":"Repartir toda la mesada hasta que quede ₡0","diapositivas":[{"t":"idea","titulo":"Qué significa","puntos":["No es gastársela toda. Es que cada colón tenga un trabajo antes de que empiece el mes.","El mes termina en ₡0: ni falta ni sobra sin nombre.","El dinero 'que sobra por si acaso' es el que se pierde."]},{"t":"pasos","titulo":"Cómo se hace","pasos":["Escribir cuánto llega.","Restar lo que ya tienes comprometido (transporte, materiales).","Apartar para tu meta: primero, no al final.","El resto es para gastar y compartir, hasta que quede ₡0."]},{"t":"cifra","titulo":"Ejemplo con una mesada de ₡40.000","cifra":"₡40.000","etiqueta":"repartida a cero","cajas":[["Gastar","₡22.000","55 %"],["Ahorrar para mi meta","₡12.000","30 %"],["Compartir","₡6.000","15 %"]],"puntos":["En los ejemplos usamos una mesada de ₡40.000. En la hoja Mesadas va la tuya.","Si tu mesada es semanal, haces lo mismo cada semana."]},{"t":"texto","titulo":"La regla se decide una vez","texto":"Si cada semana decides de nuevo, al final decides con el antojo del momento. La regla se escribe una vez y se cumple sin pensarlo.","puntos":["Puedes cambiarla, pero solo en la reunión, no en la caja de la tienda."]},{"t":"casa","texto":"En casa la regla del reparto está en la hoja Plan y el libro la aplica todos los meses. En la hoja Mesadas, tu plan hace lo mismo con tu mesada.","puntos":[]}],"ejercicios":[{"tipo":"deslizar","pregunta":"Reparte 100 % de una mesada de ₡40.000. Ahorrar debe recibir al menos 20 %.","etiquetas":["Gastar","Ahorrar para mi meta","Compartir"],"meta":100,"unidad":"%","explicacion":"Cuando suma 100 %, ningún colón queda sin nombre. Y si el ahorro recibe primero, llega fin de mes con algo guardado.","limites":[{"barra":1,"min":20,"max":100,"aviso":"Primero el ahorro: aparta al menos 20 % para tu meta."}]},{"tipo":"cifra","pregunta":"Si el 30 % de ₡40.000 va para tu meta, ¿cuánto ahorras en un mes?","respuesta":12000,"unidad":"₡","explicacion":"El 30 % de ₡40.000 es ₡12.000."},{"tipo":"om","pregunta":"¿Qué significa 'presupuesto a cero'?","opciones":["Cada colón tiene un destino antes de que empiece el mes","Gastarse todo lo que llega","No gastar nada","Terminar el mes sin nada en la cuenta"],"respuesta":0,"explicacion":"A cero se llega dando nombre a todo el dinero, no gastándolo."},{"tipo":"cifra","pregunta":"Si ahorras ₡12.000 cada mes, ¿cuánto tienes guardado al cabo de un año?","respuesta":144000,"unidad":"₡","explicacion":"Son 12 aportes de ₡12.000: ₡144.000."}],"tarea":"En tu bloque de la hoja Mesadas, reparte tu mesada entre los tres rubros hasta que el saldo dé ₡0.","conversar":"¿Qué porcentaje de tu mesada quieres que sea para tu meta? ¿Para qué?","id":"joven18-2","numero":2},{"titulo":"El registro sin esfuerzo","resumen":"Un método tan corto que no cuesta","diapositivas":[{"t":"idea","titulo":"El control no se logra con fuerza de voluntad","puntos":["Se logra con un método tan corto que no cuesta.","Los intentos de anotar 'todo, siempre' se abandonan en la segunda semana.","Este método toma una foto y quince minutos."]},{"t":"pasos","titulo":"El método","pasos":["Al momento: foto del recibo o del cobro. Todavía no se anota nada.","El domingo, 15 minutos: pasas las fotos a tu registro de la hoja Mesadas.","Cada línea lleva fecha, qué fue, rubro y monto."]},{"t":"texto","titulo":"Para qué sirve, si la mesada es poca","texto":"Porque en una mesada pequeña el dinero se va más rápido: dos salidas sin anotar y ya no se sabe cuánto queda.","puntos":["Con el registro sabes cuánto te queda de 'Gastar'.","Y sabes si vas a llegar a tu meta o no, a tiempo para hacer algo."]},{"t":"casa","texto":"En casa el domingo se pasan al registro los recibos de la semana. Ahí queda cada gasto con su categoría.","puntos":[]}],"ejercicios":[{"tipo":"om","pregunta":"¿Cuál línea del registro está completa?","opciones":["12 de enero · Almuerzos · Gastar · ₡2.500","Almuerzos · ₡2.500","12 de enero · ₡2.500","12 de enero · Gastar · falta el monto"],"respuesta":0,"explicacion":"Lleva fecha, qué fue, rubro y monto."},{"tipo":"vf","pregunta":"Si una semana no anotaste, hay que empezar de cero.","respuesta":false,"explicacion":"Una semana fallida no reinicia nada. Se pasa lo que haya y se sigue."},{"tipo":"ordenar","pregunta":"Ordena el método del registro.","orden":["Foto del recibo al momento","El domingo, 15 minutos: pasarlo al registro","Revisar que no quede nada en rojo"],"explicacion":"La foto se hace al momento porque después se olvida."},{"tipo":"om","pregunta":"¿Cuánto tiempo toma a la semana?","opciones":["Unos 15 minutos, más la foto de cada recibo","Una hora todos los días","Toda la tarde del domingo","No toma nada: se hace solo"],"respuesta":0,"explicacion":"Corto y seguido: por eso no se abandona."}],"tarea":"Anota en tu registro de la hoja Mesadas tres gastos de esta semana, con su rubro.","conversar":"¿Qué se te dificulta más al anotar: acordarte, el tiempo o saber en qué rubro va?","id":"joven18-3","numero":3},{"titulo":"Ahorrar primero e interés compuesto","resumen":"Los intereses también ganan intereses","diapositivas":[{"t":"idea","titulo":"Qué es el interés","puntos":["Interés es el precio del dinero. Cuando lo guardas en un banco, te lo pagan.","Interés compuesto quiere decir que los intereses también ganan intereses.","Lo que más pesa no es el monto: es el tiempo."]},{"t":"pasos","titulo":"Págate primero","pasos":["En cuanto llega la mesada, apartas la parte de tu meta.","Lo que queda es lo que puedes gastar.","Si esperas a que 'sobre', nunca sobra."]},{"t":"cifra","titulo":"Guardar ₡5.000 al mes durante 3 años","cifra":"₡188.103","etiqueta":"a un 3 % anual de ejemplo","cajas":[["Aportado","₡180.000","sale de tu mesada"],["Intereses","₡8.103","los pone el tiempo"]],"puntos":["Es ₡180.000 tuyo y ₡8.103 de regalo. Sin hacer nada más que dejarlo."]},{"t":"texto","titulo":"Si empiezas a los 18 y no a los 28","texto":"Diez años de diferencia son diez años más de intereses ganando intereses.","puntos":["Empezar pequeño y temprano vale más que empezar grande y tarde."]},{"t":"casa","texto":"En casa el orden es primero el colchón y después invertir: el dinero invertido no debe ser el que se necesita para una emergencia.","puntos":[]}],"ejercicios":[{"tipo":"cifra","pregunta":"Si guardas ₡5.000 al mes durante un año, ¿cuánto aportaste?","respuesta":60000,"unidad":"₡","explicacion":"Son 12 aportes de ₡5.000: ₡60.000."},{"tipo":"vf","pregunta":"Con el ahorro, el interés compuesto juega a favor de quien guarda.","respuesta":true,"explicacion":"Los intereses se suman y también ganan intereses."},{"tipo":"ordenar","pregunta":"Ordena el hábito de 'págate primero'.","orden":["Llega la mesada","Aparto la parte de mi meta","Gasto lo que queda"],"explicacion":"Si esperas a que sobre, nunca sobra. Primero se aparta."},{"tipo":"om","pregunta":"¿Qué pesa más en el interés compuesto?","opciones":["El tiempo que el dinero está guardado","El logo del banco","El número de la cuenta","La suerte"],"respuesta":0,"explicacion":"Empezar pequeño y temprano vale más que empezar grande y tarde."}],"tarea":"En la hoja Mesadas, escribe tu meta: cuánto y para cuándo. Mira cuánto te falta y cuántos meses quedan.","conversar":"¿Qué te gustaría tener dentro de tres años? ¿Cuánto costaría?","id":"joven18-4","numero":4},{"titulo":"Lo que pedir prestado cuesta","resumen":"Una cuota pequeña puede esconder un costo grande","diapositivas":[{"t":"idea","titulo":"Pedir prestado no es gratis","puntos":["Interés es el precio del dinero. Cuando se pide prestado, se paga.","Con las deudas, el interés compuesto juega en contra.","Siempre se pregunta: ¿cuánto pago en total?"]},{"t":"texto","titulo":"El caso del auto en casa","texto":"De contado cuesta $10.900. Financiado. con prima y 72 cuotas. cuesta $20.273.","puntos":["La diferencia es de $9.373: eso es lo que cuesta pedir prestado.","Cada cuota parece pequeña. La suma no."]},{"t":"cifra","titulo":"Lo que cuesta financiar el auto","cifra":"$9.373","etiqueta":"solo en intereses","cajas":[["De contado","$10.900","se paga una vez"],["Financiado","$20.273","prima más cuotas"]],"puntos":["Antes de firmar se pregunta: ¿cuánto pago en total?"]},{"t":"texto","titulo":"Los 'meses sin intereses' y la tarjeta","texto":"Muchas veces el precio ya incluye el costo. Y si se atrasa un pago, la tasa salta.","puntos":["La regla de la casa: ninguna deuda nueva sin pasar por la reunión del mes."]},{"t":"casa","texto":"En casa ninguna deuda nueva entra sin pasar por la reunión del mes. Y siempre se pregunta el total, no la cuota.","puntos":[]}],"ejercicios":[{"tipo":"vf","pregunta":"Si la cuota es pequeña, el préstamo es barato.","respuesta":false,"explicacion":"La cuota puede ser pequeña y el total muy grande. Se pregunta el total."},{"tipo":"cifra","pregunta":"Si son 72 cuotas de $250, ¿cuánto se paga solo en cuotas?","respuesta":18000,"unidad":"$","explicacion":"72 × $250 = $18.000."},{"tipo":"om","pregunta":"¿Qué hay que preguntar siempre antes de firmar?","opciones":["¿Cuánto pago en total?","¿Cómo es la tarjeta?","¿Tiene puntos?","¿Cuánto es la cuota, nada más?"],"respuesta":0,"explicacion":"La cuota esconde el costo. El total lo muestra."},{"tipo":"vf","pregunta":"Con las deudas, el interés compuesto juega en contra de quien pide prestado.","respuesta":true,"explicacion":"Los intereses se suman y también generan intereses."}],"tarea":"Pregunta en casa por el costo total de alguna compra a plazos que conozcas. Compara el total con el precio de contado.","conversar":"¿Conoces alguna compra a plazos que haya costado más de lo esperado?","id":"joven18-5","numero":5},{"titulo":"Mi meta: cuánto, para cuándo, cuánto al mes","resumen":"De deseo a plan en una resta y una división","diapositivas":[{"t":"idea","titulo":"Deseo o plan","puntos":["Una meta sin monto ni fecha es un deseo. Con monto y fecha es un plan.","Monto: cuánto cuesta. Fecha: para cuándo.","Los dos se escriben en la hoja Mesadas."]},{"t":"pasos","titulo":"La fórmula","pasos":["Lo que cuesta, menos lo que ya tienes.","Dividir entre los meses que faltan.","Ese es el dinero que apartas cada mes: va primero en tu plan."]},{"t":"cifra","titulo":"Ejemplo: una meta de ₡180.000 en 6 meses","cifra":"₡30.000","etiqueta":"que apartar cada mes","cajas":[["Cuesta","₡180.000","un curso, un equipo, un viaje"],["Ya tienes","₡0","todavía nada"],["Quedan","6 meses","para llegar"]],"puntos":[]},{"t":"texto","titulo":"Si el número no cuadra","texto":"Si tocaría apartar más de lo que puedes, hay tres salidas: más tiempo, una meta más pequeña o más prioridad.","puntos":["Cambiar el plan está bien. No tener plan, no."]},{"t":"casa","texto":"En casa las metas se deciden en la reunión y cada una lleva monto y mes. La tuya va en tu bloque de la hoja Mesadas, con su 'Me falta' y sus períodos que faltan.","puntos":[]}],"ejercicios":[{"tipo":"cifra","pregunta":"Una meta cuesta ₡180.000, ya tienes ₡60.000 y faltan 6 meses. ¿Cuánto apartas al mes?","respuesta":20000,"unidad":"₡","explicacion":"(₡180.000 − ₡60.000) ÷ 6 = ₡20.000 al mes."},{"tipo":"ordenar","pregunta":"Ordena los pasos para armar tu meta.","orden":["Averiguar cuánto cuesta","Decidir para cuándo","Restar lo que ya tengo","Dividir entre los meses que faltan"],"explicacion":"Con monto y fecha, una división da el aporte de cada mes."},{"tipo":"deslizar","pregunta":"Tocan ₡30.000 al mes para tu meta y tu mesada de ejemplo es ₡40.000. Reparte la mesada; la meta debe recibir al menos lo que toca.","etiquetas":["Gastar","Ahorrar para mi meta","Compartir"],"meta":100,"unidad":"%","explicacion":"Con esa mesada, la meta ocupa el 75 %. Es mucha: conviene más tiempo o una meta más pequeña.","limites":[{"barra":1,"min":75,"max":100,"aviso":"A tu meta le tocan ₡30.000 de los ₡40.000: 75 % como mínimo."}]},{"tipo":"om","pregunta":"Si para tu meta toca apartar más de lo que puedes, ¿qué haces?","opciones":["Más tiempo, una meta más pequeña o más prioridad","Me endeudo sin preguntar","Abandono todo","No anoto nada"],"respuesta":0,"explicacion":"Cambiar el plan está bien. No tener plan, no."}],"tarea":"En tu bloque de la hoja Mesadas escribe el monto de tu meta, lo que ya tienes y la fecha. Mira cuánto te falta.","conversar":"¿Cuál es tu primera meta? ¿Cuánto y para cuándo?","id":"joven18-6","numero":6}]},{"id":"joven13","nombre":"Ruta joven 13 a 15 años","para":"Carlos Alfonso","descripcion":"Seis lecciones cortas para llevar la mesada de cada semana: gastar, ahorrar y compartir.","lecciones":[{"titulo":"Mi mesada y mis responsabilidades","resumen":"Tu mesada, con tu plan y tu registro","diapositivas":[{"t":"idea","titulo":"Tu mesada","puntos":["Llega cada semana y haces un plan para ella.","Está ligada a tus responsabilidades: haces tu parte y la mesada llega.","Tienes dos herramientas: tu plan y tu registro."]},{"t":"texto","titulo":"Cómo lo hacen en tu casa","texto":"En el libro está la parte de cada quien: cuánto le toca cubrir y cuánto apartar.","puntos":["Con tu mesada es igual: un plan para la semana.","La hoja Mesadas del libro tiene un bloque que es tuyo."]},{"t":"casa","texto":"En casa el dinero de cada quien lleva plan y registro, y el mes cierra en ₡0. Tu mesada funciona igual, en tu bloque de la hoja Mesadas.","puntos":[]},{"t":"texto","titulo":"Tus dos herramientas","texto":"Tu plan: qué va a hacer el dinero esta semana.","puntos":["Tu registro: qué hizo de verdad.","Se usan los dos, y ninguno es un castigo: son tuyos."]}],"ejercicios":[{"tipo":"om","pregunta":"¿Con qué herramientas llevas tu mesada?","opciones":["Con mi plan y mi registro","Con la suerte","Con mi hermana","Con nada: se gasta sola"],"respuesta":0,"explicacion":"La llevas con tus dos herramientas."},{"tipo":"vf","pregunta":"Tu registro es una forma de castigo.","respuesta":false,"explicacion":"Es tu herramienta: te dice en qué se fue y cuánto te queda."},{"tipo":"canastos","pregunta":"¿Qué es de tu mesada y qué es de la casa?","canastos":["Es de mi mesada","Es de la casa"],"items":[["Cómo repartir mi mesada",0,"está en mi plan"],["Mi registro",0,"va conmigo"],["El presupuesto de la casa",1,"se mira en la reunión"],["La mesada de mi hermana",1,"ella tiene su bloque"]],"explicacion":"Tu mesada la llevas tú. El plan de la casa se mira en la reunión."}],"tarea":"Encuentra tu bloque en la hoja Mesadas. Escribe el monto de tu mesada en la celda amarilla.","conversar":"¿Qué responsabilidades están ligadas a tu mesada? ¿Las conoces las dos partes?","id":"joven13-1","numero":1},{"titulo":"Tres frascos: gastar, ahorrar, compartir","resumen":"Repartir la mesada hasta que quede ₡0","diapositivas":[{"t":"idea","titulo":"Los tres frascos","puntos":["Gastar: lo del día a día (snacks, salidas, tarjetas).","Ahorrar: para tu meta. Se llena primero.","Compartir: un detalle para alguien.","Cada colón va a un frasco: por eso no se pierde."]},{"t":"cifra","titulo":"Ejemplo con una mesada semanal de ₡10.000","cifra":"₡10.000","etiqueta":"repartida entre los frascos","cajas":[["Gastar","₡6.000","60 %"],["Ahorrar","₡3.000","30 %"],["Compartir","₡1.000","10 %"]],"puntos":["En los ejemplos usamos una mesada semanal de ₡10.000. En la hoja Mesadas va la tuya."]},{"t":"texto","titulo":"El frasco de ahorrar se llena primero","texto":"Si esperas a que sobre, nunca sobra. Se aparta en cuanto llega la mesada.","puntos":["El dinero 'por si acaso' se va en pequeñas cosas y nadie sabe en qué."]},{"t":"casa","texto":"En casa el reparto sigue una regla fija que está en la hoja Plan. Tu regla de tres frascos se escribe en tu bloque de la hoja Mesadas.","puntos":[]}],"ejercicios":[{"tipo":"deslizar","pregunta":"Reparte 100 % de una mesada semanal de ₡10.000. Ahorrar debe recibir al menos 20 %.","etiquetas":["Gastar","Ahorrar","Compartir"],"meta":100,"unidad":"%","explicacion":"Cuando suma 100 %, cada colón tiene su frasco. Y el de ahorrar, lleno desde el principio.","limites":[{"barra":1,"min":20,"max":100,"aviso":"Primero el ahorro: al menos 20 % para tu meta."}]},{"tipo":"cifra","pregunta":"Si el 30 % de ₡10.000 va para tu meta, ¿cuánto ahorras a la semana?","respuesta":3000,"unidad":"₡","explicacion":"El 30 % de ₡10.000 es ₡3.000."},{"tipo":"om","pregunta":"¿Cuál frasco se llena primero?","opciones":["Ahorrar","Gastar","Compartir","Ninguno: se gasta y ya"],"respuesta":0,"explicacion":"Si esperas a que sobre, nunca sobra."},{"tipo":"cifra","pregunta":"Si ahorras ₡3.000 cada semana, ¿cuánto tienes en un mes (4 semanas)?","respuesta":12000,"unidad":"₡","explicacion":"4 × ₡3.000 = ₡12.000."}],"tarea":"En tu bloque de la hoja Mesadas, reparte tu mesada entre los tres frascos hasta que el saldo dé ₡0.","conversar":"¿Qué va en tu frasco de ahorrar? ¿Para qué?","id":"joven13-2","numero":2},{"titulo":"Anotar para no perderlo","resumen":"Tu registro, en dos pasos","diapositivas":[{"t":"idea","titulo":"Para qué anotar","puntos":["Porque el dinero pequeño se va rápido: dos salidas sin anotar y ya no sabes cuánto queda.","Tu registro dice cuánto te queda de 'Gastar'.","Y dice si vas a llegar a tu meta."]},{"t":"pasos","titulo":"El método","pasos":["Al momento: pides el recibo y lo guardas (o le pides a tus papás una foto).","Un día fijo a la semana: pasas los recibos a tu registro, 10 minutos.","Cada línea lleva fecha, qué fue, frasco y monto."]},{"t":"casa","texto":"En casa el domingo se pasan al registro los recibos de la semana, y ahí queda cada gasto con su categoría. Con tu registro es igual.","puntos":[]}],"ejercicios":[{"tipo":"om","pregunta":"¿Cuál línea está completa?","opciones":["Sábado · Snacks · Gastar · ₡1.200","Snacks · ₡1.200","Sábado · ₡1.200","Sábado · Gastar · falta el precio"],"respuesta":0,"explicacion":"Lleva fecha, qué fue, frasco y monto."},{"tipo":"vf","pregunta":"Si una semana no anotaste, hay que empezar de cero.","respuesta":false,"explicacion":"Una semana fallida no reinicia nada. Se pasa lo que haya y se sigue."},{"tipo":"ordenar","pregunta":"Ordena el método.","orden":["Guardo el recibo","Un día fijo: lo paso a mi registro, 10 minutos","Reviso que no quede nada sin pasar"],"explicacion":"El recibo se guarda al momento porque después se olvida."},{"tipo":"om","pregunta":"¿Cuánto tiempo toma a la semana tu registro?","opciones":["Unos 10 minutos, más guardar el recibo","Una hora todos los días","Toda la tarde del domingo","Nada: se anota solo"],"respuesta":0,"explicacion":"Corto y seguido: por eso no se abandona."}],"tarea":"Anota tres gastos de esta semana en tu registro de la hoja Mesadas.","conversar":"¿Qué día de la semana te queda bien para los 10 minutos?","id":"joven13-3","numero":3},{"titulo":"Quiero o necesito","resumen":"Pensarlo dos días antes de comprar","diapositivas":[{"t":"idea","titulo":"La diferencia","puntos":["Necesito: sin eso no puedo (los útiles, el transporte, los alimentos).","Quiero: me hace ilusión (un juego, una gorra, una salida).","Los dos valen: pero no se pagan del mismo frasco."]},{"t":"texto","titulo":"La espera de dos días","texto":"Si algo cuesta más de lo que tienes en el frasco de gastar, espera dos días.","puntos":["Si después de dos días todavía lo quieres, se compra sin culpa.","Casi siempre ya no lo quieres: era el antojo del momento."]},{"t":"casa","texto":"En casa las compras grandes pasan primero por la reunión del mes. Y ninguna deuda nueva entra sin conversarla.","puntos":[]},{"t":"texto","titulo":"Los dos valen","texto":"Querer cosas está bien. El plan es lo que decide cuándo.","puntos":["Si sale del frasco de ahorrar, se ve en tu registro y sabes por qué.","La pregunta no es '¿puedo pagarlo?', sino '¿está en mi plan?'."]}],"ejercicios":[{"tipo":"canastos","pregunta":"¿Necesito o quiero?","canastos":["Necesito","Quiero"],"items":[["Los útiles del colegio",0,"sin eso no puedo"],["Una gorra nueva",1,"me hace ilusión"],["El bus para la casa",0,"sin eso no puedo"],["Un helado con amigos",1,"me hace ilusión"]],"explicacion":"Los dos valen. Pero no se pagan del mismo frasco."},{"tipo":"om","pregunta":"¿Cuándo se puede comprar algo que quieres y cuesta más de lo que tienes en 'Gastar'?","opciones":["Después de esperar dos días, si todavía lo quieres","En el momento, con el dinero de la meta","Nunca","Pidiendo prestado"],"respuesta":0,"explicacion":"Después de dos días casi siempre ya no lo quieres."},{"tipo":"cifra","pregunta":"De una mesada semanal de ₡10.000, el 30 % va al frasco de ahorrar. ¿Cuánto queda para gastar y compartir?","respuesta":7000,"unidad":"₡","explicacion":"₡10.000 − ₡3.000 = ₡7.000."},{"tipo":"vf","pregunta":"Querer cosas está mal.","respuesta":false,"explicacion":"Querer cosas está bien. El plan decide cuándo."}],"tarea":"Piensa en algo que quieras. Anótalo con su precio y espera dos días antes de decidir.","conversar":"¿Qué compraste últimamente por antojo? ¿Lo sigues usando?","id":"joven13-4","numero":4},{"titulo":"Pequeño y seguido","resumen":"Cómo crece el ahorro","diapositivas":[{"t":"idea","titulo":"Lo pequeño suma","puntos":["₡1.000 a la semana son ₡52.000 en un año.","Poco y seguido vence a mucho y de vez en cuando.","Lo que más pesa es el tiempo, no el monto."]},{"t":"cifra","titulo":"₡1.000 cada semana","cifra":"₡52.000","etiqueta":"ahorrados en un año","cajas":[["En dos años","₡104.000","la misma costumbre"],["En cinco años","₡260.000","la misma costumbre"]],"puntos":["Y si está en el banco, además gana intereses."]},{"t":"texto","titulo":"El interés compuesto","texto":"Cuando el dinero está guardado en el banco, paga intereses. Y esos intereses también pagan intereses.","puntos":["Es como una bola de nieve: al principio crece despacio y después solo.","Por eso empezar temprano, aunque sea poco, vale muchísimo."]},{"t":"casa","texto":"En casa primero se llena el colchón para emergencias y después se piensa en invertir.","puntos":[]}],"ejercicios":[{"tipo":"cifra","pregunta":"Si ahorras ₡1.000 cada semana, ¿cuánto reúnes en un año (52 semanas)?","respuesta":52000,"unidad":"₡","explicacion":"52 × ₡1.000 = ₡52.000."},{"tipo":"vf","pregunta":"Para que valga la pena, hay que ahorrar montos grandes.","respuesta":false,"explicacion":"Poco y seguido vence a mucho y de vez en cuando."},{"tipo":"om","pregunta":"¿Qué convence más a la bola de nieve?","opciones":["₡1.000 cada semana, sin falta","₡52.000 una vez al año, si sobra","Lo que sobre al final del mes","Guardar solo en diciembre"],"respuesta":0,"explicacion":"Poco y seguido vence a mucho y de vez en cuando."},{"tipo":"om","pregunta":"¿Qué es el interés compuesto?","opciones":["Que los intereses también ganan intereses","Un impuesto del banco","Un castigo por gastar","Una tarjeta"],"respuesta":0,"explicacion":"Es una bola de nieve: crece despacio al principio y después sola."}],"tarea":"En tu registro, anota cuánto has apartado ya para tu meta. Multiplica por las semanas del año.","conversar":"¿Cuánto ahorrarías en un año con tu plan? ¿Para qué te alcanzaría?","id":"joven13-5","numero":5},{"titulo":"Mi meta: cuánto, para cuándo, cuánto a la semana","resumen":"De deseo a plan","diapositivas":[{"t":"idea","titulo":"Deseo o plan","puntos":["Una meta sin monto ni fecha es un deseo. Con monto y fecha es un plan.","Monto: cuánto cuesta. Fecha: para cuándo.","Los dos se escriben en la hoja Mesadas."]},{"t":"pasos","titulo":"La fórmula","pasos":["Lo que cuesta, menos lo que ya tienes.","Dividir entre las semanas que faltan.","Ese es el dinero que va al frasco de ahorrar, primero."]},{"t":"cifra","titulo":"Ejemplo: una meta de ₡60.000","cifra":"₡4.000","etiqueta":"a la semana durante 12 semanas","cajas":[["Cuesta","₡60.000","lo que quieres"],["Ya tienes","₡12.000","lo ahorrado"],["Faltan","12 semanas","unas 3 meses"]],"puntos":[]},{"t":"casa","texto":"En casa cada meta lleva monto y mes. La tuya lleva monto y semana, en tu bloque de la hoja Mesadas.","puntos":[]}],"ejercicios":[{"tipo":"cifra","pregunta":"Una meta cuesta ₡60.000, ya tienes ₡12.000 y faltan 12 semanas. ¿Cuánto a la semana?","respuesta":4000,"unidad":"₡","explicacion":"(₡60.000 − ₡12.000) ÷ 12 = ₡4.000 a la semana."},{"tipo":"ordenar","pregunta":"Ordena los pasos de tu meta.","orden":["Averiguo cuánto cuesta","Decido para cuándo","Resto lo que ya tengo","Divido entre las semanas"],"explicacion":"Con monto y fecha, una división da lo que apartas cada semana."},{"tipo":"vf","pregunta":"Si toca apartar más de lo que puedes, la meta se olvida.","respuesta":false,"explicacion":"Hay tres salidas: más tiempo, una meta más pequeña o más prioridad."}],"tarea":"En tu bloque de la hoja Mesadas escribe tu meta: cuánto, cuánto tienes y para cuándo.","conversar":"¿Cuál es tu primera meta? ¿Cuánto y para cuándo?","id":"joven13-6","numero":6}]}],"cifras":null};
+</script>
+<script>
+/* Funciones comunes a las tres páginas. JavaScript puro, sin librerías.
+   La primera parte (Cálculo y Formato) no toca la pantalla: se puede probar sola en node. */
+var MB = (function () {
+  "use strict";
+
+  // ---------------------------------------------------------------- Cálculo
+  function redondear(x) {
+    /* Al múltiplo entero más cercano; los .5 van al par, igual que Python (para que la página y el libro coincidan). */
+    var f = Math.floor(x), d = x - f;
+    if (d > 0.5) { return f + 1; }
+    if (d < 0.5) { return f; }
+    return (f % 2 === 0) ? f : f + 1;
+  }
+
+  function repartir(disponible, porcentajes) {
+    /* Como el libro: cada meta se redondea y la última recibe el ajuste, para que el mes cierre exacto. */
+    var metas = [], i, suma = 0;
+    for (i = 0; i < porcentajes.length - 1; i++) {
+      metas.push(redondear(disponible * porcentajes[i]));
+      suma += metas[i];
+    }
+    metas.push(disponible - suma);
+    return metas;
+  }
+
+  // Las tres funciones de ahorro reciben la tasa como porcentaje al año (3 = 3 %), como se escribe en la pantalla.
+  function interesCompuesto(aporte, tasaAnual, meses, inicial) {
+    /* Valor de guardar `aporte` al final de cada mes, con una tasa anual efectiva. */
+    var i = tasaAnual / 1200, v = inicial || 0;
+    var factor = (i === 0) ? meses : (Math.pow(1 + i, meses) - 1) / i;
+    return v * Math.pow(1 + i, meses) + aporte * factor;
+  }
+
+  function serieAhorro(aporte, tasaAnual, meses, inicial) {
+    /* Saldo al cierre de cada mes, para dibujar la gráfica. */
+    var i = tasaAnual / 1200, saldo = inicial || 0, out = [], m;
+    for (m = 0; m < meses; m++) { saldo = saldo * (1 + i) + aporte; out.push(saldo); }
+    return out;
+  }
+
+  function serieDeuda(monto, tasaMensual, plazo) {
+    /* Saldo que se debe al cierre de cada mes, pagando la cuota fija. */
+    var cuota = cuotaDeuda(monto, tasaMensual, plazo), saldo = monto, out = [], m;
+    for (m = 0; m < plazo; m++) {
+      saldo = saldo * (1 + tasaMensual) - cuota;
+      if (saldo < 0.005) { saldo = 0; }
+      out.push(saldo);
+    }
+    return out;
+  }
+
+  function cuotaDeuda(monto, tasaMensual, plazo) {
+    if (tasaMensual === 0) { return monto / plazo; }
+    return monto * tasaMensual / (1 - Math.pow(1 + tasaMensual, -plazo));
+  }
+
+  function mesesParaLlegar(meta, aporte, tasaAnual, inicial) {
+    /* Meses que toma llegar a la meta; null si el aporte no alcanza o no se llega en 600 meses. */
+    var i = tasaAnual / 1200, saldo = inicial || 0, m;
+    if (aporte <= 0 && saldo < meta) { return null; }
+    for (m = 1; m <= 600; m++) {
+      saldo = saldo * (1 + i) + aporte;
+      if (saldo >= meta) { return m; }
+    }
+    return null;
+  }
+
+  function saldoActual(mes, aporteMensual, fondoHoy) {
+    return fondoHoy + aporteMensual * mes;
+  }
+
+  // ---------------------------------------------------------------- Formato
+  function miles(n) {
+    var s = String(Math.round(Math.abs(n))), out = "";
+    while (s.length > 3) { out = "." + s.slice(-3) + out; s = s.slice(0, -3); }
+    return (n < 0 ? "-" : "") + s + out;
+  }
+  function decimal(n, cifras) {
+    return Number(n).toFixed(cifras === undefined ? 0 : cifras).replace(".", ",");
+  }
+  function colones(n) { return "₡" + miles(n); }
+  function dolares(n) { return "$" + miles(n); }
+  function porcentaje(n, cifras) { return decimal(n, cifras === undefined ? 0 : cifras) + " %"; }
+
+  function leerNumero(texto) {
+    /* Acepta 1234567, 1.234.567, 1,234,567, ₡1.234.567, 12,5 o 12.5 */
+    var t = String(texto).replace(/[₡$\s  ]/g, "").replace(/,/g, ".");
+    var partes = t.split("."), ultimo, i;
+    if (partes.length === 1) { return t === "" || isNaN(Number(t)) ? NaN : Number(t); }
+    ultimo = partes[partes.length - 1];
+    if (ultimo.length !== 3 && ultimo.length > 0) {
+      /* el último punto es decimal */
+      for (i = 0; i < partes.length - 2; i++) { if (partes[i].length !== 3 && i > 0) { return NaN; } }
+      return Number(partes.slice(0, -1).join("") + "." + ultimo);
+    }
+    for (i = 1; i < partes.length; i++) { if (partes[i].length !== 3) { return NaN; } }
+    return Number(partes.join(""));
+  }
+
+  function cercano(respuesta, esperado) {
+    if (isNaN(respuesta)) { return false; }
+    if (Math.abs(esperado) < 100) { return Math.abs(respuesta - esperado) <= 0.011; }
+    return Math.abs(respuesta - esperado) <= Math.max(1, Math.abs(esperado) * 0.005);
+  }
+
+  function mismaCifra(a, b, tolerancia) { return Math.abs(a - b) <= (tolerancia === undefined ? 0.5 : tolerancia); }
+
+  // ---------------------------------------------------------------- Utilidades
+  function mezclar(lista, azar) {
+    var a = lista.slice(), i, j, tmp;
+    azar = azar || Math.random;
+    for (i = a.length - 1; i > 0; i--) {
+      j = Math.floor(azar() * (i + 1));
+      tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function parametros() {
+    /* ?persona=2&leccion=3 para abrir directo en una pantalla */
+    var q = {}, partes = (location.search || "").replace(/^\?/, "").split("&"), kv, i;
+    for (i = 0; i < partes.length; i++) {
+      kv = partes[i].split("=");
+      if (kv[0]) { q[decodeURIComponent(kv[0])] = decodeURIComponent((kv[1] || "").replace(/\+/g, " ")); }
+    }
+    return q;
+  }
+
+  var Memoria = {};
+  var Almacen = {
+    cargar: function (clave) {
+      try { var v = localStorage.getItem(clave); return v ? JSON.parse(v) : null; } catch (e) { return Memoria[clave] || null; }
+    },
+    guardar: function (clave, valor) {
+      Memoria[clave] = valor;
+      try { localStorage.setItem(clave, JSON.stringify(valor)); return true; } catch (e) { return false; }
+    }
+  };
+
+  // ---------------------------------------------------------------- Pantalla
+  function h(tag, props) {
+    /* Crea un elemento: h("div", {clase: "tarjeta", texto: "Hola", "al-click": fn}, hijo, "texto") */
+    var e = document.createElement(tag);
+    var hijos = Array.prototype.slice.call(arguments, 2), i, k, v, d;
+    if (props) {
+      for (k in props) {
+        if (!Object.prototype.hasOwnProperty.call(props, k)) { continue; }
+        v = props[k];
+        if (v === null || v === undefined || v === false) { continue; }
+        if (k === "clase") { e.className = v; }
+        else if (k === "texto") { e.textContent = v; }
+        else if (k === "html") { e.innerHTML = v; }
+        else if (k === "estilo") { e.style.cssText = v; }
+        else if (k.indexOf("al-") === 0) { e.addEventListener(k.slice(3), v); }
+        else if (k === "desactivado") { e.disabled = true; }
+        else if (k === "marcado") { e.checked = true; }
+        else if (k === "datos") { for (d in v) { e.dataset[d] = v[d]; } }
+        else { e.setAttribute(k, v === true ? "" : v); }
+      }
+    }
+    for (i = 0; i < hijos.length; i++) {
+      v = hijos[i];
+      if (v === null || v === undefined || v === false) { continue; }
+      if (Array.isArray(v)) {
+        /* una lista de hijos se agrega uno por uno */
+        Array.prototype.splice.apply(hijos, [i, 1].concat(v));
+        i -= 1; continue;
+      }
+      e.appendChild((typeof v === "string" || typeof v === "number") ? document.createTextNode(String(v)) : v);
+    }
+    return e;
+  }
+
+  function vaciar(e) { while (e.firstChild) { e.removeChild(e.firstChild); } }
+
+  function vistaCifra(etiqueta, valor, pie) {
+    /* Un número grande: la etiqueta, el valor y una nota */
+    return h("div", {clase: "vista-cifra"},
+             h("div", {clase: "vista-cifra__etiqueta chico tinta-2", texto: etiqueta}),
+             h("div", {clase: "vista-cifra__valor", texto: valor}),
+             pie ? h("div", {clase: "vista-cifra__pie chico tinta-2", texto: pie}) : null);
+  }
+
+  function barraProgreso(porcentaje) {
+    var lleno = h("div", {clase: "barra-progreso__lleno"});
+    lleno.style.width = Math.max(0, Math.min(100, porcentaje)) + "%";
+    return h("div", {clase: "barra-progreso", role: "progressbar", "aria-valuenow": Math.round(porcentaje),
+                     "aria-valuemin": 0, "aria-valuemax": 100}, lleno);
+  }
+
+  function icono(nombre) {
+    /* Dibujos sencillos en SVG propio */
+    var trazos = {
+      casa: "M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10M10 19.5v-5.5h4v5.5",
+      ok: "M5 12.5l4.5 4.5L19 7.5",
+      mal: "M7 7l10 10M17 7L7 17",
+      pantalla: "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5",
+      flecha: "M5 12h14M13 6l6 6-6 6",
+      volver: "M19 12H5M11 6l-6 6 6 6",
+      repetir: "M4 12a8 8 0 1 0 2.6-5.9M4 4.5V9h4.5",
+      moneda: "M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17M12 7.5v9M9.8 15.2c.5.8 1.3 1.2 2.2 1.2 1.4 0 2.5-.8 2.5-1.9s-1-1.6-2.5-1.9c-1.4-.3-2.4-.8-2.4-1.9s1-1.9 2.4-1.9c.9 0 1.7.4 2.2 1.1"
+    };
+    return h("span", {clase: "icono", "aria-hidden": "true", html:
+      '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" ' +
+      'stroke-linecap="round" stroke-linejoin="round"><path d="' + (trazos[nombre] || "") + '"/></svg>'});
+  }
+
+  return {
+    redondear: redondear, repartir: repartir, interesCompuesto: interesCompuesto, serieAhorro: serieAhorro,
+    serieDeuda: serieDeuda, cuotaDeuda: cuotaDeuda, mesesParaLlegar: mesesParaLlegar,
+    miles: miles, decimal: decimal, colones: colones, dolares: dolares, porcentaje: porcentaje,
+    leerNumero: leerNumero, cercano: cercano, mismaCifra: mismaCifra,
+    mezclar: mezclar, parametros: parametros, Almacen: Almacen,
+    h: h, vaciar: vaciar, vistaCifra: vistaCifra, barraProgreso: barraProgreso, icono: icono
+  };
+})();
+
+if (typeof module !== "undefined" && module.exports) { module.exports = MB; }
+
+/* Dibuja una diapositiva de una lección. Lo usan el curso y la presentación, para que se vean igual. */
+var Diapositivas = (function () {
+  "use strict";
+  var h = MB.h;
+
+  function lista(puntos) {
+    if (!puntos || !puntos.length) { return null; }
+    return h("ul", {clase: "puntos"}, puntos.map(function (p) { return h("li", null, p); }));
+  }
+
+  function cajas(listaCajas) {
+    if (!listaCajas || !listaCajas.length) { return null; }
+    return h("div", {clase: "cajas"}, listaCajas.map(function (k) {
+      return h("div", {clase: "caja"},
+               h("div", {clase: "caja__titulo", texto: k[0]}),
+               h("div", {clase: "caja__valor", texto: k[1]}),
+               k[2] ? h("div", {clase: "caja__texto", texto: k[2]}) : null);
+    }));
+  }
+
+  function render(d) {
+    var par;
+    if (d.t === "idea") {
+      return h("section", {clase: "dia"}, h("h2", {texto: d.titulo}), lista(d.puntos));
+    }
+    if (d.t === "texto") {
+      return h("section", {clase: "dia"}, h("h2", {texto: d.titulo}),
+               h("p", {clase: "dia__texto", texto: d.texto}), lista(d.puntos));
+    }
+    if (d.t === "cifra") {
+      return h("section", {clase: "dia"}, h("h2", {texto: d.titulo}),
+               h("div", {clase: "vista-cifra"},
+                 h("div", {clase: "vista-cifra__valor", texto: d.cifra}),
+                 h("div", {clase: "vista-cifra__pie chico tinta-2", texto: d.etiqueta})),
+               cajas(d.cajas), lista(d.puntos));
+    }
+    if (d.t === "pasos") {
+      return h("section", {clase: "dia"}, h("h2", {texto: d.titulo}),
+               h("ol", {clase: "pasos"}, d.pasos.map(function (p, i) {
+                 return h("li", null, h("span", {clase: "pasos__n", "aria-hidden": "true", texto: String(i + 1)}),
+                          h("span", {texto: p}));
+               })));
+    }
+    if (d.t === "comparar") {
+      return h("section", {clase: "dia"}, h("h2", {texto: d.titulo}),
+               h("div", {clase: "comparar"}, d.columnas.map(function (columna) {
+                 var par = [];
+                 (columna[1] || []).forEach(function (linea) {
+                   par.push(h("dt", {texto: linea[0]}));
+                   par.push(h("dd", {texto: linea[1]}));
+                 });
+                 return h("div", {clase: "comparar__col"}, h("h3", {texto: columna[0]}), h("dl", null, par),
+                          columna[2] ? h("p", {clase: "chico tinta-2", texto: columna[2]}) : null);
+               })));
+    }
+    if (d.t === "casa") {
+      return h("section", {clase: "casa"},
+               h("span", {clase: "casa__etiqueta", texto: "Así lo hacemos en casa"}),
+               h("p", {clase: "casa__texto", texto: d.texto}), lista(d.puntos));
+    }
+    return h("section", {clase: "dia"}, h("p", {texto: JSON.stringify(d)}));
+  }
+
+  function enCasa(leccion) {
+    /* La diapositiva 'Así lo hacemos en casa' de la lección */
+    var d = leccion.diapositivas.filter(function (x) { return x.t === "casa"; })[0];
+    return d || {t: "casa", texto: "", puntos: []};
+  }
+
+  return {render: render, enCasa: enCasa, lista: lista, cajas: cajas};
+})();
+
+/* Presentación en familia: las mismas lecciones del curso, para verlas los cuatro juntos. */
+(function () {
+  "use strict";
+  var D = window.DATOS, h = MB.h, vaciar = MB.vaciar;
+  var raiz = document.getElementById("app");
+  var nombreBarra = document.getElementById("barra-persona");
+  var actual = null;                 // {ruta, leccion, n}: la lección en pantalla y la diapositiva actual
+  var directo = MB.parametros();     // ?persona=2&leccion=3 abre directo (solo al iniciar)
+
+  function pintar(nodo) {
+    vaciar(raiz);
+    raiz.appendChild(nodo);
+    document.body.classList.toggle("en-presentacion", !!actual);
+    window.scrollTo(0, 0);
+  }
+
+  // ---------------------------------------------------------------- Índice
+  function indice(idRuta) {
+    var r = D.rutas.filter(function (x) { return x.id === idRuta; })[0] || D.rutas[0];
+    actual = null;
+    nombreBarra.textContent = "";
+    document.title = "Presentación en familia";
+    pintar(h("div", null,
+             h("h1", {texto: "Presentación en familia"}),
+             h("p", {clase: "portada__intro", texto: D.portada_presentacion}),
+             h("nav", {clase: "indice__rutas", "aria-label": "Rutas"}, D.rutas.map(function (x) {
+               return h("a", {clase: "pill " + (x.id === r.id ? "pill--activa" : ""), href: "#/indice/" + x.id,
+                              texto: x.nombre});
+             })),
+             h("p", {clase: "chico tinta-2", estilo: "margin-top: 12px;", texto: r.descripcion}),
+             h("div", {clase: "lista-lecciones"}, r.lecciones.map(function (l) {
+               return h("a", {clase: "ficha ficha--lista", href: "#/" + r.id + "/" + l.numero},
+                        h("span", {clase: "numero", texto: String(l.numero)}),
+                        h("span", {clase: "ficha__titulo", texto: l.titulo}),
+                        h("span", {clase: "pill", texto: (l.diapositivas.length + 3) + " diapositivas"}),
+                        h("span", {clase: "ficha__detalle", texto: l.resumen}));
+             })),
+             h("div", {clase: "indice__ayuda"},
+               h("span", null, h("kbd", {texto: "→"}), " o ", h("kbd", {texto: "espacio"}), " avanza; ",
+                h("kbd", {texto: "←"}), " vuelve"),
+               h("span", null, h("kbd", {texto: "F"}), " pantalla completa; ", h("kbd", {texto: "Esc"}), " al índice"),
+               h("span", null, "En el celular: desliza o toca la pantalla."))));
+  }
+
+  // ---------------------------------------------------------------- Diapositivas
+  function diapositivasDe(l, r) {
+    var lista = [h("section", {clase: "pres__titulo"},
+                   h("div", {clase: "leccion__titulo-chico",
+                             texto: "Lección " + l.numero + " de " + r.lecciones.length + " · " + r.nombre}),
+                   h("h1", {texto: l.titulo}), h("p", {clase: "pres__resumen", texto: l.resumen}))];
+    lista = lista.concat(l.diapositivas.map(function (d) {
+      return h("div", {clase: "tarjeta"}, Diapositivas.render(d));
+    }));
+    lista.push(h("div", {clase: "tarjeta pres__conversar"},
+                 h("span", {clase: "casa__etiqueta", texto: "Para conversar en familia"}),
+                 h("h2", {texto: l.conversar}),
+                 h("div", {clase: "aviso"}, h("strong", {texto: "La tarea en el libro: "}), l.tarea)));
+    lista.push(h("section", {clase: "pres__fin"},
+                 h("div", {clase: "leccion__titulo-chico", texto: "Fin de la lección " + l.numero}),
+                 h("h2", {texto: "¿Qué fue lo que más les quedó?"}),
+                 h("p", {clase: "tinta-2", texto: "Cada quien dice una cosa que va a aplicar este mes."})));
+    return lista;
+  }
+
+  function mostrar(idRuta, numero, n) {
+    var r = D.rutas.filter(function (x) { return x.id === idRuta; })[0];
+    var l = r && r.lecciones.filter(function (x) { return x.numero === numero; })[0];
+    var diapos, total, escenario, botonAnterior, botonSiguiente;
+    if (!l) { location.hash = "#/indice/" + (r ? r.id : D.rutas[0].id); return; }
+    if (!actual || actual.l !== l) { actual = {r: r, l: l, diapos: diapositivasDe(l, r), n: 0}; }
+    actual.n = Math.max(0, Math.min(n, actual.diapos.length - 1));
+    diapos = actual.diapos;
+    total = diapos.length;
+    nombreBarra.textContent = r.nombre;
+    document.title = "Lección " + l.numero + ". " + l.titulo + " · Presentación en familia";
+
+    function ir(delta) {
+      var nuevo = actual.n + delta;
+      if (nuevo < 0 || nuevo >= total) { location.hash = "#/indice/" + r.id; return; }
+      mostrar(idRuta, numero, nuevo);
+    }
+    function pantallaCompleta() {
+      try {
+        if (document.fullscreenElement) { document.exitFullscreen(); }
+        else { document.documentElement.requestFullscreen(); }
+      } catch (e) { /* el navegador no lo permite: se sigue en pantalla normal */ }
+    }
+    botonAnterior = h("button", {clase: "boton boton--segundo", type: "button", "aria-label": "Anterior",
+                                 "al-click": function (ev) { ev.stopPropagation(); ir(-1); }},
+                      MB.icono("volver"), h("span", {clase: "chico", texto: "Anterior"}));
+    botonSiguiente = h("button", {clase: "boton", type: "button", "aria-label": "Siguiente",
+                                  "al-click": function (ev) { ev.stopPropagation(); ir(1); }},
+                       h("span", {clase: "chico", texto: actual.n === total - 1 ? "Al índice" : "Siguiente"}), MB.icono("flecha"));
+
+    // Tocar a la izquierda vuelve, tocar en el resto avanza; deslizar también cambia de diapositiva
+    var x0 = null;
+    escenario = h("div", {clase: "pres__escenario", "al-click": function (ev) {
+      if (x0 !== null && Math.abs(ev.clientX - x0) > 40) { return; }   // fue un arrastre, no un toque
+      ir(ev.clientX < window.innerWidth * 0.25 ? -1 : 1);
+    }, "al-touchstart": function (ev) { x0 = ev.touches[0].clientX; }}, diapos[actual.n]);
+    escenario.addEventListener("touchend", function (ev) {
+      var dx = ev.changedTouches[0].clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) > 50) { ev.preventDefault(); ir(dx < 0 ? 1 : -1); }
+    }, {passive: false});
+    escenario.addEventListener("touchmove", function (ev) {
+      // un deslizamiento vertical corto se trata como toque; uno largo, como desplazamiento
+      if (x0 !== null && Math.abs(ev.touches[0].clientX - x0) > 50) { ev.preventDefault(); }
+    }, {passive: false});
+
+    var progreso = h("div", {clase: "pres__progreso", "aria-hidden": "true"}, h("div", {estilo: "width: " + (100 * (actual.n + 1) / total) + "%;"}));
+    pintar(h("div", {clase: "pres"}, progreso,
+             h("header", {clase: "pres__barra"},
+               h("a", {clase: "boton boton--fantasma", href: "#/indice/" + r.id, texto: "Índice"}),
+               h("span", {clase: "barra__titulo", texto: l.titulo}),
+               h("span", {clase: "pres__cuenta", texto: (actual.n + 1) + " / " + total}),
+               h("button", {clase: "boton boton--fantasma", type: "button", "aria-label": "Pantalla completa",
+                            title: "Pantalla completa (tecla F)", "al-click": pantallaCompleta}, MB.icono("pantalla"))),
+             escenario,
+             h("div", {clase: "pres__presencia"},
+               botonAnterior,
+               h("div", {clase: "pres__salto", "aria-hidden": "true"},
+                 diapos.map(function (_, i) { return h("button", {tabindex: -1, clase: i === actual.n ? "actual" : (i < actual.n ? "vista" : "")}); })),
+               botonSiguiente)));
+    escenario.scrollTop = 0;
+  }
+
+  // ---------------------------------------------------------------- Teclado
+  document.addEventListener("keydown", function (ev) {
+    var etiqueta = ev.target.tagName, esControl = etiqueta === "A" || etiqueta === "BUTTON";
+    if (!actual || ev.altKey || ev.ctrlKey || ev.metaKey) { return; }
+    if (etiqueta === "INPUT" || etiqueta === "TEXTAREA") { return; }
+    function adelante() {
+      if (actual.n === actual.diapos.length - 1) { location.hash = "#/indice/" + actual.r.id; }
+      else { mostrar(actual.r.id, actual.l.numero, actual.n + 1); }
+    }
+    function atras() {
+      if (actual.n === 0) { location.hash = "#/indice/" + actual.r.id; }
+      else { mostrar(actual.r.id, actual.l.numero, actual.n - 1); }
+    }
+    if (ev.key === "ArrowRight" || ev.key === "PageDown" || ev.key === " " || (ev.key === "Enter" && !esControl)) {
+      ev.preventDefault();
+      adelante();
+    } else if (ev.key === "ArrowLeft" || ev.key === "PageUp") {
+      ev.preventDefault();
+      atras();
+    } else if (ev.key === "Escape") {
+      if (!document.fullscreenElement) { location.hash = "#/indice/" + actual.r.id; }
+    } else if (ev.key === "f" || ev.key === "F") {
+      ev.preventDefault();
+      try {
+        if (document.fullscreenElement) { document.exitFullscreen(); } else { document.documentElement.requestFullscreen(); }
+      } catch (e) { /* sin pantalla completa */ }
+    }
+  });
+
+  // ---------------------------------------------------------------- Rutas de la página
+  function leer() {
+    var m, per;
+    if (directo && directo.persona) {
+      per = D.personas[Number(directo.persona) - 1];
+      m = Number(directo.leccion) || 1;
+      directo = null;
+      if (per && per.ruta) { mostrar(per.ruta, m, 0); return; }
+    }
+    m = location.hash.match(/^#\/indice\/([^/]+)$/);
+    if (m) { indice(decodeURIComponent(m[1])); return; }
+    m = location.hash.match(/^#\/([^/]+)\/(\d+)$/);
+    if (m && D.rutas.some(function (x) { return x.id === m[1]; })) {
+      mostrar(decodeURIComponent(m[1]), Number(m[2]), 0);
+      return;
+    }
+    location.hash = "#/indice/" + D.rutas[0].id;
+  }
+
+  window.addEventListener("hashchange", leer);
+  leer();
+})();
+
+</script>
+<script>(function () {
+  var r = document.documentElement, b = document.getElementById('tema'), orden = ['auto', 'claro', 'oscuro'], memo = null;
+  function actual() { if (memo) { return memo; } try { return localStorage.getItem('mb.tema') || 'auto'; } catch (e) { return 'auto'; } }
+  function pintar() {
+    var t = actual(), nombre = t === 'auto' ? 'automático' : t;
+    if (t === 'auto') { r.removeAttribute('data-tema'); } else { r.setAttribute('data-tema', t); }
+    b.textContent = 'Tema: ' + nombre;
+    b.title = 'Cambiar el tema (ahora: ' + nombre + ')';
+  }
+  b.addEventListener('click', function () {
+    var t = orden[(orden.indexOf(actual()) + 1) % orden.length];
+    memo = t;
+    try { if (t === 'auto') { localStorage.removeItem('mb.tema'); } else { localStorage.setItem('mb.tema', t); } } catch (e) {}
+    pintar();
+  });
+  pintar();
+})();</script>
+</body>
+</html>

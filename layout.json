@@ -1,0 +1,306 @@
+{
+  "hojas": [
+    "Inicio",
+    "Clases",
+    "Plan",
+    "Hábitos",
+    "Ingresos",
+    "Presupuesto 2027",
+    "Balance por persona",
+    "Mi mes",
+    "Mesadas",
+    "Ene-2027",
+    "Feb-2027",
+    "Mar-2027",
+    "Abr-2027",
+    "May-2027",
+    "Jun-2027",
+    "Jul-2027",
+    "Ago-2027",
+    "Sep-2027",
+    "Oct-2027",
+    "Nov-2027",
+    "Dic-2027",
+    "Metas",
+    "Gastos anuales",
+    "Resumen"
+  ],
+  "tipo_cambio": "Ingresos!B3",
+  "ingresos": {
+    "corriente": 18,
+    "extraordinarios": 19,
+    "total": 20,
+    "carlos": 21,
+    "maria": 22,
+    "columna_total": "R",
+    "freelance": {
+      "fila": 13,
+      "mes": "P",
+      "monto": "Q"
+    }
+  },
+  "presupuesto": {
+    "primera": 6,
+    "fin": 40,
+    "metas_ini": 35,
+    "metas_fin": 40,
+    "disponible": [
+      41,
+      42,
+      43
+    ],
+    "total": 44,
+    "comprobacion": [
+      47,
+      49
+    ],
+    "filas": {
+      "Cuota CCSS de María Antonieta": 6,
+      "Provisión impuesto sobre la renta": 7,
+      "Alquiler": 8,
+      "Aporte a familiar": 9,
+      "Electricidad": 10,
+      "Agua": 11,
+      "Gas y otros servicios de la casa": 12,
+      "Internet": 13,
+      "Teléfonos (líneas y datos)": 14,
+      "Supermercado": 15,
+      "Panadería, mercados y frescos": 16,
+      "Gasolina": 17,
+      "Transporte de Sara (bus, tren, aplicaciones)": 18,
+      "Taxis y aplicaciones": 19,
+      "Materiales, fotocopias y gastos de la UCR": 20,
+      "Gastos de colegio de Carlos Alfonso": 21,
+      "Cursos, deportes y actividades": 22,
+      "Medicinas y farmacia": 23,
+      "Citas médicas y exámenes": 24,
+      "Limpieza y cuidado personal": 25,
+      "Mantenimiento y arreglos de la casa": 26,
+      "Ropa y calzado": 27,
+      "Restaurantes y comida rápida": 28,
+      "Entretenimiento, salidas y pasatiempos": 29,
+      "Mesada de Sara": 30,
+      "Mesada de Carlos Alfonso": 31,
+      "Gastos personales de los adultos": 32,
+      "Imprevistos": 33,
+      "Fondo de gastos anuales": 34,
+      "Fondo de emergencia": 35,
+      "Necesidades de los hijos": 36,
+      "Fondo de salud": 37,
+      "Bienestar y proyectos": 38,
+      "Pensión": 39,
+      "Disfrutar en familia": 40
+    }
+  },
+  "balance": {
+    "saldo_ano": 12,
+    "mes_ini": 16
+  },
+  "mes": {
+    "primera": 5,
+    "fin": 39,
+    "total": 40,
+    "filas": {
+      "Cuota CCSS de María Antonieta": 5,
+      "Provisión impuesto sobre la renta": 6,
+      "Alquiler": 7,
+      "Aporte a familiar": 8,
+      "Electricidad": 9,
+      "Agua": 10,
+      "Gas y otros servicios de la casa": 11,
+      "Internet": 12,
+      "Teléfonos (líneas y datos)": 13,
+      "Supermercado": 14,
+      "Panadería, mercados y frescos": 15,
+      "Gasolina": 16,
+      "Transporte de Sara (bus, tren, aplicaciones)": 17,
+      "Taxis y aplicaciones": 18,
+      "Materiales, fotocopias y gastos de la UCR": 19,
+      "Gastos de colegio de Carlos Alfonso": 20,
+      "Cursos, deportes y actividades": 21,
+      "Medicinas y farmacia": 22,
+      "Citas médicas y exámenes": 23,
+      "Limpieza y cuidado personal": 24,
+      "Mantenimiento y arreglos de la casa": 25,
+      "Ropa y calzado": 26,
+      "Restaurantes y comida rápida": 27,
+      "Entretenimiento, salidas y pasatiempos": 28,
+      "Mesada de Sara": 29,
+      "Mesada de Carlos Alfonso": 30,
+      "Gastos personales de los adultos": 31,
+      "Imprevistos": 32,
+      "Fondo de gastos anuales": 33,
+      "Fondo de emergencia": 34,
+      "Necesidades de los hijos": 35,
+      "Fondo de salud": 36,
+      "Bienestar y proyectos": 37,
+      "Pensión": 38,
+      "Disfrutar en familia": 39
+    },
+    "registro": [
+      53,
+      352
+    ],
+    "dias_anotados": "K51",
+    "dias_transcurridos": "K52",
+    "aviso_dias": "I50",
+    "completo": "K50",
+    "columnas_mes": [
+      "K",
+      "L",
+      "M",
+      "N",
+      "O",
+      "P",
+      "Q",
+      "R",
+      "S",
+      "T",
+      "U",
+      "V"
+    ]
+  },
+  "metas": {
+    "proyeccion": 19,
+    "semilla": 7,
+    "semilla_colones": 5,
+    "semilla_usd": 6,
+    "esencial": 8,
+    "meta1": 9,
+    "meta3": 10,
+    "porcion": 11,
+    "meta": 12,
+    "meta6": 13,
+    "aporte": 14,
+    "fondo_hoy": 15,
+    "auto_monto": 37,
+    "auto_cuotas": 40,
+    "auto_costo": 41,
+    "auto_intereses": 42,
+    "auto_tasa": 44,
+    "auto_tasa_anual": 45,
+    "simulacion1_ini": 49,
+    "simulacion2_ini": 56,
+    "pension_plan": 94,
+    "pension_real": 95
+  },
+  "anuales": {
+    "primera": 6,
+    "fin": 20,
+    "total": 21,
+    "saldo": 27
+  },
+  "resumen": {
+    "filas": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "plan": {
+    "etapa": "B4",
+    "etapas": [
+      9,
+      13
+    ],
+    "reparto": 23,
+    "reparto_suma": 29,
+    "metas_bienestar": [
+      36,
+      40
+    ]
+  },
+  "habitos": {
+    "filas": [
+      6,
+      17
+    ],
+    "completados": "D19",
+    "racha": "D20",
+    "con_datos": "D21",
+    "columnas": {
+      "aparto": [
+        "C",
+        "D"
+      ],
+      "reunion": "E",
+      "mes_completo": "F",
+      "racha": "H",
+      "decision": "I"
+    }
+  },
+  "clases": {
+    "filas": [
+      6,
+      15
+    ],
+    "columnas": [
+      "F",
+      "G",
+      "H",
+      "I"
+    ]
+  },
+  "mi_mes": {
+    "quien": "B4",
+    "mes": "D4",
+    "ingreso": "B6",
+    "oblig_plan": "B11",
+    "oblig_real": "C11",
+    "oblig_queda": "D11",
+    "metas_plan": "B21",
+    "metas_real": "C21",
+    "falta_apartar": "D21",
+    "saldo": "B23",
+    "aviso": "A26",
+    "filas_metas": [
+      15,
+      20
+    ],
+    "lineas": "B28",
+    "pagado": "B29"
+  },
+  "mesadas": {
+    "bloques": [
+      {
+        "periodo": "B6",
+        "mesada": "B7",
+        "plan": [
+          10,
+          12
+        ],
+        "suma_plan": "B13",
+        "saldo": "D14",
+        "meta_falta": "B20",
+        "registro": [
+          24,
+          43
+        ]
+      },
+      {
+        "periodo": "B48",
+        "mesada": "B49",
+        "plan": [
+          52,
+          54
+        ],
+        "suma_plan": "B55",
+        "saldo": "D56",
+        "meta_falta": "B62",
+        "registro": [
+          66,
+          85
+        ]
+      }
+    ],
+    "rubros": [
+      "Gastar",
+      "Ahorrar para mi meta",
+      "Compartir"
+    ]
+  }
+}

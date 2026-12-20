@@ -1,0 +1,3 @@
+# Los archivos se guardan y se bajan byte por byte: construir_presupuesto.py usa saltos de
+# linea de Windows (CRLF) y los demas no, y git no debe convertirlos al pasar de un sistema a otro.
+* -text
