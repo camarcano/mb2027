@@ -3,9 +3,6 @@ __pycache__/
 *.pyc
 *.log
 
-# Esbozo que lleno la familia: respaldo local, no se versiona
-Presupuesto_Familiar_2027-editado.xlsx
-
 # Archivos temporales de Office y del sistema
 ~$*
 Thumbs.db

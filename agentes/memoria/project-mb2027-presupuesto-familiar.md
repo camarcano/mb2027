@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 4de50ed7-3d38-4b39-bb8f-aff5f1e4bf77
-  modified: 2026-12-20T13:52:57.177Z
+  modified: 2026-12-20T13:54:53.530Z
 ---
 
 mb2027 es el presupuesto familiar 2027 en Excel de una familia de cuatro que vive en Costa Rica, sin acceso a crédito bancario y sin deudas: Carlos Augusto (48, maestro desde 2026), María Antonieta (46, servicios profesionales, paga ₡29.000 al mes de seguro de salud voluntario de la CCSS), Sara (18, Ingeniería Industrial en la UCR) y Carlos Alfonso (14).
@@ -42,7 +42,7 @@ Otras decisiones (16 y 17 de diciembre de 2026):
 - Inversiones y emprendimiento se tratan al terminar la etapa 3.
 
 Pendiente:
-- Repositorio privado desde el 20 de diciembre de 2026: https://github.com/camarcano/mb2027 (rama `main`). Contiene los generadores, los entregables, `herramientas/` (prueba de las páginas en Edge y barrido de fraseo), `AGENTS.md` con los procedimientos y una copia de esta memoria en `agentes/memoria/`. El esbozo `-editado.xlsx` se quedó fuera a propósito. Al cambiar la memoria, copiarla a `agentes/memoria/` y subir el cambio.
+- Repositorio privado desde el 20 de diciembre de 2026: https://github.com/camarcano/mb2027 (rama `main`). Contiene los generadores, los entregables, `herramientas/` (prueba de las páginas en Edge y barrido de fraseo), `AGENTS.md` con los procedimientos y una copia de esta memoria en `agentes/memoria/`. También incluye el esbozo `-editado.xlsx` (el usuario pidió subirlo el 20 de diciembre de 2026): ahí es solo respaldo, no se toca. Al cambiar la memoria, copiarla a `agentes/memoria/` y subir el cambio.
 - Aviso dado a la familia, sin decisión todavía: el alquiler de la propiedad tributa un 15 % (unos ₡256.000 al año). No se agregó al presupuesto; lo confirma un contador.
 - El 1 de febrero de 2027: reemplazar el esbozo por el gasto real de enero (ajustar el generador y regenerar).
 - Los montos de las metas de bienestar (chequeos, aire acondicionado, muebles, vacaciones) son estimaciones mías sin cotización.

@@ -17,4 +17,4 @@ Las páginas se abren con doble clic, sin internet, y se comparten como cualquie
 
 Leer [AGENTS.md](AGENTS.md): explica qué se genera y qué no, el orden para regenerar y verificar, y las reglas de los textos. Lo aprendido con la familia está en [agentes/memoria/](agentes/memoria/).
 
-El archivo `Presupuesto_Familiar_2027-editado.xlsx` no está en este repositorio: es el esbozo que llenó la familia y queda como respaldo en su computadora.
+El archivo `Presupuesto_Familiar_2027-editado.xlsx` es el esbozo que llenó la familia antes de que existiera el libro actual. Queda como respaldo y no se edita.

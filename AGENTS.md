@@ -26,7 +26,7 @@ Los seis archivos anteriores **no se editan a mano**: se generan. Todo cambio se
 | `herramientas/barrer_fraseo.py` | Busca en el libro y en las páginas las frases sobre manejo individual del dinero, bancos y apps. |
 | `agentes/memoria/` | Lo aprendido con el usuario: sus preferencias, las decisiones del proyecto, las cifras y las trampas técnicas. |
 
-`Presupuesto_Familiar_2027-editado.xlsx` (el esbozo que llenó la familia) **no está en el repositorio**: es un respaldo que vive solo en la computadora de la familia y no se toca. Sus cambios ya están en el generador.
+`Presupuesto_Familiar_2027-editado.xlsx` es el esbozo que llenó la familia antes de que existiera el generador. **No se edita ni se regenera**: se guarda como respaldo y como referencia de lo que la familia quiso. Sus cambios ya están en el generador.
 
 ## Reglas de trabajo
 
