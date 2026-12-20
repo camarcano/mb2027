@@ -50,6 +50,12 @@ node herramientas/prueba_paginas.js                 # 5. recorrido completo; deb
 python herramientas/barrer_fraseo.py fuerte         # 6. revisar una por una las frases que salgan
 ```
 
+Sin Windows con Excel, el paso 3 se reemplaza por el verificador de LibreOffice (mismas comprobaciones, sobre una copia temporal; requiere LibreOffice y el python 3 del sistema con `python3-uno`):
+
+```
+/usr/bin/python3 herramientas/verificar_linux.py    # 3 (Linux): debe terminar en "RESULTADO: todo correcto"
+```
+
 Después mirar en el PDF (`%TEMP%\presupuesto_verificacion.pdf`, se abre con `pymupdf`) las hojas cuyo texto cambió, para ver que no quede nada cortado.
 
 `node --check` solo revisa la sintaxis: no detecta errores al ejecutar. El paso 5 es el que de verdad prueba las páginas.
