@@ -5,7 +5,7 @@
 const { spawn } = require("child_process");
 const fs = require("fs"), os = require("os"), path = require("path");
 
-const EDGE = "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
+const EDGE = process.env.MB_EDGE || "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
 const RAIZ = process.argv[2] || path.resolve(__dirname, "..");
 const PUERTO = 9300 + Math.floor(Math.random() * 600);
 const perfil = fs.mkdtempSync(path.join(os.tmpdir(), "mb_edge_"));
