@@ -47,8 +47,10 @@ python construir_web.py                              # 2. las tres páginas
 powershell -NoProfile -ExecutionPolicy Bypass -File verificar_presupuesto.ps1     # 3. debe terminar en "RESULTADO: todo correcto"
 for f in web/*.js; do node --check "$f" || echo "MAL $f"; done                    # 4. sintaxis de las páginas
 node herramientas/prueba_paginas.js                 # 5. recorrido completo; debe terminar en "problemas: 0"
-python herramientas/barrer_fraseo.py fuerte         # 6. revisar una por una las frases que salgan
+PYTHONIOENCODING=utf-8 python herramientas/barrer_fraseo.py fuerte  # 6. revisar una por una las frases que salgan
 ```
+
+En Windows, sin `PYTHONIOENCODING=utf-8` el paso 6 se corta en cuanto toca una frase con ₡ (la consola usa otra codificación). Por la misma razón, en Git Bash conviene `PYTHONIOENCODING=utf-8` para los dos generadores (pasos 1 y 2).
 
 Sin Windows con Excel, el paso 3 se reemplaza por el verificador de LibreOffice (mismas comprobaciones, sobre una copia temporal; requiere LibreOffice y el python 3 del sistema con `python3-uno`):
 
