@@ -1,0 +1,850 @@
+{
+ "ajustes": [
+  {
+   "id": "tipo_cambio",
+   "valor": 440
+  },
+  {
+   "id": "semilla_crc",
+   "valor": 1000000
+  },
+  {
+   "id": "semilla_usd",
+   "valor": 2500
+  },
+  {
+   "id": "porcion",
+   "valor": 0.7
+  },
+  {
+   "id": "inicio",
+   "valor": "2027-01"
+  }
+ ],
+ "personas": [
+  {
+   "id": "per-carlos-augusto",
+   "nombre": "Carlos Augusto",
+   "corto": "Carlos A.",
+   "rol": "adulto",
+   "color": 1,
+   "orden": 0,
+   "activa": 1
+  },
+  {
+   "id": "per-maria-antonieta",
+   "nombre": "María Antonieta",
+   "corto": "María A.",
+   "rol": "adulto",
+   "color": 2,
+   "orden": 1,
+   "activa": 1
+  },
+  {
+   "id": "per-sara",
+   "nombre": "Sara",
+   "corto": "Sara",
+   "rol": "joven",
+   "color": 3,
+   "orden": 2,
+   "activa": 1
+  },
+  {
+   "id": "per-carlos-alfonso",
+   "nombre": "Carlos Alfonso",
+   "corto": "Carlos Al.",
+   "rol": "joven",
+   "color": 4,
+   "orden": 3,
+   "activa": 1
+  }
+ ],
+ "categorias": [
+  {
+   "id": "cat-cuota-ccss-de-maria-antonieta",
+   "nombre": "Cuota CCSS de María Antonieta",
+   "grupo": "Deducciones",
+   "papel": "normal",
+   "icono": "salud",
+   "colones": 29000,
+   "dolares": 0,
+   "esencial": 1,
+   "partes": {
+    "per-carlos-augusto": 0,
+    "per-maria-antonieta": 1
+   },
+   "orden": 0,
+   "archivada": 0
+  },
+  {
+   "id": "cat-provision-impuesto-sobre-la-rent",
+   "nombre": "Provisión impuesto sobre la renta",
+   "grupo": "Deducciones",
+   "papel": "normal",
+   "icono": "papel",
+   "colones": 15000,
+   "dolares": 0,
+   "esencial": 1,
+   "partes": {
+    "per-carlos-augusto": 0,
+    "per-maria-antonieta": 1
+   },
+   "orden": 1,
+   "archivada": 0
+  },
+  {
+   "id": "cat-alquiler",
+   "nombre": "Alquiler",
+   "grupo": "Fijos",
+   "papel": "normal",
+   "icono": "casa",
+   "colones": 0,
+   "dolares": 850,
+   "esencial": 1,
+   "partes": {
+    "per-carlos-augusto": 0.65,
+    "per-maria-antonieta": 0.35
+   },
+   "orden": 2,
+   "archivada": 0
+  },
+  {
+   "id": "cat-aporte-a-familiar",
+   "nombre": "Aporte a familiar",
+   "grupo": "Fijos",
+   "papel": "normal",
+   "icono": "manos",
+   "colones": 0,
+   "dolares": 130,
+   "esencial": 1,
+   "partes": {
+    "per-carlos-augusto": 0.5,
+    "per-maria-antonieta": 0.5
+   },
+   "orden": 3,
+   "archivada": 0
+  },
+  {
+   "id": "cat-electricidad",
+   "nombre": "Electricidad",
+   "grupo": "Fijos",
+   "papel": "normal",
+   "icono": "rayo",
+   "colones": 31000,
+   "dolares": 0,
+   "esencial": 1,
+   "partes": {
+    "per-carlos-augusto": 0,
+    "per-maria-antonieta": 1
+   },
+   "orden": 4,
+   "archivada": 0
+  },
+  {
+   "id": "cat-agua",
+   "nombre": "Agua",
+   "grupo": "Fijos",
+   "papel": "normal",
+   "icono": "gota",
+   "colones": 30000,
+   "dolares": 0,
+   "esencial": 1,
+   "partes": {
+    "per-carlos-augusto": 0,
+    "per-maria-antonieta": 1
+   },
+   "orden": 5,
+   "archivada": 0
+  },
+  {
+   "id": "cat-gas-y-otros-servicios-de-la-casa",
+   "nombre": "Gas y otros servicios de la casa",
+   "grupo": "Fijos",
+   "papel": "normal",
+   "icono": "fuego",
+   "colones": 19000,
+   "dolares": 0,
+   "esencial": 1,
+   "partes": {
+    "per-carlos-augusto": 1,
+    "per-maria-antonieta": 0
+   },
+   "orden": 6,
+   "archivada": 0
+  },
+  {
+   "id": "cat-internet",
+   "nombre": "Internet",
+   "grupo": "Fijos",
+   "papel": "normal",
+   "icono": "wifi",
+   "colones": 34000,
+   "dolares": 0,
+   "esencial": 1,
+   "partes": {
+    "per-carlos-augusto": 1,
+    "per-maria-antonieta": 0
+   },
+   "orden": 7,
+   "archivada": 0
+  },
+  {
+   "id": "cat-telefonos-lineas-y-datos",
+   "nombre": "Teléfonos (líneas y datos)",
+   "grupo": "Fijos",
+   "papel": "normal",
+   "icono": "telefono",
+   "colones": 30000,
+   "dolares": 0,
+   "esencial": 1,
+   "partes": {
+    "per-carlos-augusto": 0.5,
+    "per-maria-antonieta": 0.5
+   },
+   "orden": 8,
+   "archivada": 0
+  },
+  {
+   "id": "cat-supermercado",
+   "nombre": "Supermercado",
+   "grupo": "Variables",
+   "papel": "normal",
+   "icono": "carrito",
+   "colones": 320000,
+   "dolares": 0,
+   "esencial": 1,
+   "partes": {
+    "per-carlos-augusto": 0.6,
+    "per-maria-antonieta": 0.4
+   },
+   "orden": 9,
+   "archivada": 0
+  },
+  {
+   "id": "cat-panaderia-mercados-y-frescos",
+   "nombre": "Panadería, mercados y frescos",
+   "grupo": "Variables",
+   "papel": "normal",
+   "icono": "pan",
+   "colones": 30000,
+   "dolares": 0,
+   "esencial": 1,
+   "partes": {
+    "per-carlos-augusto": 1,
+    "per-maria-antonieta": 0
+   },
+   "orden": 10,
+   "archivada": 0
+  },
+  {
+   "id": "cat-gasolina",
+   "nombre": "Gasolina",
+   "grupo": "Variables",
+   "papel": "normal",
+   "icono": "gasolina",
+   "colones": 100000,
+   "dolares": 0,
+   "esencial": 1,
+   "partes": {
+    "per-carlos-augusto": 1,
+    "per-maria-antonieta": 0
+   },
+   "orden": 11,
+   "archivada": 0
+  },
+  {
+   "id": "cat-transporte-de-sara-bus-tren-apli",
+   "nombre": "Transporte de Sara (bus, tren, aplicaciones)",
+   "grupo": "Variables",
+   "papel": "normal",
+   "icono": "bus",
+   "colones": 42000,
+   "dolares": 0,
+   "esencial": 1,
+   "partes": {
+    "per-carlos-augusto": 1,
+    "per-maria-antonieta": 0
+   },
+   "orden": 12,
+   "archivada": 0
+  },
+  {
+   "id": "cat-taxis-y-aplicaciones",
+   "nombre": "Taxis y aplicaciones",
+   "grupo": "Variables",
+   "papel": "normal",
+   "icono": "auto",
+   "colones": 65000,
+   "dolares": 0,
+   "esencial": 1,
+   "partes": {
+    "per-carlos-augusto": 1,
+    "per-maria-antonieta": 0
+   },
+   "orden": 13,
+   "archivada": 0
+  },
+  {
+   "id": "cat-materiales-fotocopias-y-gastos-d",
+   "nombre": "Materiales, fotocopias y gastos de la UCR",
+   "grupo": "Variables",
+   "papel": "normal",
+   "icono": "libro",
+   "colones": 25000,
+   "dolares": 0,
+   "esencial": 1,
+   "partes": {
+    "per-carlos-augusto": 1,
+    "per-maria-antonieta": 0
+   },
+   "orden": 14,
+   "archivada": 0
+  },
+  {
+   "id": "cat-gastos-de-colegio-de-carlos-alfo",
+   "nombre": "Gastos de colegio de Carlos Alfonso",
+   "grupo": "Variables",
+   "papel": "normal",
+   "icono": "mochila",
+   "colones": 35000,
+   "dolares": 0,
+   "esencial": 1,
+   "partes": {
+    "per-carlos-augusto": 1,
+    "per-maria-antonieta": 0
+   },
+   "orden": 15,
+   "archivada": 0
+  },
+  {
+   "id": "cat-cursos-deportes-y-actividades",
+   "nombre": "Cursos, deportes y actividades",
+   "grupo": "Variables",
+   "papel": "normal",
+   "icono": "balon",
+   "colones": 25000,
+   "dolares": 0,
+   "esencial": 1,
+   "partes": {
+    "per-carlos-augusto": 1,
+    "per-maria-antonieta": 0
+   },
+   "orden": 16,
+   "archivada": 0
+  },
+  {
+   "id": "cat-medicinas-y-farmacia",
+   "nombre": "Medicinas y farmacia",
+   "grupo": "Variables",
+   "papel": "normal",
+   "icono": "pastilla",
+   "colones": 40000,
+   "dolares": 0,
+   "esencial": 1,
+   "partes": {
+    "per-carlos-augusto": 0,
+    "per-maria-antonieta": 1
+   },
+   "orden": 17,
+   "archivada": 0
+  },
+  {
+   "id": "cat-citas-medicas-y-examenes",
+   "nombre": "Citas médicas y exámenes",
+   "grupo": "Variables",
+   "papel": "normal",
+   "icono": "salud",
+   "colones": 30000,
+   "dolares": 0,
+   "esencial": 1,
+   "partes": {
+    "per-carlos-augusto": 0,
+    "per-maria-antonieta": 1
+   },
+   "orden": 18,
+   "archivada": 0
+  },
+  {
+   "id": "cat-limpieza-y-cuidado-personal",
+   "nombre": "Limpieza y cuidado personal",
+   "grupo": "Variables",
+   "papel": "normal",
+   "icono": "jabon",
+   "colones": 25000,
+   "dolares": 0,
+   "esencial": 0,
+   "partes": {
+    "per-carlos-augusto": 0.7,
+    "per-maria-antonieta": 0.30000000000000004
+   },
+   "orden": 19,
+   "archivada": 0
+  },
+  {
+   "id": "cat-mantenimiento-y-arreglos-de-la-c",
+   "nombre": "Mantenimiento y arreglos de la casa",
+   "grupo": "Variables",
+   "papel": "normal",
+   "icono": "llave",
+   "colones": 25000,
+   "dolares": 0,
+   "esencial": 0,
+   "partes": {
+    "per-carlos-augusto": 0.7,
+    "per-maria-antonieta": 0.30000000000000004
+   },
+   "orden": 20,
+   "archivada": 0
+  },
+  {
+   "id": "cat-ropa-y-calzado",
+   "nombre": "Ropa y calzado",
+   "grupo": "Variables",
+   "papel": "normal",
+   "icono": "camisa",
+   "colones": 55000,
+   "dolares": 0,
+   "esencial": 0,
+   "partes": {
+    "per-carlos-augusto": 1,
+    "per-maria-antonieta": 0
+   },
+   "orden": 21,
+   "archivada": 0
+  },
+  {
+   "id": "cat-restaurantes-y-comida-rapida",
+   "nombre": "Restaurantes y comida rápida",
+   "grupo": "Variables",
+   "papel": "normal",
+   "icono": "plato",
+   "colones": 40000,
+   "dolares": 0,
+   "esencial": 0,
+   "partes": {
+    "per-carlos-augusto": 0.6428571428571429,
+    "per-maria-antonieta": 0.3571428571428571
+   },
+   "orden": 22,
+   "archivada": 0
+  },
+  {
+   "id": "cat-entretenimiento-salidas-y-pasati",
+   "nombre": "Entretenimiento, salidas y pasatiempos",
+   "grupo": "Variables",
+   "papel": "normal",
+   "icono": "boleto",
+   "colones": 30000,
+   "dolares": 0,
+   "esencial": 0,
+   "partes": {
+    "per-carlos-augusto": 0.6428571428571429,
+    "per-maria-antonieta": 0.3571428571428571
+   },
+   "orden": 23,
+   "archivada": 0
+  },
+  {
+   "id": "cat-mesada-de-sara",
+   "nombre": "Mesada de Sara",
+   "grupo": "Variables",
+   "papel": "normal",
+   "icono": "moneda",
+   "colones": 40000,
+   "dolares": 0,
+   "esencial": 0,
+   "partes": {
+    "per-carlos-augusto": 0.6,
+    "per-maria-antonieta": 0.4
+   },
+   "orden": 24,
+   "archivada": 0
+  },
+  {
+   "id": "cat-mesada-de-carlos-alfonso",
+   "nombre": "Mesada de Carlos Alfonso",
+   "grupo": "Variables",
+   "papel": "normal",
+   "icono": "moneda",
+   "colones": 15000,
+   "dolares": 0,
+   "esencial": 0,
+   "partes": {
+    "per-carlos-augusto": 0.6,
+    "per-maria-antonieta": 0.4
+   },
+   "orden": 25,
+   "archivada": 0
+  },
+  {
+   "id": "cat-gastos-personales-de-los-adultos",
+   "nombre": "Gastos personales de los adultos",
+   "grupo": "Variables",
+   "papel": "normal",
+   "icono": "persona",
+   "colones": 25000,
+   "dolares": 0,
+   "esencial": 0,
+   "partes": {
+    "per-carlos-augusto": 0.6,
+    "per-maria-antonieta": 0.4
+   },
+   "orden": 26,
+   "archivada": 0
+  },
+  {
+   "id": "cat-imprevistos",
+   "nombre": "Imprevistos",
+   "grupo": "Variables",
+   "papel": "normal",
+   "icono": "paraguas",
+   "colones": 106800,
+   "dolares": 0,
+   "esencial": 0,
+   "partes": {
+    "per-carlos-augusto": 0.7443820224719101,
+    "per-maria-antonieta": 0.2556179775280899
+   },
+   "orden": 27,
+   "archivada": 0
+  },
+  {
+   "id": "cat-fondo-de-gastos-anuales",
+   "nombre": "Fondo de gastos anuales",
+   "grupo": "Reservas",
+   "papel": "reserva",
+   "icono": "calendario",
+   "colones": 0,
+   "dolares": 0,
+   "esencial": 0,
+   "partes": {
+    "per-carlos-augusto": 1,
+    "per-maria-antonieta": 0
+   },
+   "orden": 28,
+   "archivada": 0
+  },
+  {
+   "id": "cat-fondo-de-emergencia",
+   "nombre": "Fondo de emergencia",
+   "grupo": "Metas",
+   "papel": "fondo",
+   "icono": "escudo",
+   "colones": 0,
+   "dolares": 0,
+   "esencial": 0,
+   "pct_a": 0.6,
+   "pct_b": 0.4,
+   "para": "Un mes, tres meses y seis meses de gasto esencial. Solo para emergencias.",
+   "orden": 100,
+   "archivada": 0
+  },
+  {
+   "id": "cat-necesidades-de-los-hijos",
+   "nombre": "Necesidades de los hijos",
+   "grupo": "Metas",
+   "papel": "meta",
+   "icono": "mochila",
+   "colones": 0,
+   "dolares": 0,
+   "esencial": 0,
+   "pct_a": 0.15,
+   "pct_b": 0.1,
+   "para": "Útiles, cursos y necesidades de Sara y de Carlos Alfonso que no caben en el mes.",
+   "orden": 101,
+   "archivada": 0
+  },
+  {
+   "id": "cat-fondo-de-salud",
+   "nombre": "Fondo de salud",
+   "grupo": "Metas",
+   "papel": "meta",
+   "icono": "salud",
+   "colones": 0,
+   "dolares": 0,
+   "esencial": 0,
+   "pct_a": 0.1,
+   "pct_b": 0.1,
+   "para": "Chequeos, tratamientos, lentes y emergencias médicas.",
+   "orden": 102,
+   "archivada": 0
+  },
+  {
+   "id": "cat-bienestar-y-proyectos",
+   "nombre": "Bienestar y proyectos",
+   "grupo": "Metas",
+   "papel": "proyectos",
+   "icono": "bandera",
+   "colones": 0,
+   "dolares": 0,
+   "esencial": 0,
+   "pct_a": 0.1,
+   "pct_b": 0.15,
+   "para": "Auto, muebles, aire acondicionado y vacaciones.",
+   "orden": 103,
+   "archivada": 0
+  },
+  {
+   "id": "cat-pension",
+   "nombre": "Pensión",
+   "grupo": "Metas",
+   "papel": "meta",
+   "icono": "arbol",
+   "colones": 0,
+   "dolares": 0,
+   "esencial": 0,
+   "pct_a": 0.0,
+   "pct_b": 0.15,
+   "para": "Ingreso para cuando se deje de trabajar. Empieza en la etapa 4.",
+   "orden": 104,
+   "archivada": 0
+  },
+  {
+   "id": "cat-disfrutar-en-familia",
+   "nombre": "Disfrutar en familia",
+   "grupo": "Metas",
+   "papel": "meta",
+   "icono": "sol",
+   "colones": 0,
+   "dolares": 0,
+   "esencial": 0,
+   "pct_a": 0.05,
+   "pct_b": 0.1,
+   "para": "Salidas y planes en familia, sin culpa: ya tienen su lugar.",
+   "orden": 105,
+   "archivada": 0
+  }
+ ],
+ "presupuestos": [
+  {
+   "id": "pre-aporte-a-familiar-dic",
+   "categoria_id": "cat-aporte-a-familiar",
+   "mes": "2027-12",
+   "modo": "solo",
+   "colones": 0,
+   "dolares": 260
+  }
+ ],
+ "ingresos_plan": [
+  {
+   "id": "ing-0",
+   "nombre": "Salario neto de maestro",
+   "persona_id": "per-carlos-augusto",
+   "moneda": "CRC",
+   "monto": 1050000,
+   "meses": null,
+   "orden": 0,
+   "activo": 1
+  },
+  {
+   "id": "ing-1",
+   "nombre": "Servicios profesionales",
+   "persona_id": "per-maria-antonieta",
+   "moneda": "USD",
+   "monto": 1500,
+   "meses": null,
+   "orden": 1,
+   "activo": 1
+  },
+  {
+   "id": "ing-2",
+   "nombre": "Ingreso extra",
+   "persona_id": "per-carlos-augusto",
+   "moneda": "USD",
+   "monto": 700,
+   "meses": null,
+   "orden": 2,
+   "activo": 1
+  },
+  {
+   "id": "ing-e0",
+   "nombre": "Alquiler de la propiedad",
+   "persona_id": "per-carlos-augusto",
+   "moneda": "USD",
+   "monto": 0,
+   "meses": {
+    "2027-02": 1140,
+    "2027-08": 1140
+   },
+   "orden": 10,
+   "activo": 1
+  },
+  {
+   "id": "ing-e1",
+   "nombre": "Alquiler de la propiedad",
+   "persona_id": "per-maria-antonieta",
+   "moneda": "USD",
+   "monto": 0,
+   "meses": {
+    "2027-02": 1140,
+    "2027-08": 1140
+   },
+   "orden": 11,
+   "activo": 1
+  },
+  {
+   "id": "ing-e2",
+   "nombre": "Trabajo freelance (pago pendiente)",
+   "persona_id": "per-carlos-augusto",
+   "moneda": "USD",
+   "monto": 0,
+   "meses": {
+    "2027-03": 4500
+   },
+   "orden": 12,
+   "activo": 1
+  }
+ ],
+ "anuales": [
+  {
+   "id": "anu-0",
+   "concepto": "Marchamo, RTV y revisión técnica",
+   "persona_id": "per-carlos-augusto",
+   "meses": {
+    "2027-01": 90000
+   },
+   "orden": 0
+  },
+  {
+   "id": "anu-1",
+   "concepto": "Mantenimiento del auto",
+   "persona_id": "per-carlos-augusto",
+   "meses": {
+    "2027-06": 120000,
+    "2027-11": 120000
+   },
+   "orden": 1
+  },
+  {
+   "id": "anu-2",
+   "concepto": "Seguro de todo riesgo del auto (renovación)",
+   "persona_id": "per-carlos-augusto",
+   "meses": {
+    "2027-12": 300000
+   },
+   "orden": 2
+  },
+  {
+   "id": "anu-3",
+   "concepto": "Útiles, uniformes y matrícula de colegio",
+   "persona_id": "per-carlos-augusto",
+   "meses": {
+    "2027-02": 100000
+   },
+   "orden": 3
+  },
+  {
+   "id": "anu-4",
+   "concepto": "Universidad de Sara (un semestre en mayo, otro en noviembre)",
+   "persona_id": "per-carlos-augusto",
+   "meses": {
+    "2027-05": 230000,
+    "2027-11": 230000
+   },
+   "orden": 4
+  },
+  {
+   "id": "anu-5",
+   "concepto": "Regalos y celebraciones",
+   "persona_id": "per-carlos-augusto",
+   "meses": {
+    "2027-06": 40000,
+    "2027-08": 40000,
+    "2027-12": 40000
+   },
+   "orden": 5
+  },
+  {
+   "id": "anu-6",
+   "concepto": "Citas médicas y odontología",
+   "persona_id": "per-maria-antonieta",
+   "meses": {
+    "2027-03": 25000,
+    "2027-09": 25000
+   },
+   "orden": 6
+  },
+  {
+   "id": "anu-7",
+   "concepto": "Chequeos médicos de la familia",
+   "persona_id": "per-carlos-augusto",
+   "meses": {},
+   "orden": 7
+  },
+  {
+   "id": "anu-8",
+   "concepto": "Deportes, cursos y actividades de los hijos",
+   "persona_id": "per-carlos-augusto",
+   "meses": {},
+   "orden": 8
+  },
+  {
+   "id": "anu-9",
+   "concepto": "Viajes y paseos en familia",
+   "persona_id": "per-carlos-augusto",
+   "meses": {},
+   "orden": 9
+  },
+  {
+   "id": "anu-10",
+   "concepto": "Trámites y documentos",
+   "persona_id": "per-carlos-augusto",
+   "meses": {},
+   "orden": 10
+  },
+  {
+   "id": "anu-11",
+   "concepto": "Reparaciones de electrodomésticos y equipo",
+   "persona_id": "per-carlos-augusto",
+   "meses": {},
+   "orden": 11
+  }
+ ],
+ "proyectos": [
+  {
+   "id": "pro-0",
+   "nombre": "Chequeos médicos de la familia",
+   "prioridad": "Alta",
+   "monto": 300000,
+   "mes": null,
+   "apartado": 0,
+   "orden": 0
+  },
+  {
+   "id": "pro-1",
+   "nombre": "Aire acondicionado",
+   "prioridad": "Media",
+   "monto": 450000,
+   "mes": null,
+   "apartado": 0,
+   "orden": 1
+  },
+  {
+   "id": "pro-2",
+   "nombre": "Muebles para la casa",
+   "prioridad": "Media",
+   "monto": 600000,
+   "mes": null,
+   "apartado": 0,
+   "orden": 2
+  },
+  {
+   "id": "pro-3",
+   "nombre": "Vacaciones en familia",
+   "prioridad": "Baja",
+   "monto": 500000,
+   "mes": null,
+   "apartado": 0,
+   "orden": 3
+  },
+  {
+   "id": "pro-4",
+   "nombre": "Cambio del auto",
+   "prioridad": "Alta",
+   "monto": 4796000,
+   "mes": null,
+   "apartado": 0,
+   "orden": 4
+  }
+ ]
+}

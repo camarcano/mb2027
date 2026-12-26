@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Presupuesto de la familia",
+  "short_name": "Presupuesto",
+  "lang": "es-CR",
+  "start_url": "./#/hoy",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f6f4",
+  "theme_color": "#f2f6f4",
+  "icons": [
+    {"src": "iconos/icono-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "iconos/icono-mascara.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Anotar gasto", "url": "./#/nuevo", "icons": [{"src": "iconos/icono-192.png", "sizes": "192x192"}]},
+    {"name": "Ver el presupuesto", "url": "./#/presupuesto", "icons": [{"src": "iconos/icono-192.png", "sizes": "192x192"}]}
+  ],
+  "share_target": {
+    "action": "./compartir",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {"files": [{"name": "recibo", "accept": ["image/*"]}]}
+  }
+}

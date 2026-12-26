@@ -11,6 +11,8 @@ Presupuesto de una familia para 2027, con clases de finanzas para aprender a usa
 | `Presentacion_en_familia.html` | Las mismas lecciones para verlas los cuatro juntos. |
 | `Practica_con_simuladores.html` | Cinco simuladores para practicar con las cifras de la familia. |
 
+La carpeta [app/](app/) trae la aplicación para anotar los gastos desde el teléfono, lista para instalar en un servidor.
+
 Las páginas se abren con doble clic, sin internet, y se comparten como cualquier archivo.
 
 ## Quién siga trabajando aquí

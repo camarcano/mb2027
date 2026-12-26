@@ -24,6 +24,7 @@ Los seis archivos anteriores **no se editan a mano**: se generan. Todo cambio se
 | `web/` | Hojas de estilo y código de las páginas (JavaScript puro). `comun.js` tiene `h()`, el constructor de nodos, y las funciones de dinero. |
 | `herramientas/prueba_paginas.js` | Recorre las tres páginas en Edge sin ventana y sin conexión, a 390 y 1280 de ancho, y lista errores y desbordes. |
 | `herramientas/barrer_fraseo.py` | Busca en el libro y en las páginas las frases sobre manejo individual del dinero, bancos y apps. |
+| `app/` | La aplicación para el teléfono (PHP, MySQL y JavaScript puro). Tiene su propio `README.md`: instalación en Ubuntu con Apache, estructura y pruebas. |
 | `agentes/memoria/` | Lo aprendido con el usuario: sus preferencias, las decisiones del proyecto, las cifras y las trampas técnicas. |
 
 `Presupuesto_Familiar_2027-editado.xlsx` es el esbozo que llenó la familia antes de que existiera el generador. **No se edita ni se regenera**: se guarda como respaldo y como referencia de lo que la familia quiso. Sus cambios ya están en el generador.
@@ -51,6 +52,12 @@ PYTHONIOENCODING=utf-8 python herramientas/barrer_fraseo.py fuerte  # 6. revisar
 ```
 
 En Windows, sin `PYTHONIOENCODING=utf-8` el paso 6 se corta en cuanto toca una frase con ₡ (la consola usa otra codificación). Por la misma razón, en Git Bash conviene `PYTHONIOENCODING=utf-8` para los dos generadores (pasos 1 y 2).
+
+Si cambiaron las cifras, también el presupuesto inicial de la aplicación (una base ya instalada no se toca: ahí los montos se cambian desde la pantalla):
+
+```
+python app/herramientas/exportar_semilla.py && node app/pruebas/prueba_calculo.js   # debe terminar en "todo correcto"
+```
 
 Sin Windows con Excel, el paso 3 se reemplaza por el verificador de LibreOffice (mismas comprobaciones, sobre una copia temporal; requiere LibreOffice y el python 3 del sistema con `python3-uno`):
 
